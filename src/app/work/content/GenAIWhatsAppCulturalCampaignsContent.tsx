@@ -44,7 +44,7 @@ export const genAIWhatsAppCulturalCampaignSections: CaseStudySection[] = [
   { id: "insight-growth-lever", title: "The insight: Cultural expression as a growth lever" },
   { id: "localized-gtm-engine", title: "The strategy: The localized GTM engine" },
   { id: "ai-content-studio", title: "Building the AI Content Studio (0→1)" },
-  { id: "prompt-library", title: "Building the prompt library" },
+  { id: "holiday-prompts", title: "Holiday prompts" },
   { id: "cultural-review", title: "Reviewing for cultural sensitivity" },
   { id: "launch", title: "Launching in WhatsApp" },
   { id: "impact", title: "The impact" },
@@ -595,17 +595,18 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
 
       <Divider />
 
-      <SectionHeading id="prompt-library">Building the prompt library</SectionHeading>
+      <SectionHeading id="holiday-prompts">Crafting high-quality holiday prompts</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
         With the markets and holidays prioritized, we moved into the model
-        work: a prompt library for each moment, starting with India and
-        Indonesia Independence Day. Each prompt spells out the palette,
-        composition, and render style, so the output feels local rather than
-        generic.
+        work. Each holiday became its own activation, powered by a small set of
+        high-quality prompts. These are the prompts behind the India and
+        Indonesia Independence Day activations. Each one spells out the
+        palette, composition, and render style, so the output feels local
+        rather than generic.
       </p>
       {campaignPrompts.map((campaign) => (
         <div key={campaign.market} className="mb-8">
-          <h3 className="text-lg font-semibold mb-4">{campaign.market}</h3>
+          <h3 className="text-lg font-semibold mb-4">{campaign.market} activation</h3>
           <ul className="space-y-4">
             {campaign.prompts.map((prompt) => (
               <li
