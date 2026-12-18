@@ -665,11 +665,20 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
       <Divider />
 
       <SectionHeading id="launch">Launching in WhatsApp</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        The best holiday content only works if people find it. Traffic to the
+        AI hub behind the AI Images entry point in the chat attachment tray was{" "}
+        <span className="font-medium text-zinc-900 dark:text-zinc-100">
+          very low, in the single digits
+        </span>
+        , so we needed a way to draw attention to the holiday content.
+      </p>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        We built a localized animation in the attachment tray that swaps the
-        AI Images icon with a national flag (🇮🇳 India on Aug 15, 🇮🇩 Indonesia
-        on Aug 17) to inspire people to generate celebratory Independence Day
-        images via the Imagine Intents bottom sheet.
+        In partnership with the motion design team, we built a localized
+        animation in the attachment tray that swaps the AI Images icon with a
+        national flag (🇮🇳 India on Aug 15, 🇮🇩 Indonesia on Aug 17) to inspire
+        people to generate celebratory Independence Day images via the Imagine
+        Intents bottom sheet.
       </p>
       <h3 className="text-lg font-semibold mt-8 mb-4">
         In execution: Holiday content across surfaces
