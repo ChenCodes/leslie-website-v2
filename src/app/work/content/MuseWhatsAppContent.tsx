@@ -83,6 +83,25 @@ const launchPoints: IconPoint[] = [
   },
 ];
 
+const nullStatePoints: IconPoint[] = [
+  {
+    Icon: MapPin,
+    label: "Where",
+    text: "The Meta AI null state in WhatsApp, the first screen people see when they open a new chat with Meta AI.",
+  },
+  {
+    Icon: Target,
+    label: "Who it reaches",
+    text: "People already using AI on WhatsApp, the audience most likely to be curious about an AI that does more than chat.",
+  },
+  {
+    Icon: Sparkles,
+    label: "What it led with",
+    text: "The full value proposition read too long for a suggestion chip, so we kept only the main identifier and let the mystery of a new AI agent pull people in.",
+    quotes: ["Meet Muse, your new AI agent"],
+  },
+];
+
 const agentsPagePoints: IconPoint[] = [
   {
     Icon: Settings,
@@ -455,6 +474,20 @@ export default function MuseWhatsAppContent() {
             alt="Official WhatsApp chat message: New: Meet Muse, your personal AI agent. Hand off everyday tasks like managing your email, booking reservations, and tracking prices right from WhatsApp. Includes a Try Muse button."
             width={1170}
             height={2185}
+            className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
+          />
+        </figure>
+      </div>
+
+      <h3 className="text-lg font-semibold mt-8 mb-4">In execution: The Meta AI null state</h3>
+      <div className="mb-8 grid gap-8 md:grid-cols-[1fr_15rem] items-start">
+        <IconPoints points={nullStatePoints} />
+        <figure className="max-w-60 md:max-w-none">
+          <Image
+            src="/work/muse-whatsapp/meta-ai-null-state.png"
+            alt="Meta AI chat in WhatsApp greeting the user with Good morning, Leslie, above a suggestion that reads Meet Muse, your new AI agent"
+            width={1170}
+            height={2532}
             className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
           />
         </figure>
