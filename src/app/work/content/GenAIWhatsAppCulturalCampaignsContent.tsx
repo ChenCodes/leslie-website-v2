@@ -335,13 +335,13 @@ const creationResults = [
   {
     market: "Indonesia",
     value: "+5K",
-    label: "pDAU, a far more modest lift",
+    label: "pDAU on day 1 of Indonesia Independence Day week, a far more modest lift",
   },
 ];
 
 const impactStats = [
-  { value: "+70%", label: "non-US baseline DAU when the two Independence Day holidays launched, around the same time" },
-  { value: "−4% → ↑", label: "international regression reversed, back to where engagement was before the decline" },
+  { value: "+70%", label: "uptick in non-US baseline DAU the month both Independence Day holidays launched" },
+  { value: "−4% → ↑", label: "international regression reversed that month, back to where engagement was before the decline" },
 ];
 
 function CampaignIllustration() {
@@ -505,8 +505,8 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         <InShortCard label="Key impact" className="sm:col-span-2">
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-              { value: "+70%", label: "non-US baseline DAU across two holidays" },
-              { value: "+700K", label: "extra pDAU on day 1 of India Independence Day week" },
+              { value: "+70%", label: "non-US baseline DAU the month of the holidays" },
+              { value: "+700K", label: "extra pDAU on day 1 of India Independence Day" },
               { value: "−4% → ↑", label: "international regression reversed" },
             ].map((stat) => (
               <div key={stat.value}>
@@ -768,10 +768,10 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         ))}
       </div>
 
-      <NumberedLabel index={2} part="Creation" title="People prompted and sent the celebration images" size="lg" />
+      <NumberedLabel index={2} part="Day 1 activity" title="People prompted and sent the celebration images" size="lg" />
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        The taps turned into real usage, with a big difference between the two
-        markets:
+        On day 1 of each holiday, the taps turned into real usage, with a big
+        difference between the two markets:
       </p>
       <div className="mb-10 grid gap-4 sm:grid-cols-2">
         {creationResults.map((result) => (
@@ -784,7 +784,11 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         ))}
       </div>
 
-      <NumberedLabel index={3} part="The outcome" title="A holiday week became a new growth trajectory" size="lg" />
+      <NumberedLabel index={3} part="Top-line metrics" title="The holiday month became a new growth trajectory" size="lg" />
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        Zooming out from day 1, these are top-line upticks we saw across the
+        month the two holidays launched, around the same time:
+      </p>
       <StatsPanel Icon={ArrowUpRight} eyebrow="A new growth trajectory" stats={impactStats}>
         <p className="text-sm text-zinc-400">
           And it didn&rsquo;t stop there. We launched many more holidays after
