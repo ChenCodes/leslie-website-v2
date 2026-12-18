@@ -479,11 +479,28 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
       <SectionHeading id="in-short">In short</SectionHeading>
       <div className="grid gap-4 sm:grid-cols-2 mb-6">
         <InShortCard label="What I did" className="sm:col-span-2">
-          <p className="text-zinc-700 dark:text-zinc-300">
+          <p className="text-zinc-700 dark:text-zinc-300 mb-3">
             I built a regional holiday calendar program from the ground up and
             established an AI content team to power cultural campaigns, driving
-            up AI image engagement in key markets.
+            up AI image engagement in key markets. Along the way, I:
           </p>
+          <ul className="list-disc pl-5 space-y-1.5 text-zinc-700 dark:text-zinc-300 marker:text-emerald-600 dark:marker:text-emerald-400">
+            <li>
+              Created the holiday selection process from 0→1, prioritizing
+              which holidays to launch by synthesizing input from cross-functional
+              partners.
+            </li>
+            <li>
+              Set up approval processes with legal and comms so every holiday we
+              chose steered clear of sensitive, legally risky, or reputationally
+              risky territory.
+            </li>
+            <li>
+              Made sure the prompts themselves were culturally respectful, with
+              no appropriation or misinterpretation of concepts that matter to
+              the countries we created celebration content for.
+            </li>
+          </ul>
         </InShortCard>
         <InShortCard label="Key impact" className="sm:col-span-2">
           <div className="grid gap-4 sm:grid-cols-3">
