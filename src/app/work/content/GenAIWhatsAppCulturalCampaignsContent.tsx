@@ -326,23 +326,18 @@ const flagTapResults = [
 const creationResults = [
   {
     market: "India",
-    stats: [
-      { value: "+6K", label: "AI-assisted DAU" },
-      { value: "+15K", label: "Media pDAU" },
-    ],
+    value: "+700K",
+    label: "extra pDAU on day 1 of India Independence Day week",
   },
   {
     market: "Indonesia",
-    stats: [
-      { value: "+2K", label: "AI-assisted DAU" },
-      { value: "+4.9K", label: "Media pDAU" },
-    ],
+    value: "+5K",
+    label: "pDAU, a far more modest lift",
   },
 ];
 
 const impactStats = [
-  { value: "+700K", label: "extra pDAU during India Independence Day week, the largest cultural gain in product history" },
-  { value: "+70%", label: "non-US baseline DAU across the two Independence Day holidays" },
+  { value: "+70%", label: "non-US baseline DAU when the two Independence Day holidays launched, around the same time" },
   { value: "−4% → ↑", label: "international regression reversed, back to where engagement was before the decline" },
 ];
 
@@ -462,7 +457,7 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               { value: "+70%", label: "non-US baseline DAU across two holidays" },
-              { value: "+700K", label: "extra pDAU in India Independence Day week" },
+              { value: "+700K", label: "extra pDAU on day 1 of India Independence Day week" },
               { value: "−4% → ↑", label: "international regression reversed" },
             ].map((stat) => (
               <div key={stat.value}>
@@ -733,27 +728,16 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
 
       <NumberedLabel index={2} part="Creation" title="People prompted and sent the celebration images" size="lg" />
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        The taps turned into real usage: people generated Independence Day
-        images and shared them in their chats.
+        The taps turned into real usage, with a big difference between the two
+        markets:
       </p>
       <div className="mb-10 grid gap-4 sm:grid-cols-2">
         {creationResults.map((result) => (
           <InShortCard key={result.market} label={result.market}>
-            <dl className="grid grid-cols-2 gap-4">
-              {result.stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd>
-                    <span className="block text-3xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
-                      {stat.value}
-                    </span>
-                    <span className="mt-1 block text-sm text-zinc-700 dark:text-zinc-300">
-                      {stat.label}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <p className="text-4xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
+              {result.value}
+            </p>
+            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{result.label}</p>
           </InShortCard>
         ))}
       </div>
@@ -761,10 +745,10 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
       <NumberedLabel index={3} part="The outcome" title="A holiday week became a new growth trajectory" size="lg" />
       <StatsPanel Icon={ArrowUpRight} eyebrow="A new growth trajectory" stats={impactStats}>
         <p className="text-sm text-zinc-400">
-          Moving from a centralized, static model to a localized, high-velocity
-          GTM engine turned content into a primary conversion lever. It turned
-          a regression into a sustained global growth engine, and set a new
-          framework for how AI products can achieve true global resonance.
+          And it didn&rsquo;t stop there. We launched many more holidays after
+          these two, and each one kept increasing non-US engagement, created
+          its own spike, and slowly lifted the top line by bringing in more new
+          visitors.
         </p>
       </StatsPanel>
     </article>
