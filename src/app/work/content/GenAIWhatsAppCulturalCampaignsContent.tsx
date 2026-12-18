@@ -271,12 +271,12 @@ const holidaySurfaces = [
     market: "India Independence Day",
     screens: [
       {
-        surface: "Chat",
+        surface: "Calling backgrounds",
         platform: "iOS",
-        src: `${surfaceBase}/surface-chat-india-ios.jpg`,
+        src: `${surfaceBase}/surface-calling-india-ios.jpg`,
         width: 353,
         height: 763,
-        alt: "Create images with Meta AI sheet on iOS showing Time to celebrate with the Indian flag and Confettis in air tiles",
+        alt: "Calling backgrounds sheet on iOS showing Time to celebrate with the Indian flag and Confettis in air tiles",
       },
       {
         surface: "Chat",
@@ -287,12 +287,12 @@ const holidaySurfaces = [
         alt: "Create images with Meta AI sheet on Android showing Independence Day and Celebration kites tiles",
       },
       {
-        surface: "Calling wallpaper",
+        surface: "Status",
         platform: "iOS",
-        src: `${surfaceBase}/surface-calling-india.jpg`,
+        src: `${surfaceBase}/surface-status-india.jpg`,
         width: 592,
         height: 1280,
-        alt: "Create any image sheet over a call showing Vibrant stardusts and Time to celebrate tiles in orange, white, and green",
+        alt: "Create any image sheet in status showing Vibrant stardusts and Time to celebrate tiles in orange, white, and green",
       },
     ],
   },
@@ -300,12 +300,12 @@ const holidaySurfaces = [
     market: "Indonesia Independence Day",
     screens: [
       {
-        surface: "Chat",
+        surface: "Calling backgrounds",
         platform: "iOS",
-        src: `${surfaceBase}/surface-chat-indonesia-ios.jpg`,
+        src: `${surfaceBase}/surface-calling-indonesia-ios.jpg`,
         width: 353,
         height: 763,
-        alt: "Create images with Meta AI sheet on iOS showing Time to celebrate with the Indonesian flag and Kipas in air tiles",
+        alt: "Calling backgrounds sheet on iOS showing Time to celebrate with the Indonesian flag and Kipas in air tiles",
       },
       {
         surface: "Chat",
@@ -670,7 +670,7 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
       </h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
         The holiday tiles showed up across three AI image surfaces: chat,
-        calling wallpapers, and status.
+        calling backgrounds, and status.
       </p>
       {holidaySurfaces.map((row) => (
         <div key={row.market} className="mb-8">
