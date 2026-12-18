@@ -1,11 +1,15 @@
 import Image from "next/image";
 import {
+  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   CalendarHeart,
   ChartColumn,
+  Eye,
   Globe,
   Languages,
+  Lightbulb,
   Megaphone,
   Palette,
   PenTool,
@@ -37,7 +41,6 @@ import {
 export const genAIWhatsAppCulturalCampaignSections: CaseStudySection[] = [
   { id: "the-problem", title: "The problem" },
   { id: "in-short", title: "In short" },
-  { id: "global-local-relevance", title: "A global product with low local relevance" },
   { id: "insight-growth-lever", title: "The insight: Cultural expression as a growth lever" },
   { id: "localized-gtm-engine", title: "The strategy: The localized GTM engine" },
   { id: "ai-content-studio", title: "Building the AI Content Studio (0→1)" },
@@ -49,19 +52,19 @@ export const genAIWhatsAppCulturalCampaignSections: CaseStudySection[] = [
 
 const auditPoints: IconPoint[] = [
   {
-    Icon: ScanSearch,
-    label: "Western-centric inspiration",
-    text: "A full audit of WhatsApp's GenAI experience found our “Inspiration” prompts heavily skewed toward Western events, like the Oscars.",
-  },
-  {
-    Icon: TrendingDown,
+    Icon: ArrowDownRight,
     label: "A 4% regression outside the US",
     text: "Engagement was slipping across non-US markets.",
   },
   {
+    Icon: ScanSearch,
+    label: "Western-centric inspiration",
+    text: "A full audit of WhatsApp's GenAI experience found our inspiration icebreakers heavily skewed toward Western events and themes, like the Oscars and superheroes.",
+  },
+  {
     Icon: Globe,
     label: "Key regions underperforming",
-    text: "India and Indonesia, critical to WhatsApp's global footprint, lagged for lack of cultural relevance.",
+    text: "India and Indonesia were lagging, even though they're critical to WhatsApp's global footprint and markets where we usually win with other features.",
   },
 ];
 
@@ -116,9 +119,9 @@ const reviewPoints: IconPoint[] = [
 ];
 
 const funnelHealth = [
-  { name: "Awareness", value: "31%", detail: "Chronically low" },
-  { name: "Comprehension", value: "61%", detail: "Stable but middling" },
-  { name: "Need", value: "49% → 45%", detail: "Declining" },
+  { Icon: Eye, name: "Awareness", value: "31%", detail: "Chronically low" },
+  { Icon: BookOpen, name: "Comprehension", value: "61%", detail: "Stable but middling" },
+  { Icon: TrendingDown, name: "Need", value: "49% → 45%", detail: "Declining" },
 ];
 
 const calendarPartnerPoints: IconPoint[] = [
@@ -417,30 +420,59 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
     <article>
       <SectionHeading id="the-problem">The problem</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-            In early 2026, GenAI image creation adoption was strong in the US,
-            but international engagement was regressing. Our US-centric branding
-            and promotion were failing our highest-growth markets.
+        In early 2026, GenAI image creation adoption was strong in the US, but
+        international engagement was regressing. Our US-centric branding and
+        promotion were failing our highest-growth markets.
       </p>
+      <SplitWithScreen
+        screen={
+          <Screen
+            src="/work/whatsapp-genai-cultural-campaigns/inspiration-grid-western-centric.png"
+            alt="Meta AI image creation screen showing a grid of Western-leaning inspiration prompts such as superhero chores, red carpet, and action hero themes"
+            width={473}
+            height={1024}
+            caption="Cowboys and red carpet events are definitely not universally relevant concepts."
+          />
+        }
+      >
+        <IconPoints points={auditPoints} />
+      </SplitWithScreen>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
         On top of that, AI Images had chronic issues with awareness,
         comprehension, and need:
       </p>
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        {funnelHealth.map((metric) => (
-          <InShortCard key={metric.name} label={metric.name}>
-            <p className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-              {metric.value}
+      <div className="mb-8 grid gap-4 sm:grid-cols-3">
+        {funnelHealth.map(({ Icon, name, value, detail }) => (
+          <div
+            key={name}
+            className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5"
+          >
+            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              <span className="flex size-7 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                <Icon className="size-3.5" aria-hidden />
+              </span>
+              {name}
             </p>
-            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{metric.detail}</p>
-          </InShortCard>
+            <p className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              {value}
+            </p>
+            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{detail}</p>
+          </div>
         ))}
       </div>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        DS findings showed that holiday celebrations are the single biggest
-        motivator for marginal users to try GenAI image creation. We needed a
-        low-friction, contextual nudge at the right cultural moment.
-      </p>
-
+      <GoalPanel
+        Icon={Lightbulb}
+        eyebrow="What data science found"
+        headline={
+          <>
+            <Accent>Holiday celebrations</Accent> are the single biggest
+            motivator for marginal users to try GenAI image creation.
+          </>
+        }
+      >
+        We needed a low-friction, contextual nudge at the right cultural
+        moment.
+      </GoalPanel>
 
       <Divider />
 
@@ -470,23 +502,6 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
           </div>
         </InShortCard>
       </div>
-
-      <Divider />
-
-      <SectionHeading id="global-local-relevance">A global product with low local relevance</SectionHeading>
-      <SplitWithScreen
-        screen={
-          <Screen
-            src="/work/whatsapp-genai-cultural-campaigns/inspiration-grid-western-centric.png"
-            alt="Meta AI image creation screen showing a grid of Western-leaning inspiration prompts such as superhero chores, red carpet, and action hero themes"
-            width={473}
-            height={1024}
-            caption="Cowboys and red carpet events are definitely not universally relevant concepts."
-          />
-        }
-      >
-        <IconPoints points={auditPoints} />
-      </SplitWithScreen>
 
       <Divider />
 
