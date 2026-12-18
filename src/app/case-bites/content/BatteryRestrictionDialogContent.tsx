@@ -33,7 +33,7 @@ export default function BatteryRestrictionDialogContent() {
       <h2 id="warning-dialog" className="text-xl font-semibold mt-8 mb-4 scroll-mt-28">The warning dialog</h2>
       <div className="my-6 max-w-full">
         <Image
-          src="/case-bytes/battery-restriction-dialog/full-warning-dialog.png"
+          src="/case-bites/battery-restriction-dialog/full-warning-dialog.png"
           alt="Android video call screen with a warning dialog explaining that battery usage is restricted for WhatsApp and a Settings button to unrestrict it"
           width={200}
           height={300}

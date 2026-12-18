@@ -2,7 +2,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import WorkCard from "./components/WorkCard";
 import type { WorkProject } from "./components/WorkCard";
-import CaseByteCard from "./components/CaseByteCard";
+import CaseBiteCard from "./components/CaseBiteCard";
 import WorkedAt from "./components/WorkedAt";
 import {
   AIStickersPreview,
@@ -11,7 +11,7 @@ import {
   PlaybookPreview,
   PollsPreview,
 } from "./components/ThumbnailPreviews";
-import type { CaseByteItem } from "./components/CaseByteCard";
+import type { CaseBiteItem } from "./components/CaseBiteCard";
 
 const placeholderProjects: WorkProject[] = [
   {
@@ -62,7 +62,7 @@ const placeholderProjects: WorkProject[] = [
   },
 ];
 
-const caseBytes: CaseByteItem[] = [
+const caseBites: CaseBiteItem[] = [
   {
     name: "Introducing video messages at WhatsApp",
     title: "WhatsApp video messages",
@@ -208,7 +208,7 @@ export default function Home() {
         </section>
 
         <section
-          id="case-bytes"
+          id="case-bites"
           className="px-6 md:px-10 max-w-6xl mx-auto mt-20 md:mt-24 scroll-mt-24"
         >
           <SectionHeader
@@ -217,8 +217,8 @@ export default function Home() {
             description="Focused content problems, solved in a few words."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {caseBytes.map((item) => (
-              <CaseByteCard key={item.slug} item={item} />
+            {caseBites.map((item) => (
+              <CaseBiteCard key={item.slug} item={item} />
             ))}
           </div>
         </section>

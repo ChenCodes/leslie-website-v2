@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/case-bytes/:path*",
+        destination: "/case-bites/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

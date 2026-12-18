@@ -45,7 +45,7 @@ export default function EndCallSurveyRedesignContent() {
       <h2 id="old-survey" className="text-xl font-semibold mt-8 mb-4 scroll-mt-28">Old call survey</h2>
       <div className="my-6 max-w-full">
         <Image
-          src="/case-bytes/end-call-survey-redesign/old-survey.png"
+          src="/case-bites/end-call-survey-redesign/old-survey.png"
           alt="Old WhatsApp end call survey: Android (rating and issue selection) and iOS (rating and issue selection) side by side"
           width={1000}
           height={600}
@@ -59,7 +59,7 @@ export default function EndCallSurveyRedesignContent() {
       <h2 id="new-survey" className="text-xl font-semibold mt-8 mb-4 scroll-mt-28">New call survey</h2>
       <div className="my-6 max-w-full">
         <Image
-          src="/case-bytes/end-call-survey-redesign/new-survey-android.png"
+          src="/case-bites/end-call-survey-redesign/new-survey-android.png"
           alt="Redesigned WhatsApp end call survey on Android showing How was your call? and What went wrong? tabs for video, audio, and other issues"
           width={1000}
           height={600}
@@ -140,7 +140,7 @@ export default function EndCallSurveyRedesignContent() {
       </p>
       <div className="my-6 max-w-full">
         <Image
-          src="/case-bytes/end-call-survey-redesign/end-call-impact.png"
+          src="/case-bites/end-call-survey-redesign/end-call-impact.png"
           alt="Bar chart showing distribution of pre-filled survey responses across audio and video calls on Android, iPhone, and SMB surfaces"
           width={1000}
           height={600}

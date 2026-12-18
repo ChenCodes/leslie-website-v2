@@ -90,7 +90,7 @@ export default function WhatsAppVideoMessagesContent() {
       </p>
       <div className="my-6 max-w-full">
         <Image
-          src="/case-bytes/whatsapp-video-messages/tooltip-exploration.png"
+          src="/case-bites/whatsapp-video-messages/tooltip-exploration.png"
           alt="Five tooltip variations for instant video messages with Surface Scorecards evaluating Delight/Draw, Clarity, and Simplicity"
           width={1000}
           height={600}
@@ -103,7 +103,7 @@ export default function WhatsAppVideoMessagesContent() {
       </p>
       <div className="my-6 max-w-full">
         <Image
-          src="/case-bytes/whatsapp-video-messages/options.png"
+          src="/case-bites/whatsapp-video-messages/options.png"
           alt="A/B test options table: three tooltip CTAs evaluated on Clear and informational, Attention-grabbing, and Simple/short"
           width={1000}
           height={600}

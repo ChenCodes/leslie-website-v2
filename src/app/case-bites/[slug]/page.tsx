@@ -50,7 +50,7 @@ const SLUG_CONTENT: Record<
   },
 };
 
-export default async function CaseByteDetailPage({ params }: Props) {
+export default async function CaseBiteDetailPage({ params }: Props) {
   const { slug } = await params;
   const entry = SLUG_CONTENT[slug];
   const title = entry
@@ -65,7 +65,7 @@ export default async function CaseByteDetailPage({ params }: Props) {
   return (
     <CaseStudyLayout
       title={title}
-      backHref="/#case-bytes"
+      backHref="/#case-bites"
       backLabel="← Back to case bites"
       sections={sections}
     >
@@ -73,7 +73,7 @@ export default async function CaseByteDetailPage({ params }: Props) {
           <ContentComponent />
         ) : (
           <p className="text-zinc-600 dark:text-zinc-400">
-            Case byte content for this project can go here.
+            Case bite content for this project can go here.
           </p>
         )}
     </CaseStudyLayout>

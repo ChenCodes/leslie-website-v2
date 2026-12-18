@@ -117,7 +117,7 @@ export default function MessengerE2ESecurityChecksContent() {
       </h2>
       <div className="my-6 max-w-full">
         <Image
-          src="/case-bytes/messenger-e2e-security-checks/verifying-devices-flow.png"
+          src="/case-bites/messenger-e2e-security-checks/verifying-devices-flow.png"
           alt="Six-screen flow: Thread Details with E2E Encryption link, Key Verification with security alerts and member devices, Melissa Rauff device list, Device Info with public key and Scan to Verify, Scan Code view, Show Code QR display"
           width={1000}
           height={600}
@@ -199,7 +199,7 @@ export default function MessengerE2ESecurityChecksContent() {
       </p>
       <div className="my-6 max-w-full">
         <Image
-          src="/case-bytes/messenger-e2e-security-checks/user-education.png"
+          src="/case-bites/messenger-e2e-security-checks/user-education.png"
           alt="Four-screen flow showing device login info, education screens about what encryption keys are, and how to use the public key on Messenger"
           width={1000}
           height={600}
