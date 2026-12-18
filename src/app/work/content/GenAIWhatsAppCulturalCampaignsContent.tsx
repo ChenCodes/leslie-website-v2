@@ -264,6 +264,69 @@ const campaignPrompts = [
   },
 ];
 
+const surfaceBase = "/work/whatsapp-genai-cultural-campaigns";
+
+const holidaySurfaces = [
+  {
+    market: "India Independence Day",
+    screens: [
+      {
+        surface: "Chat",
+        platform: "iOS",
+        src: `${surfaceBase}/surface-chat-india-ios.jpg`,
+        width: 353,
+        height: 763,
+        alt: "Create images with Meta AI sheet on iOS showing Time to celebrate with the Indian flag and Confettis in air tiles",
+      },
+      {
+        surface: "Chat",
+        platform: "Android",
+        src: `${surfaceBase}/surface-chat-india-android.jpg`,
+        width: 344,
+        height: 763,
+        alt: "Create images with Meta AI sheet on Android showing Independence Day and Celebration kites tiles",
+      },
+      {
+        surface: "Calling wallpaper",
+        platform: "iOS",
+        src: `${surfaceBase}/surface-calling-india.jpg`,
+        width: 592,
+        height: 1280,
+        alt: "Create any image sheet over a call showing Vibrant stardusts and Time to celebrate tiles in orange, white, and green",
+      },
+    ],
+  },
+  {
+    market: "Indonesia Independence Day",
+    screens: [
+      {
+        surface: "Chat",
+        platform: "iOS",
+        src: `${surfaceBase}/surface-chat-indonesia-ios.jpg`,
+        width: 353,
+        height: 763,
+        alt: "Create images with Meta AI sheet on iOS showing Time to celebrate with the Indonesian flag and Kipas in air tiles",
+      },
+      {
+        surface: "Chat",
+        platform: "Android",
+        src: `${surfaceBase}/surface-chat-indonesia-android.jpg`,
+        width: 344,
+        height: 763,
+        alt: "Create images with Meta AI sheet on Android showing Time to celebrate with the Indonesian flag and Kipas in air tiles",
+      },
+      {
+        surface: "Status",
+        platform: "iOS",
+        src: `${surfaceBase}/surface-status-indonesia.jpg`,
+        width: 592,
+        height: 1280,
+        alt: "Create any image sheet in status showing red and white fireworks and Frangipani in air tiles",
+      },
+    ],
+  },
+];
+
 const entryPointResults = [
   {
     market: "India",
@@ -599,6 +662,42 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
               </li>
             ))}
           </ul>
+        </div>
+      ))}
+
+      <h3 className="text-lg font-semibold mt-8 mb-4">
+        In execution: Holiday content across surfaces
+      </h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        The holiday tiles showed up across three AI image surfaces: chat,
+        calling wallpapers, and status.
+      </p>
+      {holidaySurfaces.map((row) => (
+        <div key={row.market} className="mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
+            {row.market}
+          </p>
+          <div className="grid grid-cols-3 gap-3 sm:gap-6">
+            {row.screens.map((screen) => (
+              <figure key={screen.src}>
+                <div className="aspect-[353/763] overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-900">
+                  <Image
+                    src={screen.src}
+                    alt={screen.alt}
+                    width={screen.width}
+                    height={screen.height}
+                    className="size-full object-cover object-top"
+                  />
+                </div>
+                <figcaption className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="rounded-full bg-emerald-100 dark:bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:text-emerald-300">
+                    {screen.surface}
+                  </span>
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400">{screen.platform}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       ))}
 
