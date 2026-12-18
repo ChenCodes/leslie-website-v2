@@ -111,7 +111,7 @@ const calendarPartnerPoints: IconPoint[] = [
   {
     Icon: ChartColumn,
     label: "Data Science",
-    text: "Mapped the top five countries holding the lion's share of daily prompting activity, to anchor prioritization in actual usage volume.",
+    text: "Told us which markets had the most WhatsApp chat and voice message usage, where we needed to win more on the AI prompting front.",
   },
   {
     Icon: PenTool,
