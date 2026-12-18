@@ -1,11 +1,11 @@
 import Image from "next/image";
 import {
+  ArrowRight,
   ArrowUpRight,
   CalendarHeart,
   ChartColumn,
   Globe,
   Languages,
-  Library,
   Megaphone,
   Palette,
   PenTool,
@@ -14,7 +14,6 @@ import {
   Sparkles,
   Target,
   TrendingDown,
-  Users,
   Zap,
 } from "lucide-react";
 import type { CaseStudySection } from "@/app/components/case-study/types";
@@ -27,6 +26,7 @@ import {
   HeroAccent,
   IconPoints,
   InShortCard,
+  NumberedLabel,
   Screen,
   SectionHeading,
   SplitWithScreen,
@@ -35,14 +35,15 @@ import {
 } from "@/app/components/case-study/blocks";
 
 export const genAIWhatsAppCulturalCampaignSections: CaseStudySection[] = [
+  { id: "the-problem", title: "The problem" },
   { id: "in-short", title: "In short" },
   { id: "global-local-relevance", title: "A global product with low local relevance" },
   { id: "insight-growth-lever", title: "The insight: Cultural expression as a growth lever" },
   { id: "localized-gtm-engine", title: "The strategy: The localized GTM engine" },
   { id: "ai-content-studio", title: "Building the AI Content Studio (0→1)" },
-  { id: "india-campaign", title: "Our first campaign: India Independence Day" },
-  { id: "scaling-model", title: "Scaling the campaign model" },
-  { id: "prompt-library", title: "Inside the prompt library" },
+  { id: "prompt-library", title: "Building the prompt library" },
+  { id: "cultural-review", title: "Reviewing for cultural sensitivity" },
+  { id: "launch", title: "Launching in WhatsApp" },
   { id: "impact", title: "The impact" },
 ];
 
@@ -87,17 +88,30 @@ const studioPoints: IconPoint[] = [
   {
     Icon: Palette,
     label: "In-house creative pivot",
-    text: "I negotiated a partnership with the Product Design illustration team to expand their mandate into AI generation, turning a traditional design department into a nimble, AI-native art agency.",
+    text: "I negotiated a partnership with the Product Design illustration and branding teams to expand their mandate into AI generation, turning a traditional design department into a nimble, AI-native art agency.",
   },
-  {
-    Icon: Library,
-    label: "The high-intent prompt library",
-    text: "I oversaw a localized prompt architecture that moved beyond generic descriptions, so models produced high-quality, culturally nuanced outputs for regional celebrations.",
-  },
+];
+
+const reviewSteps = [
+  "Prompts & images",
+  "Marketing",
+  "Legal",
+  "Privacy",
+  "Comms",
+  "Translation & i18n",
+  "Launch",
+];
+
+const reviewPoints: IconPoint[] = [
   {
     Icon: ShieldCheck,
-    label: "Governance and safety",
-    text: "I set up a streamlined review framework with Legal, Policy, and i18n so every AI-generated asset was safe, inclusive, and globally compliant.",
+    label: "Marketing, legal, privacy, and comms review",
+    text: "Made sure we weren't creating any culturally insensitive content.",
+  },
+  {
+    Icon: Languages,
+    label: "Translation and internationalization",
+    text: "These teams vetted the cultural appropriateness of each prompt for its market, and made sure we weren't using any sensitive content.",
   },
 ];
 
@@ -204,29 +218,6 @@ function MarketOverlapDiagram() {
   );
 }
 
-const indiaResultPoints: IconPoint[] = [
-  {
-    Icon: ArrowUpRight,
-    label: "Instantaneous step-change",
-    text: "Global DAU surged from a 1.0M baseline to 1.7M overnight, a 70% increase.",
-  },
-  {
-    Icon: Users,
-    label: "Market dominance",
-    text: "We reached a peak of 1.7M DAU in India alone, proving a single localized activation could lift the entire global product metric.",
-  },
-];
-
-const scaledCampaigns = [
-  { name: "Diwali", value: "+175K", detail: "pDAU, and a 19% increase in media engagement" },
-  { name: "Rakhi", value: "~130K+", detail: "pDAU impact through chat-based creation" },
-  {
-    name: "Indonesia Independence Day",
-    value: "30K",
-    detail: "high-intent users activated, stabilizing a declining region",
-  },
-];
-
 const campaignPrompts = [
   {
     market: "India Independence Day",
@@ -327,11 +318,15 @@ const holidaySurfaces = [
   },
 ];
 
-const entryPointResults = [
+const flagTapResults = [
+  { market: "India", value: "+20%", label: "more people tapped the flag icon in the attachment tray" },
+  { market: "Indonesia", value: "+25%", label: "more people tapped the flag icon in the attachment tray" },
+];
+
+const creationResults = [
   {
     market: "India",
     stats: [
-      { value: "+20%", label: "more people tapped the flag icon in the attachment tray" },
       { value: "+6K", label: "AI-assisted DAU" },
       { value: "+15K", label: "Media pDAU" },
     ],
@@ -339,7 +334,6 @@ const entryPointResults = [
   {
     market: "Indonesia",
     stats: [
-      { value: "+25%", label: "more people tapped the flag icon in the attachment tray" },
       { value: "+2K", label: "AI-assisted DAU" },
       { value: "+4.9K", label: "Media pDAU" },
     ],
@@ -347,9 +341,9 @@ const entryPointResults = [
 ];
 
 const impactStats = [
-  { value: "+70%", label: "global baseline DAU (1.0M to 1.7M) from a single-market activation" },
-  { value: "+700K", label: "pDAU during India Independence Day, the largest cultural gain in product history" },
-  { value: "−4% → ↑", label: "international regression reversed into sustained, repeatable growth" },
+  { value: "+700K", label: "extra pDAU during India Independence Day week, the largest cultural gain in product history" },
+  { value: "+70%", label: "non-US baseline DAU across the two Independence Day holidays" },
+  { value: "−4% → ↑", label: "international regression reversed, back to where engagement was before the decline" },
 ];
 
 function CampaignIllustration() {
@@ -426,16 +420,38 @@ export function GenAICulturalCampaignsHero() {
 export default function GenAIWhatsAppCulturalCampaignsContent() {
   return (
     <article>
-      <SectionHeading id="in-short">In short</SectionHeading>
-      <div className="grid gap-4 sm:grid-cols-2 mb-6">
-        <InShortCard label="The problem">
-          <p className="text-zinc-700 dark:text-zinc-300">
+      <SectionHeading id="the-problem">The problem</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
             In early 2026, GenAI image creation adoption was strong in the US,
             but international engagement was regressing. Our US-centric branding
             and promotion were failing our highest-growth markets.
-          </p>
-        </InShortCard>
-        <InShortCard label="What I did">
+      </p>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        On top of that, AI Images had chronic issues with awareness,
+        comprehension, and need:
+      </p>
+      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        {funnelHealth.map((metric) => (
+          <InShortCard key={metric.name} label={metric.name}>
+            <p className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              {metric.value}
+            </p>
+            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{metric.detail}</p>
+          </InShortCard>
+        ))}
+      </div>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        DS findings showed that holiday celebrations are the single biggest
+        motivator for marginal users to try GenAI image creation. We needed a
+        low-friction, contextual nudge at the right cultural moment.
+      </p>
+
+
+      <Divider />
+
+      <SectionHeading id="in-short">In short</SectionHeading>
+      <div className="grid gap-4 sm:grid-cols-2 mb-6">
+        <InShortCard label="What I did" className="sm:col-span-2">
           <p className="text-zinc-700 dark:text-zinc-300">
             I built a regional holiday calendar program from the ground up and
             established an AI content team to power cultural campaigns, driving
@@ -445,8 +461,8 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         <InShortCard label="Key impact" className="sm:col-span-2">
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-              { value: "+70%", label: "global baseline DAU from one market" },
-              { value: "+700K", label: "pDAU on India Independence Day" },
+              { value: "+70%", label: "non-US baseline DAU across two holidays" },
+              { value: "+700K", label: "extra pDAU in India Independence Day week" },
               { value: "−4% → ↑", label: "international regression reversed" },
             ].map((stat) => (
               <div key={stat.value}>
@@ -507,36 +523,6 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
       </p>
       <IconPoints points={strategyPoints} />
 
-      <Divider />
-
-      <SectionHeading id="ai-content-studio">Building the AI Content Studio (0→1)</SectionHeading>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        With no existing infrastructure for localized AI asset production, I
-        built a new operating model by influencing crucial partners.
-      </p>
-      <IconPoints points={studioPoints} />
-
-      <Divider />
-
-      <SectionHeading id="india-campaign">Our first campaign: India Independence Day</SectionHeading>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        AI Images had chronic issues with awareness, comprehension, and need:
-      </p>
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        {funnelHealth.map((metric) => (
-          <InShortCard key={metric.name} label={metric.name}>
-            <p className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-              {metric.value}
-            </p>
-            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{metric.detail}</p>
-          </InShortCard>
-        ))}
-      </div>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        DS findings showed that holiday celebrations are the single biggest
-        motivator for marginal users to try GenAI image creation. We needed a
-        low-friction, contextual nudge at the right cultural moment.
-      </p>
 
       <h3 className="text-lg font-semibold mt-8 mb-4">
         Prioritizing markets and curating a culturally sensitive holiday calendar
@@ -571,69 +557,24 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         calendar: Indian and Indonesian Independence Days.
       </p>
 
-      <h3 className="text-lg font-semibold mt-8 mb-4">What we built</h3>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        We built a localized animation in the attachment tray that swaps the
-        AI Images icon with a national flag (🇮🇳 India on Aug 15, 🇮🇩 Indonesia
-        on Aug 17) to inspire people to generate celebratory Independence Day
-        images via the Imagine Intents bottom sheet.
-      </p>
-      <GoalPanel
-        Icon={Zap}
-        eyebrow="The pilot"
-        headline={
-          <>
-            A <Accent>24-hour</Accent> cross-functional sprint to catch a viral
-            trend.
-          </>
-        }
-      >
-        Our social media team signaled a viral trend in patriotic content in
-        India. We shipped Independence Day AI image content so people could
-        celebrate in their WhatsApp statuses and chats.
-      </GoalPanel>
+      <Divider />
 
-      <h3 className="text-lg font-semibold mt-6 mb-4">In execution: Independence Day in WhatsApp</h3>
-      <SplitWithScreen
-        screen={
-          <Screen
-            src="/work/whatsapp-genai-cultural-campaigns/genai-cultural-campaigns-thumbnail.png"
-            alt="Create with Meta AI screen in WhatsApp showing a generated Happy Independence Day image with the Indian flag, plus alternate image options"
-            width={473}
-            height={1024}
-            caption="Creating an Independence Day image with Meta AI."
-          />
-        }
-      >
-        <p className="font-semibold text-zinc-900 dark:text-zinc-100 mb-4">The result</p>
-        <IconPoints points={indiaResultPoints} />
-      </SplitWithScreen>
+      <SectionHeading id="ai-content-studio">Building the AI Content Studio (0→1)</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        With no existing infrastructure for localized AI asset production, I
+        built a new operating model by influencing crucial partners.
+      </p>
+      <IconPoints points={studioPoints} />
 
       <Divider />
 
-      <SectionHeading id="scaling-model">Scaling the campaign model</SectionHeading>
+      <SectionHeading id="prompt-library">Building the prompt library</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        I codified the approach into a repeatable global playbook, leading to
-        sustained gains across the 2026 calendar.
-      </p>
-      <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        {scaledCampaigns.map((campaign) => (
-          <InShortCard key={campaign.name} label={campaign.name}>
-            <p className="text-3xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
-              {campaign.value}
-            </p>
-            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{campaign.detail}</p>
-          </InShortCard>
-        ))}
-      </div>
-
-      <Divider />
-
-      <SectionHeading id="prompt-library">Inside the prompt library</SectionHeading>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        These are the prompts behind the Independence Day inspiration tiles for
-        India and Indonesia. Each one spells out the palette, composition, and
-        render style, so the output feels local rather than generic.
+        With the markets and holidays prioritized, we moved into the model
+        work: a prompt library for each moment, starting with India and
+        Indonesia Independence Day. Each prompt spells out the palette,
+        composition, and render style, so the output feels local rather than
+        generic.
       </p>
       {campaignPrompts.map((campaign) => (
         <div key={campaign.market} className="mb-8">
@@ -665,6 +606,43 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         </div>
       ))}
 
+      <Divider />
+
+      <SectionHeading id="cultural-review">Reviewing every prompt for cultural sensitivity</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        Before anything shipped, I set up a streamlined review framework so
+        every AI-generated asset was safe, inclusive, and globally compliant.
+        Each prompt and its images went through two layers of review:
+      </p>
+      <ol className="mb-8 flex flex-wrap items-center gap-2" aria-label="Review path">
+        {reviewSteps.map((step, i) => (
+          <li key={step} className="flex items-center gap-2">
+            <span
+              className={
+                i === 0 || i === reviewSteps.length - 1
+                  ? "rounded-full bg-zinc-900 dark:bg-zinc-100 px-3 py-1 text-sm font-medium text-white dark:text-zinc-900"
+                  : "rounded-full border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1 text-sm font-medium text-emerald-800 dark:text-emerald-300"
+              }
+            >
+              {step}
+            </span>
+            {i < reviewSteps.length - 1 && (
+              <ArrowRight className="size-4 text-zinc-400" aria-hidden />
+            )}
+          </li>
+        ))}
+      </ol>
+      <IconPoints points={reviewPoints} />
+
+      <Divider />
+
+      <SectionHeading id="launch">Launching in WhatsApp</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        We built a localized animation in the attachment tray that swaps the
+        AI Images icon with a national flag (🇮🇳 India on Aug 15, 🇮🇩 Indonesia
+        on Aug 17) to inspire people to generate celebratory Independence Day
+        images via the Imagine Intents bottom sheet.
+      </p>
       <h3 className="text-lg font-semibold mt-8 mb-4">
         In execution: Holiday content across surfaces
       </h3>
@@ -680,7 +658,13 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
           <div className="grid grid-cols-3 gap-3 sm:gap-6">
             {row.screens.map((screen) => (
               <figure key={screen.src}>
-                <div className="aspect-[353/763] overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-900">
+                {/* Rounding is a share of the frame's size and larger than any source
+                    screenshot's own corners, so their white corners are clipped and
+                    every phone has the same shape at any width. */}
+                <div
+                  className="aspect-[353/763] overflow-hidden bg-zinc-900 ring-1 ring-zinc-200 dark:ring-zinc-800"
+                  style={{ borderRadius: "11% / 5.1%" }}
+                >
                   <Image
                     src={screen.src}
                     alt={screen.alt}
@@ -725,25 +709,37 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
       <Divider />
 
       <SectionHeading id="impact">The impact</SectionHeading>
-      <StatsPanel Icon={ArrowUpRight} eyebrow="A new growth trajectory" stats={impactStats}>
-        <p className="text-sm text-zinc-400">
-          Moving from a centralized, static model to a localized, high-velocity
-          GTM engine turned content into a primary conversion lever. It turned
-          a regression into a sustained global growth engine, and set a new
-          framework for how AI products can achieve true global resonance.
-        </p>
-      </StatsPanel>
-
-      <h3 className="text-lg font-semibold mt-8 mb-4">The entry point upsell</h3>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        The flag animation in the attachment tray improved the top of the
-        funnel, and people went on to prompt and send out the celebration
-        images.
+      <p className="text-zinc-600 dark:text-zinc-400 mb-8">
+        India and Indonesia celebrate Independence Day two days apart, so the
+        two launches played out as one moment. The impact builds from the first
+        tap on a flag to a reversed international trend.
       </p>
-      <div className="mb-8 grid gap-4 sm:grid-cols-2">
-        {entryPointResults.map((result) => (
+
+      <NumberedLabel index={1} part="Top of the funnel" title="The flag got people in the door" size="lg" />
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        Swapping the AI Images icon for a national flag turned a feature people
+        overlooked into a timely invitation.
+      </p>
+      <div className="mb-10 grid gap-4 sm:grid-cols-2">
+        {flagTapResults.map((result) => (
           <InShortCard key={result.market} label={result.market}>
-            <dl className="space-y-4">
+            <p className="text-4xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
+              {result.value}
+            </p>
+            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{result.label}</p>
+          </InShortCard>
+        ))}
+      </div>
+
+      <NumberedLabel index={2} part="Creation" title="People prompted and sent the celebration images" size="lg" />
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        The taps turned into real usage: people generated Independence Day
+        images and shared them in their chats.
+      </p>
+      <div className="mb-10 grid gap-4 sm:grid-cols-2">
+        {creationResults.map((result) => (
+          <InShortCard key={result.market} label={result.market}>
+            <dl className="grid grid-cols-2 gap-4">
               {result.stats.map((stat) => (
                 <div key={stat.label}>
                   <dt className="sr-only">{stat.label}</dt>
@@ -761,6 +757,16 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
           </InShortCard>
         ))}
       </div>
+
+      <NumberedLabel index={3} part="The outcome" title="A holiday week became a new growth trajectory" size="lg" />
+      <StatsPanel Icon={ArrowUpRight} eyebrow="A new growth trajectory" stats={impactStats}>
+        <p className="text-sm text-zinc-400">
+          Moving from a centralized, static model to a localized, high-velocity
+          GTM engine turned content into a primary conversion lever. It turned
+          a regression into a sustained global growth engine, and set a new
+          framework for how AI products can achieve true global resonance.
+        </p>
+      </StatsPanel>
     </article>
   );
 }
