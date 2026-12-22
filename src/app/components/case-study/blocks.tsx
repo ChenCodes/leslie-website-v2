@@ -17,7 +17,7 @@ export function CaseStudyHero({
   eyebrow,
   title,
   subtitle,
-  tags,
+  tags = [],
   illustration,
   floatingTags = [],
 }: {
@@ -25,7 +25,7 @@ export function CaseStudyHero({
   /** Wrap the key word in <HeroAccent> for the gradient treatment. */
   title: ReactNode;
   subtitle: string;
-  tags: string[];
+  tags?: string[];
   illustration: ReactNode;
   /** Small labels floated around the illustration; `className` positions each one absolutely. */
   floatingTags?: { Icon: LucideIcon; label: string; className: string }[];
@@ -45,16 +45,18 @@ export function CaseStudyHero({
             {title}
           </h1>
           <p className="mt-5 max-w-md text-lg text-zinc-600 dark:text-zinc-400">{subtitle}</p>
-          <ul className="mt-6 flex flex-wrap gap-2 text-sm">
-            {tags.map((item) => (
-              <li
-                key={item}
-                className="rounded-full border border-zinc-200 dark:border-zinc-700 bg-white/70 dark:bg-zinc-900/70 px-3 py-1 text-zinc-700 dark:text-zinc-300"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+          {tags.length > 0 && (
+            <ul className="mt-6 flex flex-wrap gap-2 text-sm">
+              {tags.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-zinc-200 dark:border-zinc-700 bg-white/70 dark:bg-zinc-900/70 px-3 py-1 text-zinc-700 dark:text-zinc-300"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className="relative mx-auto w-full max-w-xs py-6">
           {illustration}

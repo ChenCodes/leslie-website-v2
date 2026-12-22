@@ -61,13 +61,6 @@ const inShortWorkstreams = [
   { name: "Activation", goal: "Build trust as people connect Muse to WhatsApp." },
 ];
 
-const solutionFoundations = [
-  "Locked brand taxonomy",
-  "Data-backed variant testing",
-  "Capability hierarchy",
-  "Transparent privacy promises",
-];
-
 const launchPoints: IconPoint[] = [
   {
     Icon: Megaphone,
@@ -200,11 +193,6 @@ const indiaFieldPoints: IconPoint[] = [
   },
 ];
 
-const launchStats = [
-  { value: "10M+", label: "people set up Muse personal agents in just six weeks" },
-  { value: "~25%", label: "of people who set up Muse now use it daily" },
-];
-
 const bannedTerms = ["assistant", "bot", "companion", "copilot"];
 
 const hookTerritories = [
@@ -213,14 +201,14 @@ const hookTerritories = [
   { name: "Abstract relief (“Your life, handled”)", status: "Underperformed" },
 ];
 
-/** FB Top of Feed copy test, ~120K unique users per arm. Same asset and "Try Muse" CTA across arms. */
+/** Facebook feed copy test, ~120K unique users per arm. Same asset and "Try Muse" CTA across arms. */
 const copyTestResults = [
-  { id: "vv7", title: "Meet Muse, the AI you can customize", angle: "Customization", ctr: 0.593, tier: 1 },
-  { id: "vv2", title: "Meet Muse, your new personal AI agent", angle: "Specific tasks: canceling subscriptions, catching price drops", ctr: 0.59, tier: 1 },
-  { id: "vv1", title: "Meet Muse, your new personal AI agent", angle: "Everyday tasks: reservations, groceries, calendar", ctr: 0.507, tier: 2 },
-  { id: "vv5", title: "Your life, handled", angle: "Abstract headline", ctr: 0.471, tier: 3 },
-  { id: "vv6", title: "Your to-dos, handled", angle: "Abstract headline", ctr: 0.39, tier: 3 },
-  { id: "vv4", title: "Let Muse take things off your plate", angle: "Abstract headline", ctr: 0.288, tier: 3 },
+  { id: "vv7", title: "Meet Muse, the AI you can customize", angle: "Customization", ctr: 0.593, clicks: 755, users: 127322, tier: 1 },
+  { id: "vv2", title: "Meet Muse, your new personal AI agent", angle: "Specific tasks: canceling subscriptions, catching price drops", ctr: 0.59, clicks: 681, users: 115443, tier: 1 },
+  { id: "vv1", title: "Meet Muse, your new personal AI agent", angle: "Everyday tasks: reservations, groceries, calendar", ctr: 0.507, clicks: 610, users: 120354, tier: 2 },
+  { id: "vv5", title: "Your life, handled", angle: "Abstract headline", ctr: 0.471, clicks: 562, users: 119211, tier: 3 },
+  { id: "vv6", title: "Your to-dos, handled", angle: "Abstract headline", ctr: 0.39, clicks: 486, users: 124478, tier: 3 },
+  { id: "vv4", title: "Let Muse take things off your plate", angle: "Abstract headline", ctr: 0.288, clicks: 366, users: 127087, tier: 3 },
 ];
 
 const testPrinciples = [
@@ -242,7 +230,7 @@ const testPrinciples = [
 ];
 
 const capabilityRanking = [
-  "Managing email and inbox",
+  "Managing email and calendar",
   "Booking reservations",
   "Tracking prices and deals",
 ];
@@ -281,7 +269,7 @@ function CopyTestChart() {
           Click-through rate by headline
         </span>
         <span className="text-xs text-zinc-500 dark:text-zinc-400">
-          FB Top of Feed · 734K users · 6 variants
+          Facebook&apos;s feed · 734K users · 6 variants
         </span>
       </figcaption>
       <ol className="space-y-4">
@@ -294,8 +282,11 @@ function CopyTestChart() {
                 </span>
                 <span className="block text-xs text-zinc-500 dark:text-zinc-400">{r.angle}</span>
               </span>
-              <span className="shrink-0 tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
-                {r.ctr.toFixed(3)}%
+              <span className="shrink-0 text-right tabular-nums">
+                <span className="block font-semibold text-zinc-900 dark:text-zinc-100">{r.ctr.toFixed(3)}%</span>
+                <span className="block text-xs text-zinc-500 dark:text-zinc-400">
+                  {r.clicks} of {r.users.toLocaleString("en-US")} tapped
+                </span>
               </span>
             </div>
             <div className="h-2 rounded-full bg-zinc-200/60 dark:bg-zinc-800">
@@ -365,7 +356,6 @@ export function MuseWhatsAppHero() {
         </>
       }
       subtitle="Data-backed upsells and trust-first onboarding for a personal AI agent."
-      tags={["Content Design Lead", "Muse Tiger Team", "Promotion · Privacy"]}
       illustration={<HeroIllustration />}
       floatingTags={heroTasks}
     />
@@ -405,28 +395,18 @@ export default function MuseWhatsAppContent() {
           </p>
           <p className="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">Content Design Lead</p>
           <p className="text-zinc-700 dark:text-zinc-300">
-            I owned the content strategy for promotion and activation, and partnered with
-            legal counsel on privacy copy.
+            I owned the content strategy for promoting Muse on WhatsApp and
+            for activation, and partnered with legal counsel on privacy copy.
           </p>
         </div>
         <div className="sm:col-span-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
             The solution
           </p>
-          <p className="text-zinc-700 dark:text-zinc-300 mb-4">
+          <p className="text-zinc-700 dark:text-zinc-300">
             One end-to-end content framework that built trust at every step,
             from first promotion to setup.
           </p>
-          <ul className="flex flex-wrap gap-2">
-            {solutionFoundations.map((item) => (
-              <li
-                key={item}
-                className="rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-1 text-sm text-zinc-700 dark:text-zinc-300"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
@@ -451,9 +431,11 @@ export default function MuseWhatsAppContent() {
 
       <h3 className="text-lg font-semibold mt-6 mb-2">Starting with data: an early Facebook copy test</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        Before Muse came to WhatsApp, we tested six headlines on Facebook Top of
-        Feed. Each variant used the same image and the same &ldquo;Try
-        Muse&rdquo; button, so the copy was the only difference.
+        We had one week to build the promotional strategy, so I needed to
+        ground myself in data as soon as possible. I pulled from copy testing
+        Facebook had run before WhatsApp launched Muse: six headlines on
+        Facebook&apos;s feed. Each variant used the same image and the same
+        &ldquo;Try Muse&rdquo; button, so the copy was the only difference.
       </p>
       <CopyTestChart />
 
@@ -576,8 +558,10 @@ export default function MuseWhatsAppContent() {
         <li className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
           <NumberedLabel index={3} part="Body copy" title="Capability hierarchy" />
           <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
-            Body copy follows the top-performing capabilities from cross-Meta
-            testing, in this order:
+            WhatsApp UX Research pulled from the latest AI research on what
+            people want an AI to do for them, then looked for overlaps with
+            what Muse does best. These use cases were the result, and body copy
+            leads with them in this order:
           </p>
           <ol className="space-y-2 mb-3">
             {capabilityRanking.map((capability, i) => (
@@ -747,51 +731,19 @@ export default function MuseWhatsAppContent() {
           <ArrowUpRight className="size-4" aria-hidden />
           Muse took off
         </p>
-        <dl className="grid gap-6 sm:grid-cols-2 mb-4">
-          {launchStats.map((stat) => (
-            <div key={stat.value}>
-              <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <span className="block text-5xl md:text-6xl font-semibold tracking-tight text-emerald-400">
-                  {stat.value}
-                </span>
-                <span className="mt-2 block text-zinc-300">{stat.label}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mb-8 text-sm text-zinc-400">
-          Totals across all Meta apps. With its sheer number of users, WhatsApp
-          is known to be a primary driver of Meta&apos;s AI metrics.
+        <p>
+          <span className="block text-5xl md:text-6xl font-semibold tracking-tight text-emerald-400">
+            4M
+          </span>
+          <span className="mt-2 block text-lg text-zinc-200">
+            WhatsApp users use Muse daily on WhatsApp, just a month and a half
+            after launch.
+          </span>
         </p>
-        <blockquote className="border-l-2 border-emerald-400 pl-4">
-          <p className="text-lg md:text-xl font-medium leading-snug">
-            &ldquo;In just a month and a half, more than 10 million people in
-            the U.S. and Canada have set up Muse personal agents.&rdquo;
-          </p>
-          <footer className="mt-3 text-sm text-zinc-400">
-            Mark Zuckerberg, Meta Q3 2026 earnings call, October 21, 2026. Reported
-            by TechCrunch:{" "}
-            <a
-              href="https://techcrunch.com/2026/10/21/meta-wants-to-pay-for-its-broad-ai-buildout-with-a-newly-created-class-of-stock/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-white"
-            >
-              quote
-            </a>
-            ,{" "}
-            <a
-              href="https://techcrunch.com/2026/10/21/meta-says-muse-has-over-10m-users-with-shopping-a-top-activity/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-white"
-            >
-              daily use
-            </a>
-            .
-          </footer>
-        </blockquote>
+        <p className="mt-4 text-sm text-zinc-400">
+          They signed up for Muse through the promotional entry points and the
+          new Muse button.
+        </p>
       </div>
 
       <h3 className="text-lg font-semibold mt-6 mb-4">In the field: India</h3>

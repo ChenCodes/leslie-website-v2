@@ -117,36 +117,35 @@ export function AIStickersPreview() {
   );
 }
 
+const culturalPhones = [
+  {
+    src: "/work/whatsapp-genai-cultural-campaigns/thumb-phone-indonesia.png",
+    width: 440,
+    height: 950,
+    className: "-rotate-6 translate-y-[6%]",
+  },
+  {
+    src: "/work/whatsapp-genai-cultural-campaigns/thumb-phone-android.png",
+    width: 538,
+    height: 1164,
+    className: "rotate-6",
+  },
+];
+
 export function CulturalCampaignsPreview() {
   return (
-    <div className="absolute inset-0 bg-linear-to-br from-orange-300 via-amber-50 to-green-600">
-      <div className="absolute inset-0 grid grid-cols-[1fr_auto] items-center gap-[5%] px-[7%]">
-        <div className="flex flex-col items-start gap-3">
-          <span className="flex items-center gap-1.5 rounded-full bg-zinc-950 px-3 py-1.5 text-xs font-medium text-white shadow-lg">
-            <Sparkles className="size-3.5 text-fuchsia-300" aria-hidden />
-            Create with Meta AI
-          </span>
-          <div className="w-full max-w-44 overflow-hidden rounded-lg bg-zinc-950 p-1 shadow-lg">
-            <Image
-              src="/work/whatsapp-genai-cultural-campaigns/thumb-variants.png"
-              alt=""
-              width={344}
-              height={84}
-              className="w-full h-auto"
-            />
+    <div className="absolute inset-0 overflow-hidden bg-linear-to-br from-orange-300 via-amber-50 to-green-600">
+      {/* Indonesia and India Independence Day prompts, rising from the bottom edge */}
+      <div className={`absolute inset-x-0 top-[9%] flex justify-center gap-[4%] ${lift}`}>
+        {culturalPhones.map((phone) => (
+          <div
+            key={phone.src}
+            className={`w-[35%] shrink-0 overflow-hidden shadow-2xl shadow-green-950/50 ${phone.className}`}
+            style={{ borderRadius: "11% / 5.2%" }}
+          >
+            <Image src={phone.src} alt="" width={phone.width} height={phone.height} className="w-full h-auto" />
           </div>
-        </div>
-        <div className={`h-full flex items-center ${lift}`}>
-          <div className="aspect-square h-[78%] rotate-3 overflow-hidden rounded-2xl shadow-2xl shadow-green-950/40 ring-4 ring-white">
-            <Image
-              src="/work/whatsapp-genai-cultural-campaigns/thumb-card.png"
-              alt=""
-              width={438}
-              height={439}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );

@@ -5,15 +5,22 @@ import type { WorkProject } from "./components/WorkCard";
 import CaseBiteCard from "./components/CaseBiteCard";
 import WorkedAt from "./components/WorkedAt";
 import {
-  AIStickersPreview,
   CulturalCampaignsPreview,
   MusePreview,
-  PlaybookPreview,
   PollsPreview,
 } from "./components/ThumbnailPreviews";
 import type { CaseBiteItem } from "./components/CaseBiteCard";
 
 const placeholderProjects: WorkProject[] = [
+  {
+    name: "Driving GenAI Adoption with Cultural Campaigns",
+    project: "Regional holidays, AI Content Studio, and global GenAI growth",
+    slug: "whatsapp-genai-cultural-campaigns",
+    previewImage:
+      "/work/whatsapp-genai-cultural-campaigns/genai-cultural-campaigns-thumbnail.png",
+    previewObjectPosition: "50% 42%",
+    preview: <CulturalCampaignsPreview />,
+  },
   {
     name: "Growing Muse on WhatsApp",
     project: "Data-backed upsells and trust-first onboarding for a personal AI agent",
@@ -36,33 +43,22 @@ const placeholderProjects: WorkProject[] = [
     previewImage: "/work/whatsapp-polls/polls-thumbnail.png",
     preview: <PollsPreview />,
   },
-  {
-    name: "AI Stickers on WhatsApp",
-    project: "Driving awareness and early adoption",
-    slug: "ai-stickers-whatsapp",
-    previewImage: "/work/ai-stickers-whatsapp/ai-stickers-thumbnail-2.jpg",
-    preview: <AIStickersPreview />,
-  },
-  {
-    name: "Driving GenAI Adoption with Cultural Campaigns",
-    project: "Regional holidays, AI Content Studio, and global GenAI growth",
-    slug: "whatsapp-genai-cultural-campaigns",
-    previewImage:
-      "/work/whatsapp-genai-cultural-campaigns/genai-cultural-campaigns-thumbnail.png",
-    previewObjectPosition: "50% 42%",
-    preview: <CulturalCampaignsPreview />,
-  },
-  {
-    name: "AI Communications Playbook",
-    project: "An org-wide framework for design consistency and faster decision making",
-    slug: "ai-communications-playbook",
-    passwordProtected: true,
-    previewImage: "/work/ai-communications-playbook/decision-tree-thumbnail-2.png",
-    preview: <PlaybookPreview />,
-  },
 ];
 
 const caseBites: CaseBiteItem[] = [
+  {
+    name: "AI communications playbook",
+    title: "An org-wide framework for design consistency",
+    slug: "ai-communications-playbook",
+    href: "/work/ai-communications-playbook",
+    passwordProtected: true,
+  },
+  {
+    name: "AI Stickers on WhatsApp",
+    title: "Driving awareness and early adoption",
+    slug: "ai-stickers-whatsapp",
+    href: "/work/ai-stickers-whatsapp",
+  },
   {
     name: "Introducing video messages at WhatsApp",
     title: "WhatsApp video messages",
@@ -200,7 +196,7 @@ export default function Home() {
         {/* Work projects: GIF + name + project + year + status */}
         <section className="px-6 md:px-10 max-w-6xl mx-auto mt-14 md:mt-16">
           <SectionHeader eyebrow="Selected work" title="Case studies" />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {placeholderProjects.map((project) => (
               <WorkCard key={project.slug} project={project} />
             ))}
@@ -216,7 +212,7 @@ export default function Home() {
             title="Case bites"
             description="Focused content problems, solved in a few words."
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {caseBites.map((item) => (
               <CaseBiteCard key={item.slug} item={item} />
             ))}
