@@ -32,16 +32,16 @@ export const museWhatsAppSections: CaseStudySection[] = [
 
 const inShortConstraints = [
   {
-    label: "Time",
-    text: "About seven business days. The launch came a couple of months earlier than planned.",
+    label: "Barely a week",
+    text: "About seven business days, after the launch moved up a couple of months.",
   },
   {
-    label: "Research",
-    text: "No time for extensive UX research or WhatsApp-specific content testing, so we had to be scrappy with what we had.",
+    label: "No WhatsApp data",
+    text: "No time for UX research or WhatsApp-specific content testing.",
   },
   {
-    label: "Guidelines",
-    text: "No content system or guidelines for writing about Muse yet.",
+    label: "No playbook",
+    text: "No content system or guidelines for writing about Muse.",
   },
 ];
 
@@ -79,8 +79,6 @@ function ExecutionHeading({ children }: { children: React.ReactNode }) {
   return <h3 className="text-lg font-semibold mt-14 mb-4">{children}</h3>;
 }
 
-const bannedTerms = ["assistant", "bot", "companion", "copilot"];
-
 /** Facebook feed copy test, ~120K unique users per arm. Same asset and "Try Muse" CTA across arms. */
 const copyTestResults = [
   { id: "vv7", title: "Meet Muse, the AI you can customize", angle: "Customization", ctr: 0.593, clicks: 755, users: 127322, tier: 1 },
@@ -95,17 +93,32 @@ const testPrinciples = [
   {
     area: "Branding",
     finding: "The top three variants all opened with “Meet Muse.” The three abstract headlines finished last.",
-    rule: "Every first touch introduces Muse by name with one locked descriptor: “Meet Muse, your personal AI agent.”",
+    rule: "Every first touch introduces Muse by name with the top-performing descriptor: “Meet Muse, your personal AI agent.”",
   },
   {
     area: "Value proposition",
-    finding: "Same headline, sharper tasks: naming specific chores lifted CTR from 0.507% to 0.590% (p = 0.019).",
+    finding: "Same headline, sharper tasks: naming specific chores lifted taps from 51 to 59 per 10,000 people (p = 0.019).",
     rule: "Lead with the concrete tasks Muse handles, like managing email, booking reservations, and tracking prices.",
   },
   {
     area: "Writing for CTAs and promotions",
-    finding: "“Your life, handled” and its siblings promised a feeling. The weakest got about half the top variant's CTR.",
+    finding: "“Your life, handled” and its siblings promised a feeling. The weakest got about half the taps of the top headline.",
     rule: "Say what people get, not how they'll feel. Start with a verb, name the task, and end on “Try Muse.”",
+  },
+];
+
+const contentPrinciples = [
+  {
+    title: "Specificity wins, whether it's tasks or features.",
+    text: "The two winners took different angles but both named concrete things people can do, like \u201ccanceling subscriptions\u201d and \u201cdesign its avatar.\u201d Telling people exactly what they'll get beats telling them how they'll feel.",
+  },
+  {
+    title: "Name the product in the headline.",
+    text: "The top three headlines all opened with \u201cMeet Muse.\u201d On a discovery surface, people need to know what they're tapping into.",
+  },
+  {
+    title: "Abstract, aspirational positioning underperforms.",
+    text: "\u201cYour life, handled,\u201d \u201cYour to-dos, handled,\u201d and \u201cLet Muse take things off your plate\u201d finished in the bottom three. When people have no relationship with Muse yet, concrete specifics beat emotional promises.",
   },
 ];
 
@@ -139,41 +152,51 @@ const tierBar: Record<number, string> = {
   3: "bg-zinc-300 dark:bg-zinc-700",
 };
 
-/** Horizontal CTR bars; widths are relative to the top variant. */
+/** Taps per 10,000 people who saw each headline (CTR × 10,000), drawn as a lollipop chart. */
 function CopyTestChart() {
-  const max = Math.max(...copyTestResults.map((r) => r.ctr));
+  const per10k = (ctr: number) => Math.round(ctr * 100);
+  const max = 60;
   return (
     <figure className="mb-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
-      <figcaption className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+      <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-          Click-through rate by headline
+          Taps per 10,000 people who saw each headline
         </span>
         <span className="text-xs text-zinc-500 dark:text-zinc-400">
-          Facebook&apos;s feed · 734K users · 6 variants
+          Facebook&apos;s feed · 734K people · ~120K per headline
         </span>
       </figcaption>
-      <ol className="space-y-4">
-        {copyTestResults.map((r) => (
-          <li key={r.id}>
-            <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
-              <span className="min-w-0">
-                <span className={r.tier === 3 ? "text-zinc-500 dark:text-zinc-400" : "font-medium text-zinc-900 dark:text-zinc-100"}>
-                  &ldquo;{r.title}&rdquo;
+      <ol className="space-y-5">
+        {copyTestResults.map((r) => {
+          const value = per10k(r.ctr);
+          const strong = r.tier !== 3;
+          return (
+            <li key={r.id}>
+              <p className={`text-sm ${strong ? "font-medium text-zinc-900 dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400"}`}>
+                &ldquo;{r.title}&rdquo;
+                <span className="ml-2 text-xs font-normal text-zinc-500 dark:text-zinc-400">{r.angle}</span>
+              </p>
+              <div className="relative mt-2 h-8">
+                <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-zinc-200 dark:bg-zinc-800" aria-hidden />
+                <span
+                  className={`absolute left-0 top-1/2 h-0.5 -translate-y-1/2 ${tierBar[r.tier]}`}
+                  style={{ width: `calc(${(value / max) * 100}% - 1rem)` }}
+                  aria-hidden
+                />
+                <span
+                  className={`absolute top-1/2 flex size-8 -translate-x-full -translate-y-1/2 items-center justify-center rounded-full text-sm font-semibold tabular-nums ${
+                    strong
+                      ? "bg-emerald-500 text-white dark:text-zinc-950"
+                      : "bg-zinc-300 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200"
+                  }`}
+                  style={{ left: `${(value / max) * 100}%` }}
+                >
+                  {value}
                 </span>
-                <span className="block text-xs text-zinc-500 dark:text-zinc-400">{r.angle}</span>
-              </span>
-              <span className="shrink-0 text-right tabular-nums">
-                <span className="block font-semibold text-zinc-900 dark:text-zinc-100">{r.ctr.toFixed(3)}%</span>
-                <span className="block text-xs text-zinc-500 dark:text-zinc-400">
-                  {r.clicks} of {r.users.toLocaleString("en-US")} tapped
-                </span>
-              </span>
-            </div>
-            <div className="h-2 rounded-full bg-zinc-200/60 dark:bg-zinc-800">
-              <div className={`h-2 rounded-full ${tierBar[r.tier]}`} style={{ width: `${(r.ctr / max) * 100}%` }} />
-            </div>
-          </li>
-        ))}
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </figure>
   );
@@ -251,8 +274,8 @@ export default function MuseWhatsAppContent() {
             The context
           </p>
           <p className="text-zinc-700 dark:text-zinc-300">
-            A high-stakes launch. Mark Zuckerberg tasked WhatsApp&apos;s Muse
-            Tiger Team with driving Muse growth on WhatsApp.
+            Mark Zuckerberg wanted WhatsApp to roll out new entry points to
+            Muse and get people engaging with it from day one.
           </p>
         </div>
         <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
@@ -284,9 +307,26 @@ export default function MuseWhatsAppContent() {
           </p>
           <p className="text-zinc-700 dark:text-zinc-300">
             I codified a scalable writing framework for branding, value
-            propositions, education, and CTAs. It reached 4M daily active users,
-            with zero missed deadlines.
+            propositions, education, and CTAs, so five teams could ship
+            consistent copy fast, with zero missed deadlines.
           </p>
+        </div>
+        <div className="sm:col-span-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
+            Key impact
+          </p>
+          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {[
+              { value: "4M", label: "daily active users on WhatsApp in six weeks, ~5× faster than planned" },
+            ].map((stat) => (
+              <div key={stat.value}>
+                <p className="text-3xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -311,11 +351,9 @@ export default function MuseWhatsAppContent() {
 
       <h3 className="text-lg font-semibold mt-12 mb-3">Starting with data: an early Facebook copy test</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        We had one week to build the promotional strategy, so I needed to
-        ground myself in data as soon as possible. I pulled from copy testing
-        Facebook had run before WhatsApp launched Muse: six headlines on
-        Facebook&apos;s feed. Each variant used the same image and the same
-        &ldquo;Try Muse&rdquo; button, so the copy was the only difference.
+        With one week to build the strategy, I needed data fast. Facebook had
+        already tested six Muse headlines in its feed, with the same image and
+        &ldquo;Try Muse&rdquo; button on each. Only the copy changed.
       </p>
       <CopyTestChart />
 
@@ -348,7 +386,9 @@ export default function MuseWhatsAppContent() {
             </p>
             <WinnerBadge>Hero</WinnerBadge>
           </div>
-          <p className="text-3xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">0.590%</p>
+          <p className="text-3xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+            59 <span className="text-base font-normal text-zinc-500 dark:text-zinc-400">per 10K</span>
+          </p>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">The heart of the product</p>
         </div>
         <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
@@ -358,7 +398,9 @@ export default function MuseWhatsAppContent() {
             </p>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">Supporting edge</span>
           </div>
-          <p className="text-3xl font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">0.593%</p>
+          <p className="text-3xl font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">
+            59 <span className="text-base font-normal">per 10K</span>
+          </p>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">A nice extra, not the reason to try Muse</p>
         </div>
       </div>
@@ -379,7 +421,7 @@ export default function MuseWhatsAppContent() {
         <li className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
           <NumberedLabel index={1} part="Announcement header" title="Canonical taxonomy" />
           <CopySample>New: Meet Muse, your personal AI agent</CopySample>
-          <dl className="grid gap-3 sm:grid-cols-2 text-sm mb-4">
+          <dl className="grid gap-3 sm:grid-cols-2 text-sm">
             <div>
               <dt className="text-zinc-500 dark:text-zinc-400 mb-1">Locked brand descriptor</dt>
               <dd className="text-zinc-900 dark:text-zinc-100">&ldquo;Muse, your personal AI agent&rdquo;</dd>
@@ -389,20 +431,6 @@ export default function MuseWhatsAppContent() {
               <dd className="text-zinc-900 dark:text-zinc-100">&ldquo;Meet Muse&rdquo; (all top three headlines)</dd>
             </div>
           </dl>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">
-            Strict guardrails: Muse is always referred to as{" "}
-            <strong className="text-zinc-900 dark:text-zinc-100">&ldquo;it,&rdquo;</strong> never as:
-          </p>
-          <ul className="flex flex-wrap gap-2">
-            {bannedTerms.map((term) => (
-              <li
-                key={term}
-                className="rounded-full border border-zinc-300 dark:border-zinc-700 px-3 py-1 text-sm text-zinc-500 dark:text-zinc-400 line-through"
-              >
-                {term}
-              </li>
-            ))}
-          </ul>
         </li>
 
         {/* 2. Leading line */}
@@ -462,12 +490,32 @@ export default function MuseWhatsAppContent() {
             ))}
           </ul>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Of four options, I chose{" "}
-            <strong className="text-zinc-900 dark:text-zinc-100">&ldquo;Try Muse,&rdquo;</strong>{" "}
-            the existing top performer. Data showed it best balanced brand
-            clarity and low friction on in-product upsell cards.
+            Of four options, we chose{" "}
+            <strong className="text-zinc-900 dark:text-zinc-100">&ldquo;Try Muse.&rdquo;</strong>{" "}
+            A fast huddle with content designers across Meta&apos;s family of
+            apps landed on it as the best balance of brand clarity, simplicity,
+            and an action-oriented tone.
           </p>
         </li>
+      </ol>
+
+      <h3 className="text-lg font-semibold mt-16 mb-3">Muse content principles</h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        I extracted three principles from the test findings to guide all Muse
+        copy:
+      </p>
+      <ol className="space-y-6">
+        {contentPrinciples.map((item, i) => (
+          <li key={item.title} className="flex gap-4">
+            <span className="w-5 shrink-0 text-sm font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+              {i + 1}
+            </span>
+            <div>
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">{item.title}</p>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{item.text}</p>
+            </div>
+          </li>
+        ))}
       </ol>
 
       <ExecutionHeading>In execution: The official WhatsApp chat</ExecutionHeading>
@@ -482,9 +530,10 @@ export default function MuseWhatsAppContent() {
         }
       >
         <p className="text-zinc-600 dark:text-zinc-400">
-          Our first major promotion ran where WhatsApp announces new features.
-          People open it on purpose, so a promotion there doesn&apos;t interrupt
-          them. It used all four parts of the framework.
+          Our first major promotion ran in the official WhatsApp chat, where we
+          post PSAs about new features. It&apos;s a high-intent space: people
+          open it on purpose to learn what&apos;s new. The message used all four
+          parts of the framework.
         </p>
       </SplitWithScreen>
 
@@ -593,11 +642,26 @@ export default function MuseWhatsAppContent() {
             4M
           </span>
           <span className="mt-2 block text-lg text-zinc-200">
-            people use Muse daily on WhatsApp, just a month and a half after
-            launch.
+            people use Muse daily on WhatsApp, six weeks after launch.
           </span>
         </p>
-        <p className="mt-4 text-sm text-zinc-400">
+        <dl className="mt-6 grid gap-4 border-t border-zinc-800 pt-6 sm:grid-cols-3">
+          {[
+            { label: "Goal", value: "2M in 2 months" },
+            { label: "Expected", value: "4M around month 8" },
+            { label: "Actual", value: "4M in 6 weeks, ~5× faster" },
+          ].map((row) => (
+            <div key={row.label}>
+              <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{row.label}</dt>
+              <dd
+                className={`mt-1 font-medium ${row.label === "Actual" ? "text-emerald-400" : "text-zinc-300"}`}
+              >
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-sm text-zinc-400">
           They signed up through the promotional entry points above and a new
           Muse button in WhatsApp.
         </p>
