@@ -40,7 +40,7 @@ const inShortConstraints = [
   },
   {
     label: "No WhatsApp data",
-    text: "No time for UX research or WhatsApp-specific content testing.",
+    text: "No time for new UX research or WhatsApp-specific content testing.",
   },
   {
     label: "No playbook",
@@ -69,7 +69,7 @@ const connectPoints: IconPoint[] = [
   {
     Icon: KeyRound,
     label: "Keep your link private",
-    text: "The footnote warns that the Connect link controls the agent, so no one else can access someone's Muse.",
+    text: "The footnote warns that the Connect link controls the agent, so no one else can take over someone's Muse.",
     quotes: ["Don't share the link with anybody."],
   },
 ];
@@ -219,7 +219,7 @@ function ExecutionHeading({ id, children }: { id?: string; children: React.React
 
 /** Facebook feed copy test, ~120K unique users per arm. Same asset and "Try Muse" CTA across arms. */
 const copyTestResults = [
-  { id: "vv7", title: "Meet Muse, the AI you can customize", angle: "Customization", ctr: 0.593, clicks: 755, users: 127322, tier: 1 },
+  { id: "vv7", title: "Meet Muse, the AI you can customize", angle: "Customization: name it, design its avatar", ctr: 0.593, clicks: 755, users: 127322, tier: 1 },
   { id: "vv2", title: "Meet Muse, your new personal AI agent", angle: "Specific tasks: canceling subscriptions, catching price drops", ctr: 0.59, clicks: 681, users: 115443, tier: 1 },
   { id: "vv1", title: "Meet Muse, your new personal AI agent", angle: "Everyday tasks: reservations, groceries, calendar", ctr: 0.507, clicks: 610, users: 120354, tier: 2 },
   { id: "vv5", title: "Your life, handled", angle: "Abstract headline", ctr: 0.471, clicks: 562, users: 119211, tier: 3 },
@@ -406,7 +406,7 @@ export default function MuseWhatsAppContent() {
   return (
     <article>
       <h2 id="in-short" className="text-xl font-semibold mt-8 mb-4 scroll-mt-28">In short</h2>
-      <div className="grid gap-4 sm:grid-cols-2 mb-6">
+      <div className="grid sm:grid-cols-2" style={{ gap: "1.25rem" }}>
         <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
             The context
@@ -423,7 +423,7 @@ export default function MuseWhatsAppContent() {
           <p className="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">Content Design Lead</p>
           <p className="text-zinc-700 dark:text-zinc-300">
             I directed UX and promotional content for the Muse launch across
-            five teams, including privacy, chat, and PSAs, in one week.
+            five teams, including privacy, chat, and PSAs.
           </p>
         </div>
         <div className="sm:col-span-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
@@ -487,7 +487,7 @@ export default function MuseWhatsAppContent() {
         AI is, and give people a reason to try it.
       </GoalPanel>
 
-      <h3 className="text-lg font-semibold mt-12 mb-3">Starting with data: an early Facebook copy test</h3>
+      <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "4rem" }}>Starting with data: An early Facebook copy test</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
         With one week to build the strategy, I needed data fast. Facebook had
         already tested six Muse headlines in its feed, with the same image and
@@ -515,7 +515,7 @@ export default function MuseWhatsAppContent() {
         ))}
       </ol>
 
-      <h3 className="text-lg font-semibold mt-16 mb-3">Muse content principles</h3>
+      <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "4rem" }}>Muse content principles</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
         Those quick insights became three content principles for all Muse
         copy:
@@ -547,7 +547,7 @@ export default function MuseWhatsAppContent() {
         />
       </div>
 
-      <h3 className="text-lg font-semibold mt-16 mb-4">Aligning on one hero value proposition</h3>
+      <h3 className="text-lg font-semibold mb-4" style={{ marginTop: "4rem" }}>Aligning on one hero value proposition</h3>
       <div className="mb-4 grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border-2 border-emerald-500 bg-white dark:bg-zinc-950 p-5">
           <div className="mb-2 flex items-center justify-between gap-2">
@@ -581,10 +581,9 @@ export default function MuseWhatsAppContent() {
         from AI. Customization stayed a supporting edge.
       </p>
 
-      <h3 className="text-lg font-semibold mt-16 mb-3">The framework</h3>
+      <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "4rem" }}>The framework</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        Every promotion was built from four parts, each grounded in brand rules
-        or test data:
+        Every promotion was built from four parts:
       </p>
       <ol className="space-y-6 mb-6">
         {/* 1. Header */}
@@ -609,8 +608,8 @@ export default function MuseWhatsAppContent() {
           <CopySample>Hand off everyday tasks&hellip;</CopySample>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
             In the Facebook copy test, the task-delegation headline tied with
-            customization and got about twice the clicks of the weakest
-            abstract headline. It became the hero.
+            customization and got about twice the taps of the weakest abstract
+            headline. It became the hero.
           </p>
         </li>
 
@@ -623,42 +622,35 @@ export default function MuseWhatsAppContent() {
             what Muse does best. These use cases were the result, and body copy
             leads with them in this order:
           </p>
-          <ol className="space-y-2 mb-3">
+          <ol className="space-y-2 text-sm text-zinc-900 dark:text-zinc-100" style={{ marginBottom: "1rem" }}>
             {capabilityRanking.map((capability, i) => (
-              <li
-                key={capability}
-                className="flex items-center gap-3 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100"
-              >
-                <span className="text-xs font-semibold tabular-nums text-zinc-400 dark:text-zinc-500">
-                  #{i + 1}
+              <li key={capability} className="flex" style={{ gap: "0.75rem" }}>
+                <span className="font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+                  {i + 1}
                 </span>
                 {capability}
               </li>
             ))}
           </ol>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Secondary features were intentionally demoted to keep promotional
-            screens high-converting.
+            Secondary features were left out to keep promotions focused.
           </p>
         </li>
 
         {/* 4. CTA */}
         <li className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
-          <NumberedLabel index={4} part="Primary CTA" title="CTA optimization" />
-          <ul className="flex flex-wrap gap-2 mb-3">
-            {ctaVariants.map((cta) => (
-              <li
-                key={cta}
-                className={
-                  cta === "Try Muse"
-                    ? "rounded-full bg-emerald-600 dark:bg-emerald-500 px-3 py-1 text-sm font-medium text-white dark:text-zinc-950"
-                    : "rounded-full border border-zinc-300 dark:border-zinc-700 px-3 py-1 text-sm text-zinc-500 dark:text-zinc-400"
-                }
-              >
-                {cta}
-              </li>
+          <NumberedLabel index={4} part="Primary CTA" title="One clear action" />
+          <p className="text-sm text-zinc-500 dark:text-zinc-400" style={{ marginBottom: "0.75rem" }}>
+            Options:{" "}
+            {ctaVariants.map((cta, i) => (
+              <span key={cta}>
+                {i > 0 && " · "}
+                <span className={cta === "Try Muse" ? "font-semibold text-emerald-700 dark:text-emerald-400" : undefined}>
+                  {cta}
+                </span>
+              </span>
             ))}
-          </ul>
+          </p>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
             Of four options, we chose{" "}
             <strong className="text-zinc-900 dark:text-zinc-100">&ldquo;Try Muse.&rdquo;</strong>{" "}
@@ -718,7 +710,7 @@ export default function MuseWhatsAppContent() {
         <FrameworkInAction
           items={[
             { part: "Branding", copy: "Meet Muse", note: "the tested opener" },
-            { part: "Descriptor", copy: "your new AI agent", note: "the locked descriptor, shortened to fit" },
+            { part: "Descriptor", copy: "your new AI agent", note: "the locked descriptor, adapted to fit a chip" },
           ]}
         />
       </SplitWithScreen>
