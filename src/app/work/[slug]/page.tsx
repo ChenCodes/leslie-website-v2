@@ -40,7 +40,7 @@ const SLUG_CONTENT: Record<
   }
 > = {
   "muse-whatsapp": {
-    projectName: "Growing Muse on WhatsApp",
+    projectName: "Driving Muse Engagement on WhatsApp",
     title: "",
     Component: MuseWhatsAppContent,
     Hero: MuseWhatsAppHero,
@@ -75,7 +75,7 @@ const SLUG_CONTENT: Record<
     sections: metaAvatarsWhatsAppSections,
   },
   "whatsapp-genai-cultural-campaigns": {
-    projectName: "Driving GenAI adoption with cultural campaigns",
+    projectName: "Making WhatsApp's GenAI Expressions Truly Global",
     title: "",
     Component: GenAIWhatsAppCulturalCampaignsContent,
     Hero: GenAICulturalCampaignsHero,

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Video, Phone, BatteryCharging, Lock, ArrowUpRight, Sticker, GitFork } from "lucide-react";
+import { Video, Phone, BatteryCharging, Lock, ArrowUpRight, GitFork, Sticker } from "lucide-react";
 
 export type CaseBiteItem = {
   name: string;

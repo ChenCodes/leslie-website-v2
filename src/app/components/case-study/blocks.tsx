@@ -21,7 +21,7 @@ export function CaseStudyHero({
   illustration,
   floatingTags = [],
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   /** Wrap the key word in <HeroAccent> for the gradient treatment. */
   title: ReactNode;
   subtitle: string;
@@ -38,9 +38,11 @@ export function CaseStudyHero({
       />
       <div className="relative grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-            {eyebrow}
-          </p>
+          {eyebrow && (
+            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              {eyebrow}
+            </p>
+          )}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.05] tracking-tight text-zinc-900 dark:text-zinc-50">
             {title}
           </h1>

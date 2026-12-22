@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 /**
  * Composed card thumbnails built from each case study's own imagery.
@@ -82,35 +82,17 @@ export function PollsPreview() {
 
 export function AIStickersPreview() {
   return (
-    <div className="absolute inset-0 bg-zinc-950">
+    <div className="absolute inset-0 overflow-hidden bg-linear-to-br from-emerald-200 via-emerald-50 to-violet-200">
+      {/* Hero: the sticker tray with the "Create stickers by describing them" banner */}
       <div
-        className="absolute -left-10 -top-16 size-64 rounded-full bg-violet-600/50 blur-3xl"
-        aria-hidden
-      />
-      <div
-        className="absolute -right-10 -bottom-16 size-64 rounded-full bg-emerald-500/40 blur-3xl"
-        aria-hidden
-      />
-      <div className="absolute inset-x-0 top-[9%] flex justify-center">
-        <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur">
-          <Sparkles className="size-3.5 text-violet-300" aria-hidden />
-          Happy football face
-        </span>
-      </div>
-      <div className={`absolute inset-x-0 bottom-[4%] flex items-end justify-center gap-[4%] ${lift}`}>
+        className={`absolute left-1/2 top-[10%] h-full w-[50%] -translate-x-1/2 overflow-hidden rounded-t-[1.25rem] bg-white shadow-2xl shadow-emerald-950/25 ring-1 ring-black/5 ${lift}`}
+      >
         <Image
-          src="/work/ai-stickers-whatsapp/thumb-sticker-1.png"
+          src="/work/ai-stickers-whatsapp/promotional-banner-sticker-tray.png"
           alt=""
-          width={340}
-          height={408}
-          className="h-auto w-[30%] -rotate-8 drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
-        />
-        <Image
-          src="/work/ai-stickers-whatsapp/thumb-sticker-2.png"
-          alt=""
-          width={337}
-          height={352}
-          className="h-auto w-[30%] rotate-6 drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
+          fill
+          sizes="(max-width: 768px) 50vw, 25vw"
+          className="object-cover object-[50%_86%]"
         />
       </div>
     </div>
@@ -161,12 +143,12 @@ export function MusePreview() {
   return (
     <div className="absolute inset-0 bg-linear-to-br from-indigo-500 via-blue-600 to-violet-700">
       <div
-        className="absolute left-1/2 top-[38%] size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25 blur-3xl"
+        className="absolute left-1/2 top-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25 blur-3xl"
         aria-hidden
       />
-      <div className={`absolute inset-0 ${lift}`}>
+      <div className={`absolute inset-0 flex flex-col items-center justify-center gap-5 sm:gap-7 ${lift}`}>
         {/* Task tiles, cut from the original "Already on it" image */}
-        <div className="absolute inset-x-0 top-[9%] flex items-start justify-center gap-[3%]">
+        <div className="flex w-full items-start justify-center gap-[3%]">
           {museTasks.map((task) => (
             <div key={task.src} className={`relative ${task.className}`}>
               <div className="overflow-hidden rounded-xl shadow-lg shadow-indigo-950/40 ring-2 ring-white/90">
@@ -181,15 +163,15 @@ export function MusePreview() {
           ))}
         </div>
         {/* Muse saying it's on the task */}
-        <div className="absolute inset-x-0 bottom-[8%] flex items-center justify-center">
+        <div className="relative">
           <Image
             src="/work/muse-whatsapp/thumb-avatar.png"
             alt=""
             width={164}
             height={164}
-            className="relative z-10 size-20 rounded-full shadow-xl shadow-indigo-950/40 ring-4 ring-white"
+            className="relative z-10 size-20 sm:size-24 rounded-full shadow-xl shadow-indigo-950/40 ring-4 ring-white"
           />
-          <span className="-ml-4 rounded-full bg-white py-2 pl-6 pr-4 text-sm font-semibold text-zinc-900 shadow-lg">
+          <span className="absolute left-full top-1/2 -ml-4 -translate-y-1/2 whitespace-nowrap rounded-full bg-white py-2 pl-6 pr-4 text-sm font-semibold text-zinc-900 shadow-lg">
             Already on it&hellip;
           </span>
         </div>

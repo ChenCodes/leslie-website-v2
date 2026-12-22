@@ -2,27 +2,13 @@ import Image from "next/image";
 import {
   ArrowLeftRight,
   ArrowRight,
-  Maximize2,
-  PanelTop,
-  BookOpen,
   CalendarCheck,
   Mail,
   Tag,
   ArrowUpRight,
-  Lightbulb,
-  MapPin,
-  MessageCircleHeart,
-  Eye,
-  History,
   Lock,
-  Megaphone,
-  Repeat,
-  Scale,
-  Settings,
   ShieldCheck,
-  Sparkles,
   Target,
-  Zap,
 } from "lucide-react";
 import type { CaseStudySection } from "@/app/components/case-study/types";
 import {
@@ -31,6 +17,9 @@ import {
   HeroAccent,
   IconPoints,
   NumberedLabel,
+  Screen,
+  SectionHeading,
+  SplitWithScreen,
   type IconPoint,
 } from "@/app/components/case-study/blocks";
 
@@ -41,99 +30,18 @@ export const museWhatsAppSections: CaseStudySection[] = [
   { id: "outcomes", title: "Outcomes" },
 ];
 
-const flowScreens = [
+const inShortConstraints = [
   {
-    step: "Step 1",
-    caption: "People discover Agents in WhatsApp Settings.",
-    src: "/work/muse-whatsapp/settings-agents-entry.png",
-    alt: "WhatsApp Settings list with an Agents row between Notifications and Storage and data",
+    label: "Time",
+    text: "About seven business days. The launch came a couple of months earlier than planned.",
   },
   {
-    step: "Step 2",
-    caption: "The Agents page explains what Muse does and why to try it.",
-    src: "/work/muse-whatsapp/agents-page.png",
-    alt: "WhatsApp Agents page: Chat with your agents directly on WhatsApp, an Add an agent button, and a Miffy agent card with a Reconnect button",
-  },
-];
-
-const inShortWorkstreams = [
-  { name: "Promotion", goal: "Get people to try Muse across WhatsApp." },
-  { name: "Activation", goal: "Build trust as people connect Muse to WhatsApp." },
-];
-
-const launchPoints: IconPoint[] = [
-  {
-    Icon: Megaphone,
-    label: "Where",
-    text: "Our first major promotion ran in the official WhatsApp chat, where we announce notable new features.",
+    label: "Research",
+    text: "No time for extensive UX research or WhatsApp-specific content testing, so we had to be scrappy with what we had.",
   },
   {
-    Icon: Eye,
-    label: "Why there",
-    text: "We use it selectively. People open it on purpose to learn what's new, so a promotion there doesn't interrupt their workflow or an in-progress task.",
-  },
-  {
-    Icon: Sparkles,
-    label: "What it led with",
-    text: "The framework above in practice: Muse's strongest value proposition, handing off everyday tasks like managing email, booking reservations, and tracking prices.",
-  },
-];
-
-const nullStatePoints: IconPoint[] = [
-  {
-    Icon: MapPin,
-    label: "Where",
-    text: "The Meta AI null state in WhatsApp, the first screen people see when they open a new chat with Meta AI.",
-  },
-  {
-    Icon: Target,
-    label: "Who it reaches",
-    text: "People already using AI on WhatsApp, the audience most likely to be curious about an AI that does more than chat.",
-  },
-  {
-    Icon: Sparkles,
-    label: "What it led with",
-    text: "The full value proposition read too long for a suggestion chip, so we kept only the main identifier and let the mystery of a new AI agent pull people in.",
-    quotes: ["Meet Muse, your new AI agent"],
-  },
-];
-
-const agentsPagePoints: IconPoint[] = [
-  {
-    Icon: Settings,
-    label: "Where",
-    text: "The Agents page in WhatsApp Settings, where people discover they can add agents to WhatsApp.",
-  },
-  {
-    Icon: BookOpen,
-    label: "Explain before selling",
-    text: "The page gives a reason to download Muse and a plain explanation of what this new kind of AI actually does. Our global user base likes to understand a feature before engaging with it, so the explanation comes first.",
-  },
-  {
-    Icon: Zap,
-    label: "What sets Muse apart",
-    text: "It doesn't just answer questions. It handles tasks by connecting to your email and to sites that book reservations.",
-    quotes: ["Hand off tasks like managing emails and booking tables"],
-  },
-];
-
-const chatBannerPoints: IconPoint[] = [
-  {
-    Icon: PanelTop,
-    label: "Where",
-    text: "A dismissible banner at the top of the Meta AI chat in WhatsApp, which people see while they're already talking to AI.",
-  },
-  {
-    Icon: Sparkles,
-    label: "The framework in practice",
-    text: "It introduces Muse by name, leads with concrete tasks, and ends on “Try Muse.”",
-    quotes: ["Hand off tasks like managing your emails and calendar from WhatsApp."],
-  },
-  {
-    Icon: Maximize2,
-    label: "One deliberate exception",
-    text: "Adding “personal” would make the title wrap onto a second line, so we dropped it for this placement only.",
-    quotes: ["Meet Muse, your new AI agent"],
+    label: "Guidelines",
+    text: "No content system or guidelines for writing about Muse yet.",
   },
 ];
 
@@ -141,7 +49,7 @@ const privacyPoints: IconPoint[] = [
   {
     Icon: Lock,
     label: "Private by default",
-    text: "WhatsApp users had voiced unease about Muse knowing everything about them. Upfront disclaimers reassure them that their chat history and contacts stay isolated and private.",
+    text: "Upfront copy makes clear that chats and contacts stay private.",
     quotes: [
       "Muse cannot read your other WhatsApp chats or see your contacts unless you have taken additional action to share them.",
     ],
@@ -149,57 +57,29 @@ const privacyPoints: IconPoint[] = [
   {
     Icon: ArrowLeftRight,
     label: "Honest about account switches",
-    text: "Account-switching copy sets explicit expectations about message history when Muse moves to a new channel, keeping people informed and in control.",
-    quotes: [
-      "Miffy already uses another WhatsApp account...",
-      "Your previous messages with Miffy won't appear in the new chat.",
-    ],
+    text: "When someone connects Muse (named Miffy here) to a different WhatsApp account, the copy says their old messages won't carry over.",
+    quotes: ["Your previous messages with Miffy won't appear in the new chat."],
   },
 ];
 
-const accountSwitchPoints: IconPoint[] = [
-  {
-    Icon: Repeat,
-    label: "When it appears",
-    text: "When someone who has already chatted with Muse on one WhatsApp account connects it to a different account.",
-  },
-  {
-    Icon: History,
-    label: "What it makes clear",
-    text: "That Muse is switching accounts, and that their previous messages won't carry over to the new chat.",
-  },
-  {
-    Icon: ShieldCheck,
-    label: "Consistent reassurance",
-    text: "The privacy line is the same one people see the first time they activate Muse, confirming their conversations and contacts stay private from Muse.",
-  },
-];
+function CopyLine({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mt-4 border-l-2 border-emerald-500 pl-4 font-medium text-zinc-900 dark:text-zinc-100">
+      &ldquo;{children}&rdquo;
+    </p>
+  );
+}
 
-const indiaFieldPoints: IconPoint[] = [
-  {
-    Icon: MapPin,
-    label: "Meta's biggest AI and messaging market",
-    text: "Our UX researchers went into the field in India to hear directly from Muse users.",
-  },
-  {
-    Icon: MessageCircleHeart,
-    label: "\u201cSo useful\u201d",
-    text: "People constantly brought up how useful Muse is in their everyday lives.",
-  },
-  {
-    Icon: Lightbulb,
-    label: "Value, understood instantly",
-    text: "They told researchers they understood what Muse could do for them right away, from these promotions.",
-  },
-];
+/** Wider break between major sections on this page. */
+function SectionBreak() {
+  return <hr className="my-16 border-zinc-200 dark:border-zinc-800" />;
+}
+
+function ExecutionHeading({ children }: { children: React.ReactNode }) {
+  return <h3 className="text-lg font-semibold mt-14 mb-4">{children}</h3>;
+}
 
 const bannedTerms = ["assistant", "bot", "companion", "copilot"];
-
-const hookTerritories = [
-  { name: "Task offloading and agentic delegation", status: "Hero" },
-  { name: "Customization", status: "Tied · supporting edge" },
-  { name: "Abstract relief (“Your life, handled”)", status: "Underperformed" },
-];
 
 /** Facebook feed copy test, ~120K unique users per arm. Same asset and "Try Muse" CTA across arms. */
 const copyTestResults = [
@@ -219,13 +99,13 @@ const testPrinciples = [
   },
   {
     area: "Value proposition",
-    finding: "Same title, sharper tasks: naming specific chores lifted CTR from 0.507% to 0.590% (p = 0.019).",
+    finding: "Same headline, sharper tasks: naming specific chores lifted CTR from 0.507% to 0.590% (p = 0.019).",
     rule: "Lead with the concrete tasks Muse handles, like managing email, booking reservations, and tracking prices.",
   },
   {
     area: "Writing for CTAs and promotions",
-    finding: "“Your life, handled” and its siblings promised a feeling. The weakest got about half the top variant’s CTR.",
-    rule: "Say what people get, not how they’ll feel. Start with a verb, name the task, and end on “Try Muse.”",
+    finding: "“Your life, handled” and its siblings promised a feeling. The weakest got about half the top variant's CTR.",
+    rule: "Say what people get, not how they'll feel. Start with a verb, name the task, and end on “Try Muse.”",
   },
 ];
 
@@ -349,10 +229,9 @@ function HeroIllustration() {
 export function MuseWhatsAppHero() {
   return (
     <CaseStudyHero
-      eyebrow="Case study · WhatsApp"
       title={
         <>
-          Growing <HeroAccent>Muse</HeroAccent> on WhatsApp
+          Driving <HeroAccent>Muse</HeroAccent> Engagement on WhatsApp
         </>
       }
       subtitle="Data-backed upsells and trust-first onboarding for a personal AI agent."
@@ -371,23 +250,10 @@ export default function MuseWhatsAppContent() {
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
             The context
           </p>
-          <p className="text-zinc-700 dark:text-zinc-300 mb-4">
-            Mark Zuckerberg tasked WhatsApp&apos;s Muse Tiger Team with growing
-            the standalone Muse app.
+          <p className="text-zinc-700 dark:text-zinc-300">
+            A high-stakes launch. Mark Zuckerberg tasked WhatsApp&apos;s Muse
+            Tiger Team with driving Muse growth on WhatsApp.
           </p>
-          <ol className="space-y-3">
-            {inShortWorkstreams.map((area, i) => (
-              <li key={area.name} className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 dark:bg-zinc-100 text-xs font-semibold text-white dark:text-zinc-900">
-                  {i + 1}
-                </span>
-                <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                  <strong className="text-zinc-900 dark:text-zinc-100">{area.name}:</strong>{" "}
-                  {area.goal}
-                </span>
-              </li>
-            ))}
-          </ol>
         </div>
         <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
@@ -395,22 +261,36 @@ export default function MuseWhatsAppContent() {
           </p>
           <p className="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">Content Design Lead</p>
           <p className="text-zinc-700 dark:text-zinc-300">
-            I owned the content strategy for promoting Muse on WhatsApp and
-            for activation, and partnered with legal counsel on privacy copy.
+            I directed UX and promotional content for the Muse launch across
+            five teams in one week.
           </p>
+        </div>
+        <div className="sm:col-span-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+            The constraints
+          </p>
+          <ul className="space-y-2 text-zinc-700 dark:text-zinc-300">
+            {inShortConstraints.map((item) => (
+              <li key={item.label}>
+                <strong className="text-zinc-900 dark:text-zinc-100">{item.label}:</strong>{" "}
+                {item.text}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="sm:col-span-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
             The solution
           </p>
           <p className="text-zinc-700 dark:text-zinc-300">
-            One end-to-end content framework that built trust at every step,
-            from first promotion to setup.
+            I codified a scalable writing framework for branding, value
+            propositions, education, and CTAs. It reached 4M daily active users,
+            with zero missed deadlines.
           </p>
         </div>
       </div>
 
-      <hr className="border-zinc-200 dark:border-zinc-800 my-8" />
+      <SectionBreak />
 
       <h2 id="promotional-content" className="text-xl font-semibold mt-8 mb-4 scroll-mt-28">
         Promotional content strategy
@@ -419,17 +299,17 @@ export default function MuseWhatsAppContent() {
         Icon={Target}
         headline={
           <>
-            Make promotions feel{" "}
-            <span className="text-emerald-700 dark:text-emerald-400">native</span>,
-            not like intrusive marketing pop-ups.
+            Make Muse&apos;s{" "}
+            <span className="text-emerald-700 dark:text-emerald-400">value clear</span>{" "}
+            at every entry point.
           </>
         }
       >
-        I designed the end-to-end strategy for how we upsell Muse across
-        WhatsApp touchpoints, driving discovery and acquisition.
+        Promote Muse across WhatsApp surfaces, explain what this new kind of
+        AI is, and give people a reason to try it.
       </GoalPanel>
 
-      <h3 className="text-lg font-semibold mt-6 mb-2">Starting with data: an early Facebook copy test</h3>
+      <h3 className="text-lg font-semibold mt-12 mb-3">Starting with data: an early Facebook copy test</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
         We had one week to build the promotional strategy, so I needed to
         ground myself in data as soon as possible. I pulled from copy testing
@@ -439,7 +319,7 @@ export default function MuseWhatsAppContent() {
       </p>
       <CopyTestChart />
 
-      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+      <p className="mt-10 text-zinc-600 dark:text-zinc-400 mb-4">
         I turned the results into three rules for WhatsApp:
       </p>
       <ol className="mb-8 divide-y divide-zinc-200 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800">
@@ -459,7 +339,7 @@ export default function MuseWhatsAppContent() {
         ))}
       </ol>
 
-      <h3 className="text-lg font-semibold mt-6 mb-4">Breaking the tie</h3>
+      <h3 className="text-lg font-semibold mt-16 mb-4">Aligning on one hero value proposition</h3>
       <div className="mb-4 grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border-2 border-emerald-500 bg-white dark:bg-zinc-950 p-5">
           <div className="mb-2 flex items-center justify-between gap-2">
@@ -474,7 +354,7 @@ export default function MuseWhatsAppContent() {
         <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
           <div className="mb-2 flex items-center justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              Personalization
+              Customization
             </p>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">Supporting edge</span>
           </div>
@@ -483,21 +363,18 @@ export default function MuseWhatsAppContent() {
         </div>
       </div>
       <p className="text-zinc-600 dark:text-zinc-400 mb-8">
-        Statistically, customization and task delegation tied (p = 0.92). I
-        took the result to WhatsApp UX Research, my Muse content design
-        partners, and executive leadership, and we quickly agreed that task
-        management was the hero use case. Personalization gave us an edge, but
-        it wasn&apos;t the heart of the product. It also wasn&apos;t what
-        WhatsApp users got excited about when we asked what they wanted AI to
-        do.
+        The two angles tied (p = 0.92). I aligned WhatsApp UX Research,
+        content design partners, and leadership on task delegation as the
+        hero: it&apos;s the heart of the product and what WhatsApp users want
+        from AI. Customization stayed a supporting edge.
       </p>
 
-      <h3 className="text-lg font-semibold mt-6 mb-2">The framework</h3>
+      <h3 className="text-lg font-semibold mt-16 mb-3">The framework</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
         Every promotion was built from four parts, each grounded in brand rules
         or test data:
       </p>
-      <ol className="space-y-4 mb-6">
+      <ol className="space-y-6 mb-6">
         {/* 1. Header */}
         <li className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
           <NumberedLabel index={1} part="Announcement header" title="Canonical taxonomy" />
@@ -508,13 +385,13 @@ export default function MuseWhatsAppContent() {
               <dd className="text-zinc-900 dark:text-zinc-100">&ldquo;Muse, your personal AI agent&rdquo;</dd>
             </div>
             <div>
-              <dt className="text-zinc-500 dark:text-zinc-400 mb-1">Tested first-touch winner</dt>
-              <dd className="text-zinc-900 dark:text-zinc-100">&ldquo;Meet Muse, your personal AI agent&rdquo;</dd>
+              <dt className="text-zinc-500 dark:text-zinc-400 mb-1">Tested opener</dt>
+              <dd className="text-zinc-900 dark:text-zinc-100">&ldquo;Meet Muse&rdquo; (all top three headlines)</dd>
             </div>
           </dl>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">
             Strict guardrails: Muse is always referred to as{" "}
-            <strong className="text-zinc-900 dark:text-zinc-100">&ldquo;it&rdquo;</strong>, never as:
+            <strong className="text-zinc-900 dark:text-zinc-100">&ldquo;it,&rdquo;</strong> never as:
           </p>
           <ul className="flex flex-wrap gap-2">
             {bannedTerms.map((term) => (
@@ -530,28 +407,13 @@ export default function MuseWhatsAppContent() {
 
         {/* 2. Leading line */}
         <li className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
-          <NumberedLabel index={2} part="Leading line" title="Task-offloading hook" />
+          <NumberedLabel index={2} part="Leading line" title="Task-delegation hook" />
           <CopySample>Hand off everyday tasks&hellip;</CopySample>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
-            From the FB copy test: task offloading and agentic delegation
-            (managing email, booking reservations, tracking prices) tied with
-            customization and roughly doubled the weakest abstract hook. Task
-            offloading became the hero.
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            In the Facebook copy test, the task-delegation headline tied with
+            customization and got about twice the clicks of the weakest
+            abstract headline. It became the hero.
           </p>
-          <ul className="space-y-2 text-sm">
-            {hookTerritories.map((hook) => (
-              <li key={hook.name} className="flex items-center justify-between gap-3">
-                <span className={hook.status === "Hero" ? "font-medium text-zinc-900 dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400"}>
-                  {hook.name}
-                </span>
-                {hook.status === "Hero" ? (
-                  <WinnerBadge>Hero</WinnerBadge>
-                ) : (
-                  <span className="shrink-0 text-xs text-zinc-400 dark:text-zinc-500">{hook.status}</span>
-                )}
-              </li>
-            ))}
-          </ul>
         </li>
 
         {/* 3. Body copy */}
@@ -600,65 +462,83 @@ export default function MuseWhatsAppContent() {
             ))}
           </ul>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Of four variants, I selected{" "}
-            <strong className="text-zinc-900 dark:text-zinc-100">&ldquo;Try Muse&rdquo;</strong>{" "}
-            as the incumbent top performer. The data showed it struck the best
-            balance of brand clarity and low friction on in-product upsell cards.
+            Of four options, I chose{" "}
+            <strong className="text-zinc-900 dark:text-zinc-100">&ldquo;Try Muse,&rdquo;</strong>{" "}
+            the existing top performer. Data showed it best balanced brand
+            clarity and low friction on in-product upsell cards.
           </p>
         </li>
       </ol>
 
-      <h3 className="text-lg font-semibold mt-8 mb-4">In execution: Launching in the official WhatsApp chat</h3>
-      <div className="mb-8 grid gap-8 md:grid-cols-[1fr_15rem] items-start">
-        <IconPoints points={launchPoints} />
-        <figure className="max-w-60 md:max-w-none">
-          <Image
+      <ExecutionHeading>In execution: The official WhatsApp chat</ExecutionHeading>
+      <SplitWithScreen
+        screen={
+          <Screen
             src="/work/muse-whatsapp/muse-announcement.jpg"
             alt="Official WhatsApp chat message: New: Meet Muse, your personal AI agent. Hand off everyday tasks like managing your email, booking reservations, and tracking prices right from WhatsApp. Includes a Try Muse button."
             width={1170}
             height={2185}
-            className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
           />
-        </figure>
-      </div>
+        }
+      >
+        <p className="text-zinc-600 dark:text-zinc-400">
+          Our first major promotion ran where WhatsApp announces new features.
+          People open it on purpose, so a promotion there doesn&apos;t interrupt
+          them. It used all four parts of the framework.
+        </p>
+      </SplitWithScreen>
 
-      <h3 className="text-lg font-semibold mt-8 mb-4">In execution: The Meta AI null state</h3>
-      <div className="mb-8 grid gap-8 md:grid-cols-[1fr_15rem] items-start">
-        <IconPoints points={nullStatePoints} />
-        <figure className="max-w-60 md:max-w-none">
-          <Image
+      <ExecutionHeading>In execution: The Meta AI null state</ExecutionHeading>
+      <SplitWithScreen
+        screen={
+          <Screen
             src="/work/muse-whatsapp/meta-ai-null-state.png"
             alt="Meta AI chat in WhatsApp greeting the user with Good morning, Leslie, above a suggestion that reads Meet Muse, your new AI agent"
             width={1170}
             height={2532}
-            className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
           />
-        </figure>
+        }
+      >
+        <p className="text-zinc-600 dark:text-zinc-400">
+          The first screen of a new Meta AI chat reaches people already using
+          AI, the audience most curious about one that does more than chat. A
+          suggestion chip only fits a few words, so we used a short descriptor
+          and let curiosity do the rest.
+        </p>
+        <CopyLine>Meet Muse, your new AI agent</CopyLine>
+      </SplitWithScreen>
+
+      <ExecutionHeading>In execution: The Agents page in Settings</ExecutionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400">
+        Our global audience likes to understand a feature before trying it, so
+        this page explains first: Muse doesn&apos;t just answer questions, it
+        handles tasks.
+      </p>
+      <CopyLine>Hand off tasks like managing emails and booking tables</CopyLine>
+      <div className="mt-8 grid grid-cols-2 gap-6 max-w-lg">
+        <Screen
+          src="/work/muse-whatsapp/settings-agents-entry.png"
+          alt="WhatsApp Settings list with an Agents row between Notifications and Storage and data"
+          width={1170}
+          height={2532}
+          caption="Agents in WhatsApp Settings"
+        />
+        <Screen
+          src="/work/muse-whatsapp/agents-page.png"
+          alt="WhatsApp Agents page: Chat with your agents directly on WhatsApp, an Add an agent button, and a Miffy agent card with a Reconnect button"
+          width={1170}
+          height={2532}
+          caption="The Agents page"
+        />
       </div>
 
-      <h3 className="text-lg font-semibold mt-8 mb-4">In execution: The Agents page in Settings</h3>
-      <IconPoints points={agentsPagePoints} />
-      <div className="mt-6 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl">
-        {flowScreens.map((screen) => (
-          <figure key={screen.src}>
-            <Image
-              src={screen.src}
-              alt={screen.alt}
-              width={1170}
-              height={2532}
-              className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
-            />
-            <figcaption className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-              <strong className="text-zinc-700 dark:text-zinc-300">{screen.step}:</strong>{" "}
-              {screen.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-
-      <h3 className="text-lg font-semibold mt-8 mb-4">In execution: The Meta AI chat banner</h3>
-      <IconPoints points={chatBannerPoints} />
-      <figure className="mt-6 mb-8 max-w-md">
+      <ExecutionHeading>In execution: The Meta AI chat banner</ExecutionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400">
+        The framework in one line: Muse by name, concrete tasks, and &ldquo;Try
+        Muse.&rdquo; Adding &ldquo;personal&rdquo; would wrap the title onto a
+        second line, so we dropped it here.
+      </p>
+      <figure className="mt-6 max-w-md">
         <Image
           src="/work/muse-whatsapp/meta-ai-chat-banner.png"
           alt="Banner at the top of the Meta AI chat in WhatsApp: Meet Muse, your new AI agent. Hand off tasks like managing your emails and calendar from WhatsApp. Try Muse."
@@ -668,11 +548,9 @@ export default function MuseWhatsAppContent() {
         />
       </figure>
 
-      <hr className="border-zinc-200 dark:border-zinc-800 my-8" />
+      <SectionBreak />
 
-      <h2 id="activation-onboarding" className="text-xl font-semibold mt-8 mb-4 scroll-mt-28">
-        Privacy language that reassures users
-      </h2>
+      <SectionHeading id="activation-onboarding">Privacy language that reassures users</SectionHeading>
       <GoalPanel
         Icon={ShieldCheck}
         headline={
@@ -683,50 +561,29 @@ export default function MuseWhatsAppContent() {
           </>
         }
       >
-        Once people clicked to try Muse, I shifted to the activation flow:
-        clear, reassuring onboarding copy for setting up a Muse messaging
-        channel inside WhatsApp.
+        WhatsApp users had voiced unease about Muse knowing everything about
+        them. I partnered with legal counsel on copy that says exactly what
+        Muse can and can&apos;t access.
       </GoalPanel>
 
-      <h3 className="text-lg font-semibold mt-6 mb-4">The framework</h3>
-      <GoalPanel
-        Icon={Scale}
-        eyebrow="Collaborative legal and privacy framework"
-        subtle
-        headline={
-          <>
-            Partnered with{" "}
-            <span className="text-emerald-700 dark:text-emerald-400">legal counsel</span>{" "}
-            to remove hesitation about data security.
-          </>
-        }
-      >
-        Together we designed explicit privacy copy that tells people exactly
-        what Muse can and can&apos;t access.
-      </GoalPanel>
-      <IconPoints points={privacyPoints} />
-
-      <h3 className="text-lg font-semibold mt-10 mb-4">In execution: Switching Muse to a new WhatsApp account</h3>
-      <div className="mb-8 grid gap-8 md:grid-cols-[1fr_15rem] items-start">
-        <IconPoints points={accountSwitchPoints} />
-        <figure className="max-w-60 md:max-w-none">
-          <Image
+      <ExecutionHeading>In execution: Switching Muse to a new WhatsApp account</ExecutionHeading>
+      <SplitWithScreen
+        screen={
+          <Screen
             src="/work/muse-whatsapp/account-switch-sheet.png"
             alt="Bottom sheet titled Chat with Miffy on a new WhatsApp account, explaining the account switch and that Muse cannot read other chats or see contacts, with Continue and Cancel buttons"
             width={1170}
             height={2532}
-            className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
           />
-        </figure>
-      </div>
+        }
+      >
+        <IconPoints points={privacyPoints} />
+      </SplitWithScreen>
 
-      <hr className="border-zinc-200 dark:border-zinc-800 my-8" />
+      <SectionBreak />
 
-      <h2 id="outcomes" className="text-xl font-semibold mt-8 mb-4 scroll-mt-28">
-        Outcomes
-      </h2>
-
-      <div className="mb-10 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-zinc-950 dark:border-zinc-800 p-6 md:p-8 text-white">
+      <SectionHeading id="outcomes">Outcomes</SectionHeading>
+      <div className="mb-12 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-zinc-950 dark:border-zinc-800 p-6 md:p-8 text-white">
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-6">
           <ArrowUpRight className="size-4" aria-hidden />
           Muse took off
@@ -736,18 +593,22 @@ export default function MuseWhatsAppContent() {
             4M
           </span>
           <span className="mt-2 block text-lg text-zinc-200">
-            WhatsApp users use Muse daily on WhatsApp, just a month and a half
-            after launch.
+            people use Muse daily on WhatsApp, just a month and a half after
+            launch.
           </span>
         </p>
         <p className="mt-4 text-sm text-zinc-400">
-          They signed up for Muse through the promotional entry points and the
-          new Muse button.
+          They signed up through the promotional entry points above and a new
+          Muse button in WhatsApp.
         </p>
       </div>
 
-      <h3 className="text-lg font-semibold mt-6 mb-4">In the field: India</h3>
-      <IconPoints points={indiaFieldPoints} />
+      <h3 className="text-lg font-semibold mb-2">In the field: India</h3>
+      <p className="text-zinc-600 dark:text-zinc-400">
+        In Meta&apos;s biggest AI and messaging market, our researchers heard
+        Muse users call it &ldquo;so useful&rdquo; and say these promotions
+        helped them understand right away what it could do.
+      </p>
     </article>
   );
 }

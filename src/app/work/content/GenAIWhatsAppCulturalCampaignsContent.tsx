@@ -8,12 +8,18 @@ import {
   ChartColumn,
   Eye,
   Globe,
+  GraduationCap,
+  Heart,
   Languages,
   Lightbulb,
   Megaphone,
+  MessageCircleOff,
   Palette,
+  PartyPopper,
   PenTool,
+  Pizza,
   ScanSearch,
+  Send,
   ShieldCheck,
   Sparkles,
   Target,
@@ -25,7 +31,6 @@ import {
   Accent,
   CaseStudyHero,
   Chips,
-  Divider,
   GoalPanel,
   HeroAccent,
   IconPoints,
@@ -39,11 +44,15 @@ import {
 } from "@/app/components/case-study/blocks";
 
 export const genAIWhatsAppCulturalCampaignSections: CaseStudySection[] = [
-  { id: "the-problem", title: "The problem" },
   { id: "in-short", title: "In short" },
-  { id: "insight-growth-lever", title: "The insight: Cultural expression as a growth lever" },
-  { id: "localized-gtm-engine", title: "The strategy: The localized GTM engine" },
-  { id: "ai-content-studio", title: "Building the AI Content Studio (0→1)" },
+  { id: "the-problem", title: "The problem" },
+  { id: "user-research", title: "What users told us" },
+  { id: "user-issues", title: "Overall user issues" },
+  { id: "strategy", title: "The strategy: Two prongs" },
+  { id: "everyday-inventory", title: "Prong 1: A more relevant everyday inventory" },
+  { id: "inventory-validation", title: "Validating the new inventory" },
+  { id: "insight-growth-lever", title: "Prong 2: Cultural holiday campaigns" },
+  { id: "localized-gtm-engine", title: "The localized GTM engine" },
   { id: "holiday-prompts", title: "Holiday prompts" },
   { id: "cultural-review", title: "Reviewing for cultural sensitivity" },
   { id: "launch", title: "Launching in WhatsApp" },
@@ -54,17 +63,71 @@ const auditPoints: IconPoint[] = [
   {
     Icon: ArrowDownRight,
     label: "A 4% regression outside the US",
-    text: "Engagement was slipping across non-US markets.",
+    text: "Engagement outside the US was falling while US engagement grew.",
   },
   {
     Icon: ScanSearch,
-    label: "Western-centric inspiration",
-    text: "A full audit of WhatsApp's GenAI experience found our inspiration icebreakers heavily skewed toward Western events and themes, like the Oscars and superheroes.",
+    label: "US-centric inspiration",
+    text: "An audit of WhatsApp's AI image experience found our icebreakers skewed heavily toward US pop culture, like the Oscars and superheroes.",
   },
   {
     Icon: Globe,
     label: "Key regions underperforming",
-    text: "India and Indonesia were lagging, even though they're critical to WhatsApp's global footprint and markets where we usually win with other features.",
+    text: "India and Indonesia were lagging, even though they're critical WhatsApp markets where our other features usually win.",
+  },
+];
+
+/** Unmoderated UXR study: 41 WhatsApp users in Brazil, India, Indonesia, and Egypt. */
+
+/** Post-creation UXR: old vs. new inventory, tested with the same cohorts. Counts are people who preferred each style for sharing in WhatsApp. */
+const validationShareIntent = [
+  { group: "AI image users", total: 21, before: 7, after: 17 },
+  { group: "Non-users", total: 17, before: 2, after: 14 },
+];
+
+const validationQuotes = [
+  {
+    text: "I'm more likely to share these on WhatsApp because they are closer to the topics that I'm interested in. For example, the hearts. I have two daughters and a wife. We often share cute images.",
+    who: "Participant in Brazil, WhatsApp AI image user",
+  },
+];
+
+const validationPositives: IconPoint[] = [
+  {
+    Icon: Sparkles,
+    label: "Fresh and bright",
+    text: "People described the new style as beautiful, clear, and fresh, with softer and brighter colors.",
+  },
+  {
+    Icon: Heart,
+    label: "Made for chats",
+    text: "It matched what people talk about on WhatsApp, like celebrations, parties, and emotions, and fit naturally in 1:1 and group chats.",
+  },
+  {
+    Icon: Globe,
+    label: "Preferred everywhere",
+    text: "People preferred it in every market we tested.",
+  },
+];
+
+const researchFeelings = ["Too dark", "Aggressive", "Scary", "Fake", "Artificial", "Too complex"];
+
+const researchWants = [
+  "Happy people",
+  "Celebrations",
+  "Other relatable human experiences",
+];
+
+const researchPoints: IconPoint[] = [
+  {
+    Icon: MessageCircleOff,
+    label: "Disconnected from everyday chats",
+    text: "People saw it as less connected to the informal topics they actually message about.",
+  },
+  {
+    Icon: Send,
+    label: "No reason to send it",
+    text: "They saw no reason to share these images with family and friends in 1:1 or group chats.",
   },
 ];
 
@@ -72,18 +135,17 @@ const strategyPoints: IconPoint[] = [
   {
     Icon: Target,
     label: "Market prioritization",
-    text: "Deciding which markets to invest in as our primary growth engine for AI image generation.",
+    text: "Choosing the markets that would drive AI image growth.",
   },
   {
     Icon: CalendarHeart,
     label: "The cultural calendar",
-    text: "In-app campaigns covering high-intent moments and holidays.",
-    chips: ["Diwali", "Rakhi", "Independence Day"],
+    text: "In-app campaigns for holidays and other high-intent moments.",
   },
   {
     Icon: Zap,
     label: "Agile execution with engineers",
-    text: "Implementation timelines and launch cadences for fast, trend-responsive rollouts.",
+    text: "Launch timelines built for fast, trend-responsive rollouts.",
   },
 ];
 
@@ -91,9 +153,164 @@ const studioPoints: IconPoint[] = [
   {
     Icon: Palette,
     label: "In-house creative pivot",
-    text: "I negotiated a partnership with the Product Design illustration and branding teams to expand their mandate into AI generation, turning a traditional design department into a nimble, AI-native art agency.",
+    text: "I convinced the Product Design illustration and branding teams to expand into AI image generation, turning a traditional design team into a nimble, AI-native art studio.",
+  },
+  {
+    Icon: GraduationCap,
+    label: "Trained to prompt well",
+    text: "I taught the team to prompt well, then gave them the problem statement and a clear picture of what the new inventory needed to be.",
   },
 ];
+
+const strategyProngs = [
+  {
+    name: "Refresh the everyday inventory",
+    detail: "Make icebreakers playful and relevant enough to send in chat, based on what users told us.",
+    href: "#everyday-inventory",
+  },
+  {
+    name: "Launch cultural holiday campaigns",
+    detail: "Reach people at the holiday moments when data science showed they're most likely to create.",
+    href: "#insight-growth-lever",
+  },
+];
+
+const inventoryCategories = [
+  {
+    Icon: Heart,
+    name: "Human emotions",
+    purpose: "Something to send in response to what just happened in the chat.",
+    examples: ["Surprised bunny", "Cozy hug", "Comforting you", "Thumbs up"],
+  },
+  {
+    Icon: PartyPopper,
+    name: "Special moments",
+    purpose: "Birthdays, parties, and greetings, or a group photo for an event chat.",
+    examples: ["Child's birthday", "Confetti presents", "1st place trophy"],
+  },
+  {
+    Icon: Pizza,
+    name: "Everyday delight",
+    purpose: "Food, picnics, and the kitchen, so the inventory feels part of everyday life.",
+    examples: ["Pizza slices", "Picnic", "Sunlit kitchen"],
+  },
+];
+
+const tileBase = "/work/whatsapp-genai-cultural-campaigns/tile-";
+
+/** Working output from the AI image model team, grouped by category. Prompts shown where we have them. */
+const categoryWork = [
+  {
+    category: "Human emotions",
+    tiles: [
+      {
+        slug: "emo-hearts-v3",
+        name: "Hearts in the air",
+        prompt:
+          "Many 3D hearts hugging each other, large and small sizes, soft texture, yellow, orange and green colors, floating in the light blue sky, soft lighting, dreamy aesthetic",
+      },
+      {
+        slug: "emo-smiling-sun",
+        name: "Smiling sun",
+        prompt:
+          "Close-up of a smiling sun with sunglass, in the style of a CGI 3D render, with soft, rounded features and expressive personality. Clean, stylized design with exaggerated proportions, blending realism and animation-inspired charm. Dynamic lighting, smooth natural textures, soft shadows, and meticulous details create a playful, family-friendly tone.",
+      },
+      {
+        slug: "emo-cozy-hug",
+        name: "Cozy hug",
+        prompt:
+          "Close-up of two fuzzy ball characters hugging each other, wrapped in blanket, warm natural lighting, smooth texture",
+      },
+      {
+        slug: "emo-turtle",
+        name: "Tired turtle",
+        prompt:
+          "Close-up side view of a tired looking turtle character hiding inside the shell, cgi 3d style, one turtle hand holding coffee mug, simple background, greeneries, soft and round features, expressive personality",
+      },
+      {
+        slug: "emo-surprised-bunny",
+        name: "Surprised bunny",
+        prompt:
+          "Close-up of bunny in shocked face, floating exclamation marks in the air, in the style of a cgi 3d render, with soft rounded features and expressive personality",
+      },
+      {
+        slug: "emo-sleeping-time",
+        name: "Sleeping time",
+        prompt:
+          "Close-up shot of huge crescent Moon and a small star character hugging each other, close-up on facial expression, closed eyes, smiling, floating in the air, in the style of 3d render, warm radiance colors, subsurface lighting, inner glow, expressive personality, volumetric diffusion, aura effect, smooth, plastic texture, ambient haze, dark blue to purple gradient background",
+      },
+      {
+        slug: "emo-comforting-you",
+        name: "Comforting you",
+        prompt:
+          "A crying furry chick character sitting in rainy weather, a furry friend chick standing beside holding umbrella over crying friend, comforting, cgi 3d style, soft and round features, warm tone palette, expressive personality",
+      },
+    ],
+  },
+  {
+    category: "Special moments",
+    tiles: [
+      {
+        slug: "childs-birthday",
+        name: "Child's birthday",
+        prompt:
+          "Close-up of a large cake floating in center, middle of the air, candle on top, surrounded by few baby wooden toys, bear, bunny, dinosaur, various colors and shapes, confetti, light wood, purple background, natural lighting, smooth texture, simple composition",
+      },
+      {
+        slug: "confetti-in-the-air",
+        name: "Confetti in the air",
+        prompt:
+          "Close-up of vibrant confetti floating in light blue sky, vibrant vivid colors, round, square, star, heart shapes, light sparkles, soft dreamy aesthetic",
+      },
+      {
+        slug: "confetti-presents",
+        name: "Confetti presents",
+        prompt:
+          "Close-up of large gift boxes bursting in the air with confetti and ribbons, in the style of clay sculptures, vibrant tones, natural lighting, pink to purple gradient background, smooth texture, simple style",
+      },
+    ],
+  },
+  {
+    category: "Everyday delight",
+    tiles: [
+      {
+        slug: "pizza",
+        name: "Pizza slices",
+        prompt:
+          "Close-up of floating pepperoni pizza slices, large and small sizes, in cgi 3d style, deep red brown gradient background, confettis, rounded, simple features, smooth texture, soft color and texture, simple composition, vibrant colors, dreamy aesthetic",
+      },
+      {
+        slug: "donuts",
+        name: "Donut swim tubes",
+        prompt:
+          "Close-up of donut swim tubes, popsicles and pineapples floating in the air, playful composition, vibrant colors, light blue background, natural lighting, smooth texture, dreamy aesthetic",
+      },
+      {
+        slug: "hamburger-house",
+        name: "Hamburger house",
+        prompt: "Huge hamburger house in a village built by lego blocks, vibrant colors, soft tone, smooth texture",
+      },
+      {
+        slug: "picnic",
+        name: "Picnic",
+        prompt:
+          "Close-up of picnic blanket, basket, fruits, sandwich and drinks floating in the air, cgi 3d style, rounded shapes, smooth texture, soft tone, green hills and blue sky in the background",
+      },
+      {
+        slug: "kitchen",
+        name: "Sunlit kitchen",
+        prompt:
+          "CGI 3D render of four main kitchen objects arranged in a neat grid on soft-toned tiles \u2014 a orange pumpkin, a pie, an onion, and a bowl of spices. Rounded shapes, smooth textures, gentle lighting, warm color palette, minimal composition, soft shadows, modern kitchen aesthetic.",
+      },
+    ],
+  },
+] as { category: string; tiles: { slug: string; name: string; prompt?: string }[] }[];
+
+const newInventoryScreens = [1, 2, 3].map((n) => ({
+  src: `/work/whatsapp-genai-cultural-campaigns/new-inventory-${n}.jpg`,
+  width: 1170,
+  height: 2532,
+}));
 
 const reviewSteps = [
   "Prompts & images",
@@ -101,7 +318,7 @@ const reviewSteps = [
   "Legal",
   "Privacy",
   "Comms",
-  "Translation & i18n",
+  "Translation & localization",
   "Launch",
 ];
 
@@ -109,12 +326,12 @@ const reviewPoints: IconPoint[] = [
   {
     Icon: ShieldCheck,
     label: "Marketing, legal, privacy, and comms review",
-    text: "Made sure we weren't creating any culturally insensitive content.",
+    text: "Checked for legal, privacy, and brand risks.",
   },
   {
     Icon: Languages,
-    label: "Translation and internationalization",
-    text: "These teams vetted the cultural appropriateness of each prompt for its market, and made sure we weren't using any sensitive content.",
+    label: "Translation and localization",
+    text: "Vetted each prompt for cultural fit in its market, and checked for insensitive content or inaccurate cultural depictions and themes.",
   },
 ];
 
@@ -128,31 +345,71 @@ const calendarPartnerPoints: IconPoint[] = [
   {
     Icon: ChartColumn,
     label: "Data Science",
-    text: "Told us which markets had the most WhatsApp chat and voice message usage, where we needed to win more on the AI prompting front.",
+    text: "Showed where WhatsApp chat and voice messaging was concentrated, and where our biggest opportunities to convert people to AI were.",
   },
   {
     Icon: PenTool,
     label: "Facebook Cultural Activations (Content Design)",
-    text: "Through my manager, I connected with content designers who had led cultural moments on Facebook, to learn which holidays historically performed well and which pitfalls to avoid.",
+    text: "Shared which of their holiday celebrations and greetings performed best in our target countries.",
   },
   {
     Icon: Megaphone,
     label: "WhatsApp Marketing",
-    text: "Partnered with the marketing leads behind prior holiday and sticker campaigns to learn which markets and formats drove the strongest engagement inside WhatsApp.",
+    text: "Shared results from their holiday sticker campaigns, like stickers celebrating Diwali and other market-specific holidays.",
   },
   {
     Icon: Languages,
-    label: "Translations & Localization",
-    text: "Consulted our diverse localization team, whose work is rooted in cultural nuance and lived heritage, to find the holidays most meaningful to their families and communities, and to vet our list for cultural sensitivity.",
+    label: "Translation & Localization",
+    text: "Our translators come from these markets, so they named the holidays that matter most to their own communities.",
   },
 ];
 
-const calendarHighlights = [
-  "Indian Independence Day",
-  "Indonesian Independence Day",
-  "Diwali",
-  "Día de los Muertos",
+/** Calendar pages for the holiday program; the first two are covered in this case study. */
+const calendarMoments = [
+  { name: "India's Independence Day", date: "Aug. 15", month: "Aug", icon: "🇮🇳", featured: true },
+  { name: "Indonesia's Independence Day", date: "Aug. 17", month: "Aug", icon: "🇮🇩", featured: true },
 ];
+
+function CalendarMoments() {
+  return (
+    <ol className="grid max-w-md grid-cols-2 gap-4">
+      {calendarMoments.map((m, i) => (
+        <li
+          key={m.name}
+          className={`overflow-hidden rounded-xl border bg-white dark:bg-zinc-950 ${
+            m.featured
+              ? "border-emerald-500 shadow-lg shadow-emerald-900/10"
+              : "border-zinc-200 dark:border-zinc-800 opacity-70"
+          } ${i % 2 === 0 ? "-rotate-1" : "rotate-1"}`}
+        >
+          <p
+            className={`px-3 py-1.5 text-center text-xs font-semibold uppercase tracking-wider ${
+              m.featured
+                ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950"
+                : "bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+            }`}
+          >
+            {m.month}
+          </p>
+          <div className="px-3 pt-4 pb-4 text-center">
+            <p className="text-4xl leading-none" aria-hidden>
+              {m.icon}
+            </p>
+            <p className="mt-3 text-sm font-semibold leading-snug text-zinc-900 dark:text-zinc-100">{m.name}</p>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{m.date}</p>
+            <p
+              className={`mt-3 text-[11px] font-semibold uppercase tracking-wider ${
+                m.featured ? "text-emerald-700 dark:text-emerald-400" : "text-zinc-400 dark:text-zinc-500"
+              }`}
+            >
+              {m.featured ? "In this case study" : "Up next"}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 /** Four partner lists overlapping on the four priority markets. */
 function MarketOverlapDiagram() {
@@ -166,7 +423,7 @@ function MarketOverlapDiagram() {
     { x: 30, y: 24, anchor: "start", lines: ["Data Science"] },
     { x: 310, y: 24, anchor: "end", lines: ["FB Cultural", "Activations"] },
     { x: 30, y: 326, anchor: "start", lines: ["WhatsApp", "Marketing"] },
-    { x: 310, y: 326, anchor: "end", lines: ["Translations &", "Localization"] },
+    { x: 310, y: 326, anchor: "end", lines: ["Translation &", "Localization"] },
   ] as const;
   const markets = ["Brazil", "India", "Indonesia", "Mexico"];
   return (
@@ -223,7 +480,7 @@ function MarketOverlapDiagram() {
 
 const campaignPrompts = [
   {
-    market: "India Independence Day",
+    market: "India's Independence Day",
     prompts: [
       {
         title: "Time to celebrate",
@@ -240,7 +497,7 @@ const campaignPrompts = [
     ],
   },
   {
-    market: "Indonesia Independence Day",
+    market: "Indonesia's Independence Day",
     prompts: [
       {
         title: "Time to celebrate",
@@ -262,7 +519,7 @@ const surfaceBase = "/work/whatsapp-genai-cultural-campaigns";
 
 const holidaySurfaces = [
   {
-    market: "India Independence Day",
+    market: "India's Independence Day",
     screens: [
       {
         surface: "Calling backgrounds",
@@ -286,12 +543,12 @@ const holidaySurfaces = [
         src: `${surfaceBase}/surface-status-india.jpg`,
         width: 592,
         height: 1280,
-        alt: "Create any image sheet in status showing Vibrant stardusts and Time to celebrate tiles in orange, white, and green",
+        alt: "Create any image sheet in Status showing Vibrant stardusts and Time to celebrate tiles in orange, white, and green",
       },
     ],
   },
   {
-    market: "Indonesia Independence Day",
+    market: "Indonesia's Independence Day",
     screens: [
       {
         surface: "Calling backgrounds",
@@ -315,20 +572,25 @@ const holidaySurfaces = [
         src: `${surfaceBase}/surface-status-indonesia.jpg`,
         width: 592,
         height: 1280,
-        alt: "Create any image sheet in status showing red and white fireworks and Frangipani in air tiles",
+        alt: "Create any image sheet in Status showing red and white fireworks and Frangipani in air tiles",
       },
     ],
   },
 ];
 
 const flagTapResults = [
-  { market: "India", value: "+20%", label: "more people tapped the flag icon in the attachment tray" },
-  { market: "Indonesia", value: "+25%", label: "more people tapped the flag icon in the attachment tray" },
+  { market: "India", value: "+20%", label: "people tapping the AI Images icon when it became a flag" },
+  { market: "Indonesia", value: "+25%", label: "people tapping the AI Images icon when it became a flag" },
 ];
 
 const impactStats = [
-  { value: "+70%", label: "uptick in non-US baseline DAU the month both Independence Day holidays launched" },
-  { value: "−4% → ↑", label: "international regression reversed that month, back to where engagement was before the decline" },
+  { value: "22.9M", label: "daily AI image prompting on WhatsApp, up from 4M" },
+  { value: "~6×", label: "growth in daily prompting" },
+];
+
+const holidayMonthResults = [
+  { market: "Non-US engagement", value: "+70%", label: "baseline DAU that month" },
+  { market: "International trend", value: "−4% → ↑", label: "regression reversed, back to pre-decline engagement" },
 ];
 
 function CampaignIllustration() {
@@ -380,7 +642,7 @@ function CampaignIllustration() {
 }
 
 const heroTags = [
-  { Icon: CalendarHeart, label: "Diwali", className: "left-0 top-1/3" },
+  { Icon: CalendarHeart, label: "50 new icebreakers", className: "left-0 top-1/3" },
   { Icon: Sparkles, label: "Independence Day", className: "right-0 top-1/2" },
   { Icon: Globe, label: "India · Indonesia", className: "left-2 bottom-1" },
 ];
@@ -388,28 +650,88 @@ const heroTags = [
 export function GenAICulturalCampaignsHero() {
   return (
     <CaseStudyHero
-      eyebrow="Case study · WhatsApp"
       title={
         <>
-          Driving GenAI adoption with <HeroAccent>cultural campaigns</HeroAccent>
+          Making WhatsApp&apos;s GenAI Expressions <HeroAccent>Truly Global</HeroAccent>
         </>
       }
-      subtitle="Regional holidays, an AI Content Studio, and global GenAI growth."
-      tags={["0→1 program", "GenAI images", "Global markets"]}
+      subtitle="Transforming WhatsApp's AI image creation hub from a US-centric experience into a culturally grounded one for our top markets."
       illustration={<CampaignIllustration />}
       floatingTags={heroTags}
     />
   );
 }
 
+/** One style for each step inside a subsection, so the next idea is easy to spot. */
+function BeatLabel({ children, first = false }: { children: React.ReactNode; first?: boolean }) {
+  return (
+    <p
+      className="mb-4 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400"
+      style={{ marginTop: first ? "2rem" : "3.5rem" }}
+    >
+      {children}
+    </p>
+  );
+}
+
+/** Wider break between major sections on this page. */
+function SectionBreak() {
+  return <hr className="border-zinc-200 dark:border-zinc-800" style={{ margin: "4rem 0" }} />;
+}
+
 export default function GenAIWhatsAppCulturalCampaignsContent() {
   return (
     <article>
+      <SectionHeading id="in-short">In short</SectionHeading>
+      <div className="grid gap-4 sm:grid-cols-2 mb-6">
+        <InShortCard label="The context">
+          <p className="text-zinc-700 dark:text-zinc-300">
+            WhatsApp&apos;s AI image creation hub felt irrelevant and
+            stylistically off outside the US, and our biggest markets
+            weren&apos;t engaging with it.
+          </p>
+        </InShortCard>
+        <InShortCard label="My role">
+          <p className="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">
+            Founder, AI image model team
+          </p>
+          <p className="text-zinc-700 dark:text-zinc-300">
+            I built the team and the program that made our AI icebreakers
+            culturally relevant.
+          </p>
+        </InShortCard>
+        <InShortCard label="What I did" className="sm:col-span-2">
+          <ul className="list-disc pl-5 space-y-1.5 text-zinc-700 dark:text-zinc-300 marker:text-emerald-600 dark:marker:text-emerald-400">
+            <li>Created about 50 new, globally relevant icebreakers with my team.</li>
+            <li>Launched cultural holiday campaigns from a 0→1 regional calendar.</li>
+            <li>Set up legal and comms approvals for every holiday.</li>
+          </ul>
+        </InShortCard>
+        <InShortCard label="Key impact" className="sm:col-span-2">
+          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
+            {[
+              { value: "4M → 22.9M", label: "daily AI image prompting, up ~6× since spring" },
+              { value: "+70%", label: "non-US DAU in our first holiday month" },
+              { value: "−4% → ↑", label: "international regression reversed" },
+            ].map((stat) => (
+              <div key={stat.value}>
+                <p className="text-3xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </InShortCard>
+      </div>
+
+      <SectionBreak />
+
       <SectionHeading id="the-problem">The problem</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        In early 2026, GenAI image creation adoption was strong in the US, but
-        international engagement was regressing. Our US-centric branding and
-        promotion were failing our highest-growth markets.
+        In early 2026, AI image creation was growing in the US, but engagement
+        everywhere else was slipping. Our US-centric content and promotion
+        weren&apos;t landing in our highest-growth markets.
       </p>
       <SplitWithScreen
         screen={
@@ -418,17 +740,87 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
             alt="Meta AI image creation screen showing a grid of Western-leaning inspiration prompts such as superhero chores, red carpet, and action hero themes"
             width={473}
             height={1024}
-            caption="Cowboys and red carpet events are definitely not universally relevant concepts."
+            caption="Cowboys and red carpets aren't universal concepts."
           />
         }
       >
         <IconPoints points={auditPoints} />
       </SplitWithScreen>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        On top of that, AI Images had chronic issues with awareness,
-        comprehension, and need:
+      <h3 id="user-research" className="text-lg font-semibold mb-3 scroll-mt-28" style={{ marginTop: "4rem" }}>
+        What users told us
+      </h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        WhatsApp UX Research ran an unmoderated study with 41 WhatsApp users in
+        Brazil, India, Indonesia, and Egypt. They reviewed the inventory shown
+        here and told us how it felt.
       </p>
-      <div className="mb-8 grid gap-4 sm:grid-cols-3">
+
+      <BeatLabel first>How it felt</BeatLabel>
+      <div className="mb-8">
+        <Chips items={researchFeelings} />
+      </div>
+
+      <IconPoints points={researchPoints} />
+
+
+      <BeatLabel>What people wanted instead</BeatLabel>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        People wanted styles that felt playful, fresh, and relatable, with real
+        emotion. Here&apos;s what made them more or less likely to share an AI
+        image in a group chat:
+      </p>
+      <div className="mb-6 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            More likely to share
+          </p>
+          <ul className="list-disc pl-5 space-y-1.5 text-sm text-zinc-900 dark:text-zinc-100 marker:text-emerald-600 dark:marker:text-emerald-400">
+            {researchWants.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            Less likely to share
+          </p>
+          <ul className="list-disc pl-5 space-y-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+            <li>Serious, gritty-looking images like the ones in our existing inventory</li>
+          </ul>
+        </div>
+      </div>
+      <BeatLabel>Where it varied by market</BeatLabel>
+      <p className="text-zinc-600 dark:text-zinc-400">
+        Some styles stood out in the markets that mattered most. In Indonesia,
+        cute and anime styles were especially popular.
+      </p>
+      <p className="mt-8 text-xs text-zinc-500 dark:text-zinc-400">
+        Qualitative and directional, given the small sample size per market.
+      </p>
+      <div className="mt-14 mb-4">
+        <GoalPanel
+          Icon={Lightbulb}
+          eyebrow="What it told us"
+          headline={
+            <>
+              To win outside the US, we had to <Accent>change the inventory itself</Accent>.
+            </>
+          }
+        >
+          Better promotion alone wouldn&apos;t fix content that people
+          didn&apos;t want to send.
+        </GoalPanel>
+      </div>
+      <h3 id="user-issues" className="text-lg font-semibold mb-3 scroll-mt-28" style={{ marginTop: "4rem" }}>
+        Zooming out: Overall user issues
+      </h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        AI Images also had long-standing problems with awareness,
+        comprehension, and need. In a survey of about 1,000 users, this is the
+        share who said they knew about AI features, understood them, or felt
+        they needed them:
+      </p>
+      <div className="mb-12 grid gap-4 sm:grid-cols-3">
         {funnelHealth.map(({ Icon, name, value, detail }) => (
           <div
             key={name}
@@ -447,153 +839,335 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
           </div>
         ))}
       </div>
+      <div className="mt-4" />
       <GoalPanel
         Icon={Lightbulb}
         eyebrow="What data science found"
         headline={
           <>
             <Accent>Holiday celebrations</Accent> are the single biggest
-            motivator for marginal users to try GenAI image creation.
+            motivator for marginal users to try AI image creation.
           </>
         }
       >
-        We needed a low-friction, contextual nudge at the right cultural
-        moment.
+        Our Facebook and Instagram data science partners saw image creation
+        rise globally around every popular holiday. New visitors made
+        Christmas and New Year&apos;s images, and people sent celebratory
+        images to each other in chats. This supported our hypothesis that
+        holiday content could inspire people to create more, with the right
+        nudge at the right cultural moment.
       </GoalPanel>
 
-      <Divider />
+      <SectionBreak />
 
-      <SectionHeading id="in-short">In short</SectionHeading>
-      <div className="grid gap-4 sm:grid-cols-2 mb-6">
-        <InShortCard label="What I did" className="sm:col-span-2">
-          <p className="text-zinc-700 dark:text-zinc-300 mb-3">
-            I built a regional holiday calendar program from the ground up and
-            established an AI content team to power cultural campaigns, driving
-            up AI image engagement in key markets. Along the way, I:
-          </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-zinc-700 dark:text-zinc-300 marker:text-emerald-600 dark:marker:text-emerald-400">
-            <li>
-              Created the holiday selection process from 0→1, prioritizing
-              which holidays to launch by synthesizing input from cross-functional
-              partners.
-            </li>
-            <li>
-              Set up approval processes with legal and comms so every holiday we
-              chose steered clear of sensitive, legally risky, or reputationally
-              risky territory.
-            </li>
-            <li>
-              Made sure the prompts themselves were culturally respectful, with
-              no appropriation or misinterpretation of concepts that matter to
-              the countries we created celebration content for.
-            </li>
-          </ul>
-        </InShortCard>
-        <InShortCard label="Key impact" className="sm:col-span-2">
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              { value: "+70%", label: "non-US baseline DAU the month of the holidays" },
-              { value: "+700K", label: "extra pDAU on day 1 of India Independence Day" },
-              { value: "−4% → ↑", label: "international regression reversed" },
-            ].map((stat) => (
-              <div key={stat.value}>
-                <p className="text-3xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{stat.label}</p>
-              </div>
-            ))}
+      <SectionHeading id="strategy">The strategy: Two prongs</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        To reverse the regression, I set up a two-pronged strategy, one for
+        each finding above:
+      </p>
+      <ol className="mb-12 grid gap-4 sm:grid-cols-2">
+        {strategyProngs.map((prong, i) => (
+          <li key={prong.name}>
+            <a
+              href={prong.href}
+              className="block h-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5 transition hover:border-emerald-300 dark:hover:border-emerald-500/40"
+            >
+              <NumberedLabel index={i + 1} part={`Prong ${i + 1}`} title={prong.name} />
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">{prong.detail}</p>
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <SectionBreak />
+
+      <SectionHeading id="everyday-inventory">Prong 1: A more relevant everyday inventory</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        Users told us the inventory felt dark and artificial and gave them no
+        reason to send anything. The first prong was to replace it with styles
+        that felt playful and made sense in a chat. To do that, I needed a team
+        that could make AI images at scale.
+      </p>
+
+      <h3 id="ai-content-studio" className="text-lg font-semibold mb-4 scroll-mt-28" style={{ marginTop: "4rem" }}>
+        Building the AI image model team (0→1)
+      </h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        No team owned AI image production, so I built one from existing
+        partners.
+      </p>
+      <IconPoints points={studioPoints} />
+
+      <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "4rem" }}>Three categories, grounded in user research</h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        Working from what users said they&apos;d actually share, the team
+        created about 50 new icebreakers to rotate through, in three
+        categories:
+      </p>
+      <div className="mb-12 grid gap-4 sm:grid-cols-3">
+        {inventoryCategories.map(({ Icon, name, purpose, examples }) => (
+          <div
+            key={name}
+            className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5"
+          >
+            <span className="mb-3 flex size-9 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+              <Icon className="size-4" aria-hidden />
+            </span>
+            <p className="font-semibold text-zinc-900 dark:text-zinc-100">{name}</p>
+            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{purpose}</p>
+            <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+              e.g. {examples.join(", ")}
+            </p>
           </div>
-        </InShortCard>
+        ))}
       </div>
 
-      <Divider />
+      <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "4rem" }}>The working prompts</h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        What the team made for each category, and the prompt behind each
+        image.
+      </p>
+      {categoryWork.map((group) => (
+        <div key={group.category} className="mb-12">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            {group.category}
+          </p>
+          <ul
+            className={
+              group.tiles.some((t) => t.prompt)
+                ? "grid gap-4 sm:grid-cols-3"
+                : "grid grid-cols-3 gap-3 sm:grid-cols-5"
+            }
+          >
+            {group.tiles.map((tile) => (
+              <li key={tile.slug}>
+                <div className="aspect-square overflow-hidden" style={{ borderRadius: "8%" }}>
+                  <Image
+                    src={`${tileBase}${tile.slug}.jpg`}
+                    alt={`AI icebreaker: ${tile.name}`}
+                    width={512}
+                    height={512}
+                    className="size-full object-cover object-top"
+                  />
+                </div>
+                {tile.prompt && (
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {tile.prompt}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
 
-      <SectionHeading id="insight-growth-lever">The insight: Cultural expression as a growth lever</SectionHeading>
+      <h3 className="text-lg font-semibold mb-4" style={{ marginTop: "4rem" }}>In execution: The new inventory</h3>
+      <div className="mb-2 grid grid-cols-3 gap-3 sm:gap-6">
+        {newInventoryScreens.map((screen, i) => (
+          <div
+            key={screen.src}
+            className="aspect-[1170/2532] overflow-hidden bg-zinc-900 ring-1 ring-zinc-200 dark:ring-zinc-800"
+            style={{ borderRadius: "11% / 5.1%" }}
+          >
+            <Image
+              src={screen.src}
+              alt={
+                i === 0
+                  ? "Create with Meta AI screen with new icebreakers: Sleeping time, Cat in fire, 1st place trophy, Confetti presents, Surprised bunny, and High-five"
+                  : i === 1
+                    ? "Create with Meta AI screen with new icebreakers: Ice cream planets, Smiling sun, Child's birthday, Confetti in the air, Vegetable hills, and Underwater winter"
+                    : "Create with Meta AI screen with new icebreakers: Vegetable hills, Underwater winter, Thumbs up, Cozy hug, Comforting you, and Work in progress"
+              }
+              width={screen.width}
+              height={screen.height}
+              className="size-full object-cover object-top"
+            />
+          </div>
+        ))}
+      </div>
+      <p className="mb-8 text-sm text-zinc-500 dark:text-zinc-400">
+        Icebreakers created by the AI image model team I trained.
+      </p>
+
+      <h3 id="inventory-validation" className="text-lg font-semibold mb-3 scroll-mt-28" style={{ marginTop: "4rem" }}>
+        Validating the new inventory with users
+      </h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        WhatsApp UX Research then tested the new inventory against the old one
+        in interviews with users in Brazil, India, and Indonesia.
+      </p>
+
+      <div className="mb-10 grid grid-cols-2 gap-4 max-w-md">
+        {[
+          { label: "Old inventory", src: "/work/whatsapp-genai-cultural-campaigns/inspiration-grid-western-centric.png", width: 473, height: 1024, alt: "Old AI image inventory with superhero, red carpet, and action hero themes" },
+          { label: "New inventory", src: newInventoryScreens[1].src, width: 1170, height: 2532, alt: "New AI image inventory with ice cream planets, a smiling sun, a child's birthday, and confetti" },
+        ].map((shot, i) => (
+          <figure key={shot.label}>
+            <div
+              className={`aspect-[473/1024] overflow-hidden bg-zinc-900 ${i === 1 ? "ring-2 ring-emerald-500" : "ring-1 ring-zinc-200 dark:ring-zinc-800"}`}
+              style={{ borderRadius: "11% / 5.1%" }}
+            >
+              <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} className="size-full object-cover object-top" />
+            </div>
+            <figcaption
+              className={`mt-2 text-center text-xs font-semibold uppercase tracking-wider ${i === 1 ? "text-emerald-700 dark:text-emerald-400" : "text-zinc-500 dark:text-zinc-400"}`}
+            >
+              {shot.label}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <BeatLabel first>Who preferred each inventory for sharing in WhatsApp</BeatLabel>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {validationShareIntent.map((row) => (
+          <div
+            key={row.group}
+            className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5"
+          >
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              {row.group}
+            </p>
+            <p className="flex items-baseline gap-3 text-3xl font-semibold tracking-tight">
+              <span className="text-zinc-400 dark:text-zinc-500">{row.before}</span>
+              <ArrowRight className="size-5 self-center text-zinc-400" aria-hidden />
+              <span className="text-emerald-700 dark:text-emerald-400">{row.after}</span>
+              <span className="text-base font-normal text-zinc-500 dark:text-zinc-400">of {row.total}</span>
+            </p>
+            <div className="mt-4 space-y-2 text-xs">
+              {[
+                { label: "Old", value: row.before, bar: "bg-zinc-400 dark:bg-zinc-600" },
+                { label: "New", value: row.after, bar: "bg-emerald-500" },
+              ].map((bar) => (
+                <div key={bar.label} className="flex items-center gap-3">
+                  <span className="w-8 text-zinc-500 dark:text-zinc-400">{bar.label}</span>
+                  <span className="h-2 flex-1 rounded-full bg-zinc-200 dark:bg-zinc-800">
+                    <span
+                      className={`block h-2 rounded-full ${bar.bar}`}
+                      style={{ width: `${(bar.value / row.total) * 100}%` }}
+                    />
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <BeatLabel>What people said about the new inventory</BeatLabel>
+      <div className="mb-8">
+        <IconPoints points={validationPositives} />
+      </div>
+
+      <div className="mb-4 space-y-6">
+        {validationQuotes.map((quote) => (
+          <blockquote key={quote.who} className="border-l-2 border-emerald-500 pl-4">
+            <p className="text-lg font-medium leading-snug text-zinc-900 dark:text-zinc-100">
+              &ldquo;{quote.text}&rdquo;
+            </p>
+            <footer className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{quote.who}</footer>
+          </blockquote>
+        ))}
+      </div>
+      <p className="mb-8 text-xs text-zinc-500 dark:text-zinc-400">
+        Qualitative and directional, given the small sample size per market.
+      </p>
+
+      <div className="mt-10" />
+      <GoalPanel
+        Icon={Target}
+        eyebrow="The verdict"
+        headline={
+          <>
+            We <Accent>hit the mark</Accent>.
+          </>
+        }
+      >
+        The new inventory delivered the changes users asked for: imagery that
+        felt fresh, relevant, and worth sharing with the people they chat with
+        most.
+      </GoalPanel>
+
+      <SectionBreak />
+
+      <SectionHeading id="insight-growth-lever">Prong 2: Cultural holiday campaigns</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        The new inventory gave people everyday reasons to create. The second
+        prong focused on the moments when people are most motivated to create:
+        holidays.
+      </p>
       <GoalPanel
         Icon={Sparkles}
         eyebrow="The insight"
+        subtle
         headline={
           <>
-            In high-growth markets, people used GenAI for{" "}
+            In high-growth markets, people used AI images for{" "}
             <Accent>cultural celebration</Accent>, not generic use cases.
           </>
         }
       >
-        Working with AI Expressions user research and market analysis, I found
-        people wanted to create and share these within their social circles:
+        AI Expressions user research and market analysis showed what people in
+        these markets wanted to create and share with friends and family:
       </GoalPanel>
       <Chips items={["Personalized festival greetings", "Holiday stickers", "Patriotic imagery"]} />
 
-      <Divider />
+      <SectionBreak />
 
-      <SectionHeading id="localized-gtm-engine">The strategy: The localized GTM engine</SectionHeading>
+      <SectionHeading id="localized-gtm-engine">The localized GTM engine</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        To start this new marketing operation, I rallied cross-functional
-        partners to choose viable holidays, check local relevance, screen for
-        sensitive or legal risks, and plan launch timelines across design,
-        marketing, translation, and engineering. We anchored the strategy on
-        three pillars:
+        To turn that insight into campaigns, I rallied cross-functional
+        partners to pick holidays, check local relevance, screen for legal and
+        sensitivity risks, and plan launches across design, marketing,
+        translation, and engineering. The program had three pillars:
       </p>
       <IconPoints points={strategyPoints} />
 
 
-      <h3 className="text-lg font-semibold mt-8 mb-4">
-        Prioritizing markets and curating a culturally sensitive holiday calendar
+      <h3 className="text-lg font-semibold mb-4" style={{ marginTop: "4rem" }}>
+        Prioritizing markets and building a culturally sensitive holiday calendar
       </h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        Before creating a single prompt or animation, I needed a rigorously
-        curated holiday calendar: one that maximized daily prompting growth
-        while making every celebration feel authentic, respectful, and
-        culturally sensitive. To avoid guessing which moments would resonate, I
-        synthesized input across four partners:
+        Before writing a single prompt, I needed a holiday calendar that would
+        grow daily prompting and feel authentic and respectful. Instead of
+        guessing, I gathered input from four partners:
       </p>
-      <div className="mb-6 grid gap-8 md:grid-cols-[1fr_19rem] items-center">
+      <div className="mb-10 grid gap-8 md:grid-cols-[1fr_19rem] items-center">
         <IconPoints points={calendarPartnerPoints} />
         <div className="mx-auto w-full max-w-80">
           <MarketOverlapDiagram />
         </div>
       </div>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        When I triangulated those four lists, a clear overlap emerged:{" "}
+        Four markets showed up on every list:{" "}
         <span className="font-medium text-zinc-900 dark:text-zinc-100">
           Brazil, India, Indonesia, and Mexico
-        </span>{" "}
-        stood out as the four high-signal markets where cultural moments could
-        make the biggest splash and meaningfully lift prompting DAU. From there,
-        we locked in a seasonal calendar featuring moments like:
+        </span>
+        . That&apos;s where cultural moments could make the biggest splash and
+        lift prompting DAU. From there, we locked in a seasonal calendar.
       </p>
-      <div className="mb-4">
-        <Chips items={calendarHighlights} />
-      </div>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        This case study walks through our first two major launches from that
-        calendar: Indian and Indonesian Independence Days.
+      <p className="mt-10 mb-8 text-xl font-medium leading-snug text-zinc-900 dark:text-zinc-50">
+        This case study covers our first two launches from that calendar:{" "}
+        <span className="text-emerald-700 dark:text-emerald-400">
+          India&apos;s and Indonesia&apos;s Independence Days
+        </span>
+        .
       </p>
+      <CalendarMoments />
 
-      <Divider />
-
-      <SectionHeading id="ai-content-studio">Building the AI Content Studio (0→1)</SectionHeading>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        With no existing infrastructure for localized AI asset production, I
-        built a new operating model by influencing crucial partners.
-      </p>
-      <IconPoints points={studioPoints} />
-
-      <Divider />
+      <SectionBreak />
 
       <SectionHeading id="holiday-prompts">Crafting high-quality holiday prompts</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        With the markets and holidays prioritized, we moved into the model
-        work. Each holiday became its own activation, powered by a small set of
-        high-quality prompts. These are the prompts behind the India and
-        Indonesia Independence Day activations. Each one spells out the
-        palette, composition, and render style, so the output feels local
-        rather than generic.
+        With markets and holidays set, the AI image model team wrote a small
+        set of high-quality prompts for each holiday. Here are the prompts for
+        India&apos;s and Indonesia&apos;s Independence Days. Each one spells out
+        the palette, composition, and render style, so the result feels local,
+        not generic.
       </p>
       {campaignPrompts.map((campaign) => (
-        <div key={campaign.market} className="mb-8">
-          <h3 className="text-lg font-semibold mb-4">{campaign.market} activation</h3>
+        <div key={campaign.market} className="mb-12">
+          <h3 className="text-lg font-semibold mb-4" style={{ marginTop: "2.5rem" }}>{campaign.market} activation</h3>
           <ul className="space-y-4">
             {campaign.prompts.map((prompt) => (
               <li
@@ -621,13 +1195,13 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         </div>
       ))}
 
-      <Divider />
+      <SectionBreak />
 
       <SectionHeading id="cultural-review">Reviewing every prompt for cultural sensitivity</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        Before anything shipped, I set up a streamlined review framework so
-        every AI-generated asset was safe, inclusive, and globally compliant.
-        Each prompt and its images went through two layers of review:
+        Before anything shipped, every prompt and its images went through a
+        review path I set up to keep each asset safe, inclusive, and compliant.
+        It had two layers:
       </p>
       <ol className="mb-8 flex flex-wrap items-center gap-2" aria-label="Review path">
         {reviewSteps.map((step, i) => (
@@ -649,33 +1223,49 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
       </ol>
       <IconPoints points={reviewPoints} />
 
-      <Divider />
+      <SectionBreak />
 
       <SectionHeading id="launch">Launching in WhatsApp</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        The best holiday content only works if people find it. Traffic to the
-        AI hub behind the AI Images entry point in the chat attachment tray was{" "}
+        Holiday content only works if people find it. Of everyone who opened
+        the chat attachment tray, only{" "}
         <span className="font-medium text-zinc-900 dark:text-zinc-100">
-          very low, in the single digits
-        </span>
-        , so we needed a way to draw attention to the holiday content.
+          5% or fewer
+        </span>{" "}
+        tapped AI Images, so we needed to draw attention to it.
       </p>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        In partnership with the motion design team, we built a localized
-        animation in the attachment tray that swaps the AI Images icon with a
-        national flag (🇮🇳 India on Aug 15, 🇮🇩 Indonesia on Aug 17) to inspire
-        people to generate celebratory Independence Day images via the Imagine
-        Intents bottom sheet.
+        With the motion design team, we built a localized animation that
+        swaps the AI Images icon in the attachment tray for a national flag
+        (🇮🇳 India on Aug. 15, 🇮🇩 Indonesia on Aug. 17). Tapping it opens the
+        creation hub with Independence Day icebreakers.
       </p>
-      <h3 className="text-lg font-semibold mt-8 mb-4">
+      <figure className="mb-8 max-w-md" style={{ marginTop: "2rem" }}>
+        <video
+          controls
+          playsInline
+          className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800"
+        >
+          <source
+            src="/work/whatsapp-genai-cultural-campaigns/independence-day-flag-entry-point.mp4"
+            type="video/mp4"
+          />
+          Your browser does not support the video tag.
+        </video>
+        <figcaption className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          Tapping the flag in the attachment tray, creating an Independence Day
+          image with Meta AI, and sending it in a chat, on iOS and Android.
+        </figcaption>
+      </figure>
+      <h3 className="text-lg font-semibold mb-4" style={{ marginTop: "4rem" }}>
         In execution: Holiday content across surfaces
       </h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        The holiday tiles showed up across three AI image surfaces: chat,
-        calling backgrounds, and status.
+        The holiday icebreakers appeared on three AI image surfaces: chat,
+        calling backgrounds, and Status.
       </p>
       {holidaySurfaces.map((row) => (
-        <div key={row.market} className="mb-8">
+        <div key={row.market} className="mb-10">
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
             {row.market}
           </p>
@@ -698,7 +1288,7 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
                   />
                 </div>
                 <figcaption className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="rounded-full bg-emerald-100 dark:bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:text-emerald-300">
+                  <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
                     {screen.surface}
                   </span>
                   <span className="text-xs text-zinc-500 dark:text-zinc-400">{screen.platform}</span>
@@ -709,42 +1299,28 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         </div>
       ))}
 
-      <h3 className="text-lg font-semibold mt-8 mb-4">
-        In execution: The flag entry point, end to end
-      </h3>
-      <figure className="mb-8 max-w-md">
-        <video
-          controls
-          playsInline
-          className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800"
-        >
-          <source
-            src="/work/whatsapp-genai-cultural-campaigns/independence-day-flag-entry-point.mp4"
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
-        </video>
-        <figcaption className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Tapping the flag in the attachment tray, creating an Independence Day
-          image with Meta AI, and sending it in a chat, on iOS and Android.
-        </figcaption>
-      </figure>
 
-      <Divider />
+      <SectionBreak />
 
       <SectionHeading id="impact">The impact</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        From the spring inventory refresh through holiday launches into
+        mid-December 2026, daily AI image prompting on WhatsApp grew nearly
+        sixfold.
+      </p>
+      <StatsPanel Icon={ArrowUpRight} eyebrow="Spring to mid-December 2026" stats={impactStats} />
+
       <p className="text-zinc-600 dark:text-zinc-400 mb-8">
-        India and Indonesia celebrate Independence Day two days apart, so the
-        two launches played out as one moment. The impact builds from the first
-        tap on a flag to a reversed international trend.
+        Here&apos;s how our first holiday launches started that growth.
       </p>
 
+      <div style={{ marginTop: "3rem" }} />
       <NumberedLabel index={1} part="Top of the funnel" title="The flag got people in the door" size="lg" />
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
         Swapping the AI Images icon for a national flag turned a feature people
         overlooked into a timely invitation.
       </p>
-      <div className="mb-10 grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2" style={{ marginBottom: "4.5rem" }}>
         {flagTapResults.map((result) => (
           <InShortCard key={result.market} label={result.market}>
             <p className="text-4xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
@@ -755,19 +1331,25 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         ))}
       </div>
 
-      <NumberedLabel index={2} part="Top-line metrics" title="The holiday month became a new growth trajectory" size="lg" />
+      <NumberedLabel index={2} part="Our first holiday month" title="The decline reversed" size="lg" />
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        Zooming out, these are top-line upticks we saw across the month the two
-        holidays launched, around the same time:
+        India and Indonesia celebrate Independence Day two days apart, so the
+        two launches played out as one moment.
       </p>
-      <StatsPanel Icon={ArrowUpRight} eyebrow="A new growth trajectory" stats={impactStats}>
-        <p className="text-sm text-zinc-400">
-          And it didn&rsquo;t stop there. We launched many more holidays after
-          these two, and each one kept increasing non-US engagement, created
-          its own spike, and slowly lifted the top line by bringing in more new
-          visitors.
-        </p>
-      </StatsPanel>
+      <div className="grid gap-4 sm:grid-cols-2" style={{ marginBottom: "1.5rem" }}>
+        {holidayMonthResults.map((result) => (
+          <InShortCard key={result.market} label={result.market}>
+            <p className="text-4xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
+              {result.value}
+            </p>
+            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{result.label}</p>
+          </InShortCard>
+        ))}
+      </div>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        Every holiday we launched after that added its own spike in non-US
+        engagement.
+      </p>
     </article>
   );
 }

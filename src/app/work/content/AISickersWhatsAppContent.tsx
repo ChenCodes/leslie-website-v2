@@ -203,14 +203,12 @@ function StickerIllustration() {
 export function AIStickersWhatsAppHero() {
   return (
     <CaseStudyHero
-      eyebrow="Case study · WhatsApp"
       title={
         <>
           AI <HeroAccent>Stickers</HeroAccent> on WhatsApp
         </>
       }
       subtitle="Driving awareness and early adoption."
-      tags={["Content strategy owner", "Global launch", "Generative AI"]}
       illustration={<StickerIllustration />}
       floatingTags={heroTags}
     />

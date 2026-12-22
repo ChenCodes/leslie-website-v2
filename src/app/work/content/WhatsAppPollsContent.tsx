@@ -219,14 +219,12 @@ const heroTags = [
 export function WhatsAppPollsHero() {
   return (
     <CaseStudyHero
-      eyebrow="Case study · WhatsApp"
       title={
         <>
           WhatsApp <HeroAccent>Polls</HeroAccent>
         </>
       }
       subtitle="Designing a faster way to make plans for millions."
-      tags={["Content Designer", "Android · iOS", "UXR · Localization"]}
       illustration={<PollIllustration />}
       floatingTags={heroTags}
     />

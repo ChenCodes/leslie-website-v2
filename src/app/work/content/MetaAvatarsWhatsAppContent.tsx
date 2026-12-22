@@ -183,14 +183,12 @@ const heroTags = [
 export function MetaAvatarsWhatsAppHero() {
   return (
     <CaseStudyHero
-      eyebrow="Case study · WhatsApp"
       title={
         <>
           Introducing Meta <HeroAccent>Avatars</HeroAccent> to WhatsApp
         </>
       }
       subtitle="Bringing Meta Avatars to WhatsApp through a privacy lens."
-      tags={["Lead Content Designer", "88 languages", "Privacy-first"]}
       illustration={<AvatarIllustration />}
       floatingTags={heroTags}
     />

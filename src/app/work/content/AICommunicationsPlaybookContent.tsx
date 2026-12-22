@@ -173,14 +173,12 @@ const heroTags = [
 export function AICommunicationsPlaybookHero() {
   return (
     <CaseStudyHero
-      eyebrow="Case study · WhatsApp"
       title={
         <>
           AI communications <HeroAccent>playbook</HeroAccent>
         </>
       }
       subtitle="An org-wide framework for design consistency and faster decision making."
-      tags={["Framework owner", "Meta AI on WhatsApp", "2B+ users"]}
       illustration={<PlaybookIllustration />}
       floatingTags={heroTags}
     />

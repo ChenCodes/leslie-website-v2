@@ -13,8 +13,8 @@ import type { CaseBiteItem } from "./components/CaseBiteCard";
 
 const placeholderProjects: WorkProject[] = [
   {
-    name: "Driving GenAI Adoption with Cultural Campaigns",
-    project: "Regional holidays, AI Content Studio, and global GenAI growth",
+    name: "Making WhatsApp's GenAI Expressions Truly Global",
+    project: "Transforming WhatsApp's AI image creation hub from a US-centric experience into a culturally grounded one for our top markets",
     slug: "whatsapp-genai-cultural-campaigns",
     previewImage:
       "/work/whatsapp-genai-cultural-campaigns/genai-cultural-campaigns-thumbnail.png",
@@ -22,7 +22,7 @@ const placeholderProjects: WorkProject[] = [
     preview: <CulturalCampaignsPreview />,
   },
   {
-    name: "Growing Muse on WhatsApp",
+    name: "Driving Muse Engagement on WhatsApp",
     project: "Data-backed upsells and trust-first onboarding for a personal AI agent",
     slug: "muse-whatsapp",
     passwordProtected: true,
