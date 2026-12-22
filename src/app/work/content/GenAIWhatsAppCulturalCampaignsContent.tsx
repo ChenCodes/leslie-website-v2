@@ -62,7 +62,7 @@ export const genAIWhatsAppCulturalCampaignSections: CaseStudySection[] = [
 const auditPoints: IconPoint[] = [
   {
     Icon: ArrowDownRight,
-    label: "A 4% regression outside the US",
+    label: "A 4% drop outside the US",
     text: "Engagement outside the US was falling while US engagement grew.",
   },
   {
@@ -589,8 +589,8 @@ const impactStats = [
 ];
 
 const holidayMonthResults = [
-  { market: "Non-US engagement", value: "+70%", label: "baseline DAU that month" },
-  { market: "International trend", value: "−4% → ↑", label: "regression reversed, back to pre-decline engagement" },
+  { market: "Daily users", value: "+70%", label: "non-US baseline DAU that month" },
+  { market: "Non-US engagement", value: "−4% → ↑", label: "we turned the decline around, and engagement went back up" },
 ];
 
 function CampaignIllustration() {
@@ -712,7 +712,7 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
             {[
               { value: "4M → 22.9M", label: "daily AI image prompting, up ~6× since spring" },
               { value: "+70%", label: "non-US DAU in our first holiday month" },
-              { value: "−4% → ↑", label: "international regression reversed" },
+              { value: "−4% → ↑", label: "non-US engagement turned around and went back up" },
             ].map((stat) => (
               <div key={stat.value}>
                 <p className="text-3xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
@@ -862,7 +862,7 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
 
       <SectionHeading id="strategy">The strategy: Two prongs</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        To reverse the regression, I set up a two-pronged strategy, one for
+        To turn the decline around, I set up a two-pronged strategy, one for
         each finding above:
       </p>
       <ol className="mb-12 grid gap-4 sm:grid-cols-2">
@@ -1154,6 +1154,11 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         .
       </p>
       <CalendarMoments />
+      <p className="text-zinc-600 dark:text-zinc-400" style={{ marginTop: "1.5rem" }}>
+        Each holiday launched only in the country that celebrates it as a
+        public holiday. India&apos;s icebreakers appeared in India, and
+        Indonesia&apos;s in Indonesia, not in the US or anywhere else.
+      </p>
 
       <SectionBreak />
 
@@ -1308,7 +1313,14 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         mid-December 2026, daily AI image prompting on WhatsApp grew nearly
         sixfold.
       </p>
-      <StatsPanel Icon={ArrowUpRight} eyebrow="Spring to mid-December 2026" stats={impactStats} />
+      <StatsPanel Icon={ArrowUpRight} eyebrow="Spring to mid-December 2026" stats={impactStats}>
+        <p className="text-sm text-zinc-400">
+          With limited data science support, we couldn&apos;t add detailed
+          logging to isolate each launch&apos;s effect. Instead, we tracked
+          top-line daily prompting, which jumped as the new inventory and each
+          holiday went live.
+        </p>
+      </StatsPanel>
 
       <p className="text-zinc-600 dark:text-zinc-400 mb-8">
         Here&apos;s how our first holiday launches started that growth.
@@ -1331,7 +1343,7 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         ))}
       </div>
 
-      <NumberedLabel index={2} part="Our first holiday month" title="The decline reversed" size="lg" />
+      <NumberedLabel index={2} part="Our first holiday month" title="We turned the decline around" size="lg" />
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
         India and Indonesia celebrate Independence Day two days apart, so the
         two launches played out as one moment.

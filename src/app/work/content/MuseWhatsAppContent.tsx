@@ -1,5 +1,8 @@
 import Image from "next/image";
 import {
+  Eye,
+  KeyRound,
+  Lightbulb,
   ArrowLeftRight,
   ArrowRight,
   CalendarCheck,
@@ -45,11 +48,37 @@ const inShortConstraints = [
   },
 ];
 
+const privacyFears = [
+  "Can Muse or Meta read my existing chats and contacts through this connection?",
+  "What information does Meta receive?",
+  "Is it safe to share sensitive details, like my email or reservations, with Muse?",
+];
+
+const connectPoints: IconPoint[] = [
+  {
+    Icon: Lock,
+    label: "Chats and contacts stay private",
+    text: "So people aren't put off from bringing an existing Muse account to WhatsApp.",
+    quotes: ["Yuki can't see your other WhatsApp chats or contacts unless you've taken action to share them."],
+  },
+  {
+    Icon: Eye,
+    label: "Clear about what Meta receives",
+    text: "Account, subscription, device, and chat activity data are named upfront, with a Learn more link.",
+  },
+  {
+    Icon: KeyRound,
+    label: "Keep your link private",
+    text: "The footnote warns that the Connect link controls the agent, so no one else can access someone's Muse.",
+    quotes: ["Don't share the link with anybody."],
+  },
+];
+
 const privacyPoints: IconPoint[] = [
   {
     Icon: Lock,
-    label: "Private by default",
-    text: "Upfront copy makes clear that chats and contacts stay private.",
+    label: "The same privacy promise",
+    text: "The switch repeats the line people saw when they first connected.",
     quotes: [
       "Muse cannot read your other WhatsApp chats or see your contacts unless you have taken additional action to share them.",
     ],
@@ -75,8 +104,61 @@ function SectionBreak() {
   return <hr className="my-16 border-zinc-200 dark:border-zinc-800" />;
 }
 
-function ExecutionHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-lg font-semibold mt-14 mb-4">{children}</h3>;
+const executionSurfaces = [
+  { label: "Official WhatsApp chat", href: "#exec-official-chat", src: "/work/muse-whatsapp/muse-announcement.jpg", width: 1170, height: 2185, fit: "object-cover object-bottom" },
+  { label: "Meta AI null state", href: "#exec-null-state", src: "/work/muse-whatsapp/meta-ai-null-state.png", width: 1170, height: 2532, fit: "object-cover object-top" },
+  { label: "Agents page", href: "#exec-agents-page", src: "/work/muse-whatsapp/agents-page.png", width: 1170, height: 2532, fit: "object-cover object-top" },
+  { label: "Meta AI chat banner", href: "#exec-chat-banner", src: "/work/muse-whatsapp/meta-ai-chat-banner.png", width: 1179, height: 400, fit: "object-contain" },
+];
+
+/** Big header that opens the execution sections, with a jump-link strip of each surface. */
+function ExecutionBanner() {
+  return (
+    <section
+      className="overflow-hidden rounded-3xl border border-emerald-100 dark:border-emerald-500/20 bg-linear-to-br from-emerald-50 via-white to-emerald-100/60 dark:from-emerald-500/15 dark:via-zinc-950 dark:to-zinc-900 p-6 md:p-8"
+      style={{ marginTop: "5rem" }}
+    >
+      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        In execution
+      </p>
+      <h3 className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+        One framework, four surfaces
+      </h3>
+      <p className="mt-3 max-w-lg text-zinc-600 dark:text-zinc-400">
+        Here&apos;s how the copy came together everywhere people first met Muse
+        on WhatsApp.
+      </p>
+      <ol className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {executionSurfaces.map((surface, i) => (
+          <li key={surface.label}>
+            <a href={surface.href} className="group block">
+              <div className="aspect-[3/4] overflow-hidden rounded-xl bg-zinc-900 shadow-lg shadow-emerald-950/10 ring-1 ring-black/5 dark:ring-white/10 transition-transform duration-300 group-hover:-translate-y-1">
+                <Image
+                  src={surface.src}
+                  alt=""
+                  width={surface.width}
+                  height={surface.height}
+                  className={`size-full ${surface.fit}`}
+                />
+              </div>
+              <p className="mt-2 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                <span className="mr-1.5 tabular-nums text-emerald-700 dark:text-emerald-400">{i + 1}</span>
+                {surface.label}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function ExecutionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
+  return (
+    <h3 id={id} className="text-lg font-semibold mb-4 scroll-mt-28" style={{ marginTop: "3.5rem" }}>
+      {children}
+    </h3>
+  );
 }
 
 /** Facebook feed copy test, ~120K unique users per arm. Same asset and "Try Muse" CTA across arms. */
@@ -110,7 +192,7 @@ const testPrinciples = [
 const contentPrinciples = [
   {
     title: "Specificity wins, whether it's tasks or features.",
-    text: "The two winners took different angles but both named concrete things people can do, like \u201ccanceling subscriptions\u201d and \u201cdesign its avatar.\u201d Telling people exactly what they'll get beats telling them how they'll feel.",
+    text: "The two winners took different angles but both named concrete things people can do, like \u201ccanceling subscriptions\u201d and \u201cdesign its avatar.\u201d",
   },
   {
     title: "Name the product in the headline.",
@@ -163,7 +245,7 @@ function CopyTestChart() {
           Taps per 10,000 people who saw each headline
         </span>
         <span className="text-xs text-zinc-500 dark:text-zinc-400">
-          Facebook&apos;s feed · 734K people · ~120K per headline
+          Facebook&apos;s feed · 734K people
         </span>
       </figcaption>
       <ol className="space-y-5">
@@ -517,8 +599,23 @@ export default function MuseWhatsAppContent() {
           </li>
         ))}
       </ol>
+      <div className="mt-10">
+        <GoalPanel
+          Icon={Lightbulb}
+          eyebrow="The takeaway"
+          headline={
+            <>
+              Telling people exactly{" "}
+              <span className="text-emerald-700 dark:text-emerald-400">what they&apos;ll get</span>{" "}
+              beats telling them how they&apos;ll feel.
+            </>
+          }
+        />
+      </div>
 
-      <ExecutionHeading>In execution: The official WhatsApp chat</ExecutionHeading>
+      <ExecutionBanner />
+
+      <ExecutionHeading id="exec-official-chat">1. The official WhatsApp chat</ExecutionHeading>
       <SplitWithScreen
         screen={
           <Screen
@@ -537,7 +634,7 @@ export default function MuseWhatsAppContent() {
         </p>
       </SplitWithScreen>
 
-      <ExecutionHeading>In execution: The Meta AI null state</ExecutionHeading>
+      <ExecutionHeading id="exec-null-state">2. The Meta AI null state</ExecutionHeading>
       <SplitWithScreen
         screen={
           <Screen
@@ -557,7 +654,7 @@ export default function MuseWhatsAppContent() {
         <CopyLine>Meet Muse, your new AI agent</CopyLine>
       </SplitWithScreen>
 
-      <ExecutionHeading>In execution: The Agents page in Settings</ExecutionHeading>
+      <ExecutionHeading id="exec-agents-page">3. The Agents page in Settings</ExecutionHeading>
       <p className="text-zinc-600 dark:text-zinc-400">
         Our global audience likes to understand a feature before trying it, so
         this page explains first: Muse doesn&apos;t just answer questions, it
@@ -581,7 +678,7 @@ export default function MuseWhatsAppContent() {
         />
       </div>
 
-      <ExecutionHeading>In execution: The Meta AI chat banner</ExecutionHeading>
+      <ExecutionHeading id="exec-chat-banner">4. The Meta AI chat banner</ExecutionHeading>
       <p className="text-zinc-600 dark:text-zinc-400">
         The framework in one line: Muse by name, concrete tasks, and &ldquo;Try
         Muse.&rdquo; Adding &ldquo;personal&rdquo; would wrap the title onto a
@@ -610,12 +707,43 @@ export default function MuseWhatsAppContent() {
           </>
         }
       >
-        WhatsApp users had voiced unease about Muse knowing everything about
-        them. I partnered with legal counsel on copy that says exactly what
-        Muse can and can&apos;t access.
+        A key part of the launch: privacy concerns couldn&apos;t become a
+        barrier to adoption. I wrote the privacy copy with Muse&apos;s legal
+        and marketing teams and WhatsApp, and aligned all three on every line.
       </GoalPanel>
 
-      <ExecutionHeading>In execution: Switching Muse to a new WhatsApp account</ExecutionHeading>
+      <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "3.5rem" }}>
+        What privacy-aware users worried about
+      </h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        UX research surfaced three questions before people would connect Muse:
+      </p>
+      <ul className="space-y-3">
+        {privacyFears.map((fear) => (
+          <li key={fear} className="border-l-2 border-zinc-300 dark:border-zinc-700 pl-4 font-medium text-zinc-900 dark:text-zinc-100">
+            {fear}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-zinc-600 dark:text-zinc-400">
+        The copy answers them at two moments in the journey.
+      </p>
+
+      <ExecutionHeading>Moment 1: Connecting an existing Muse account to WhatsApp</ExecutionHeading>
+      <SplitWithScreen
+        screen={
+          <Screen
+            src="/work/muse-whatsapp/connect-existing-muse-sheet.jpg"
+            alt="Bottom sheet titled WhatsApp: Connect Yuki to WhatsApp, with sections Chats and contacts stay private and The info you share, a footnote about not sharing the Connect link, and a Connect button"
+            width={1179}
+            height={2556}
+          />
+        }
+      >
+        <IconPoints points={connectPoints} />
+      </SplitWithScreen>
+
+      <ExecutionHeading>Moment 2: Switching Muse to a new WhatsApp account</ExecutionHeading>
       <SplitWithScreen
         screen={
           <Screen
