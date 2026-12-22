@@ -202,9 +202,9 @@ export default function MetaAvatarsWhatsAppContent() {
       <div className="grid gap-4 sm:grid-cols-2 mb-6">
         <InShortCard label="The goal">
           <p className="text-zinc-700 dark:text-zinc-300">
-            Adapt a Meta-branded social media feature into a privacy-first
-            identity tool that drives global adoption and self-expression on
-            WhatsApp.
+            Make a Meta-branded expression feature feel appealing, useful, and
+            unalarming to privacy-aware WhatsApp users, and drive its global
+            adoption.
           </p>
         </InShortCard>
         <InShortCard label="My role">

@@ -35,8 +35,8 @@ export const museWhatsAppSections: CaseStudySection[] = [
 
 const inShortConstraints = [
   {
-    label: "Barely a week",
-    text: "About seven business days, after the launch moved up a couple of months.",
+    label: "7 business days",
+    text: "The launch moved up a couple of months, leaving 7 business days to deliver.",
   },
   {
     label: "No WhatsApp data",
@@ -489,7 +489,7 @@ export default function MuseWhatsAppContent() {
 
       <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "4rem" }}>Starting with data: An early Facebook copy test</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        With one week to build the strategy, I needed data fast. Facebook had
+        With 7 business days to build the strategy, I needed data fast. Facebook had
         already tested six Muse headlines in its feed, with the same image and
         &ldquo;Try Muse&rdquo; button on each. Only the copy changed.
       </p>
