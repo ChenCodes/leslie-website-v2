@@ -326,19 +326,6 @@ const flagTapResults = [
   { market: "Indonesia", value: "+25%", label: "more people tapped the flag icon in the attachment tray" },
 ];
 
-const creationResults = [
-  {
-    market: "India",
-    value: "+700K",
-    label: "extra pDAU on day 1 of India Independence Day week",
-  },
-  {
-    market: "Indonesia",
-    value: "+5K",
-    label: "pDAU on day 1 of Indonesia Independence Day week, a far more modest lift",
-  },
-];
-
 const impactStats = [
   { value: "+70%", label: "uptick in non-US baseline DAU the month both Independence Day holidays launched" },
   { value: "−4% → ↑", label: "international regression reversed that month, back to where engagement was before the decline" },
@@ -768,26 +755,10 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         ))}
       </div>
 
-      <NumberedLabel index={2} part="Day 1 activity" title="People prompted and sent the celebration images" size="lg" />
+      <NumberedLabel index={2} part="Top-line metrics" title="The holiday month became a new growth trajectory" size="lg" />
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        On day 1 of each holiday, the taps turned into real usage, with a big
-        difference between the two markets:
-      </p>
-      <div className="mb-10 grid gap-4 sm:grid-cols-2">
-        {creationResults.map((result) => (
-          <InShortCard key={result.market} label={result.market}>
-            <p className="text-4xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
-              {result.value}
-            </p>
-            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{result.label}</p>
-          </InShortCard>
-        ))}
-      </div>
-
-      <NumberedLabel index={3} part="Top-line metrics" title="The holiday month became a new growth trajectory" size="lg" />
-      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        Zooming out from day 1, these are top-line upticks we saw across the
-        month the two holidays launched, around the same time:
+        Zooming out, these are top-line upticks we saw across the month the two
+        holidays launched, around the same time:
       </p>
       <StatsPanel Icon={ArrowUpRight} eyebrow="A new growth trajectory" stats={impactStats}>
         <p className="text-sm text-zinc-400">

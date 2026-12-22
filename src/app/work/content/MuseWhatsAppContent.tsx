@@ -1,6 +1,9 @@
 import Image from "next/image";
 import {
   ArrowLeftRight,
+  ArrowRight,
+  Maximize2,
+  PanelTop,
   BookOpen,
   CalendarCheck,
   Mail,
@@ -121,6 +124,26 @@ const agentsPagePoints: IconPoint[] = [
   },
 ];
 
+const chatBannerPoints: IconPoint[] = [
+  {
+    Icon: PanelTop,
+    label: "Where",
+    text: "A dismissible banner at the top of the Meta AI chat in WhatsApp, which people see while they're already talking to AI.",
+  },
+  {
+    Icon: Sparkles,
+    label: "The framework in practice",
+    text: "It introduces Muse by name, leads with concrete tasks, and ends on “Try Muse.”",
+    quotes: ["Hand off tasks like managing your emails and calendar from WhatsApp."],
+  },
+  {
+    Icon: Maximize2,
+    label: "One deliberate exception",
+    text: "Adding “personal” would make the title wrap onto a second line, so we dropped it for this placement only.",
+    quotes: ["Meet Muse, your new AI agent"],
+  },
+];
+
 const privacyPoints: IconPoint[] = [
   {
     Icon: Lock,
@@ -185,9 +208,37 @@ const launchStats = [
 const bannedTerms = ["assistant", "bot", "companion", "copilot"];
 
 const hookTerritories = [
-  { name: "Task offloading and agentic delegation", winner: true },
-  { name: "Administrative relief", winner: false },
-  { name: "Customization", winner: false },
+  { name: "Task offloading and agentic delegation", status: "Hero" },
+  { name: "Customization", status: "Tied · supporting edge" },
+  { name: "Abstract relief (“Your life, handled”)", status: "Underperformed" },
+];
+
+/** FB Top of Feed copy test, ~120K unique users per arm. Same asset and "Try Muse" CTA across arms. */
+const copyTestResults = [
+  { id: "vv7", title: "Meet Muse, the AI you can customize", angle: "Customization", ctr: 0.593, tier: 1 },
+  { id: "vv2", title: "Meet Muse, your new personal AI agent", angle: "Specific tasks: canceling subscriptions, catching price drops", ctr: 0.59, tier: 1 },
+  { id: "vv1", title: "Meet Muse, your new personal AI agent", angle: "Everyday tasks: reservations, groceries, calendar", ctr: 0.507, tier: 2 },
+  { id: "vv5", title: "Your life, handled", angle: "Abstract headline", ctr: 0.471, tier: 3 },
+  { id: "vv6", title: "Your to-dos, handled", angle: "Abstract headline", ctr: 0.39, tier: 3 },
+  { id: "vv4", title: "Let Muse take things off your plate", angle: "Abstract headline", ctr: 0.288, tier: 3 },
+];
+
+const testPrinciples = [
+  {
+    area: "Branding",
+    finding: "The top three variants all opened with “Meet Muse.” The three abstract headlines finished last.",
+    rule: "Every first touch introduces Muse by name with one locked descriptor: “Meet Muse, your personal AI agent.”",
+  },
+  {
+    area: "Value proposition",
+    finding: "Same title, sharper tasks: naming specific chores lifted CTR from 0.507% to 0.590% (p = 0.019).",
+    rule: "Lead with the concrete tasks Muse handles, like managing email, booking reservations, and tracking prices.",
+  },
+  {
+    area: "Writing for CTAs and promotions",
+    finding: "“Your life, handled” and its siblings promised a feeling. The weakest got about half the top variant’s CTR.",
+    rule: "Say what people get, not how they’ll feel. Start with a verb, name the task, and end on “Try Muse.”",
+  },
 ];
 
 const capabilityRanking = [
@@ -206,11 +257,54 @@ function CopySample({ children }: { children: React.ReactNode }) {
   );
 }
 
-function WinnerBadge() {
+function WinnerBadge({ children = "Winner" }: { children?: React.ReactNode }) {
   return (
     <span className="shrink-0 rounded-full bg-emerald-100 dark:bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-      Winner
+      {children}
     </span>
+  );
+}
+
+const tierBar: Record<number, string> = {
+  1: "bg-emerald-500",
+  2: "bg-emerald-300 dark:bg-emerald-700",
+  3: "bg-zinc-300 dark:bg-zinc-700",
+};
+
+/** Horizontal CTR bars; widths are relative to the top variant. */
+function CopyTestChart() {
+  const max = Math.max(...copyTestResults.map((r) => r.ctr));
+  return (
+    <figure className="mb-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
+      <figcaption className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          Click-through rate by headline
+        </span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">
+          FB Top of Feed · 734K users · 6 variants
+        </span>
+      </figcaption>
+      <ol className="space-y-4">
+        {copyTestResults.map((r) => (
+          <li key={r.id}>
+            <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
+              <span className="min-w-0">
+                <span className={r.tier === 3 ? "text-zinc-500 dark:text-zinc-400" : "font-medium text-zinc-900 dark:text-zinc-100"}>
+                  &ldquo;{r.title}&rdquo;
+                </span>
+                <span className="block text-xs text-zinc-500 dark:text-zinc-400">{r.angle}</span>
+              </span>
+              <span className="shrink-0 tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
+                {r.ctr.toFixed(3)}%
+              </span>
+            </div>
+            <div className="h-2 rounded-full bg-zinc-200/60 dark:bg-zinc-800">
+              <div className={`h-2 rounded-full ${tierBar[r.tier]}`} style={{ width: `${(r.ctr / max) * 100}%` }} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
 
@@ -355,6 +449,67 @@ export default function MuseWhatsAppContent() {
         WhatsApp touchpoints, driving discovery and acquisition.
       </GoalPanel>
 
+      <h3 className="text-lg font-semibold mt-6 mb-2">Starting with data: an early Facebook copy test</h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        Before Muse came to WhatsApp, we tested six headlines on Facebook Top of
+        Feed. Each variant used the same image and the same &ldquo;Try
+        Muse&rdquo; button, so the copy was the only difference.
+      </p>
+      <CopyTestChart />
+
+      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+        I turned the results into three rules for WhatsApp:
+      </p>
+      <ol className="mb-8 divide-y divide-zinc-200 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800">
+        {testPrinciples.map((p, i) => (
+          <li key={p.area} className="grid gap-3 p-5 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+            <div>
+              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                {i + 1}. {p.area}
+              </p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">{p.finding}</p>
+            </div>
+            <ArrowRight className="hidden size-4 text-emerald-600 dark:text-emerald-400 sm:block" aria-hidden />
+            <p className="border-l-2 border-emerald-500 pl-4 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+              {p.rule}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <h3 className="text-lg font-semibold mt-6 mb-4">Breaking the tie</h3>
+      <div className="mb-4 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-xl border-2 border-emerald-500 bg-white dark:bg-zinc-950 p-5">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              Task delegation
+            </p>
+            <WinnerBadge>Hero</WinnerBadge>
+          </div>
+          <p className="text-3xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">0.590%</p>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">The heart of the product</p>
+        </div>
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              Personalization
+            </p>
+            <span className="text-xs text-zinc-500 dark:text-zinc-400">Supporting edge</span>
+          </div>
+          <p className="text-3xl font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">0.593%</p>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">A nice extra, not the reason to try Muse</p>
+        </div>
+      </div>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-8">
+        Statistically, customization and task delegation tied (p = 0.92). I
+        took the result to WhatsApp UX Research, my Muse content design
+        partners, and executive leadership, and we quickly agreed that task
+        management was the hero use case. Personalization gave us an edge, but
+        it wasn&apos;t the heart of the product. It also wasn&apos;t what
+        WhatsApp users got excited about when we asked what they wanted AI to
+        do.
+      </p>
+
       <h3 className="text-lg font-semibold mt-6 mb-2">The framework</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
         Every promotion was built from four parts, each grounded in brand rules
@@ -396,18 +551,22 @@ export default function MuseWhatsAppContent() {
           <NumberedLabel index={2} part="Leading line" title="Task-offloading hook" />
           <CopySample>Hand off everyday tasks&hellip;</CopySample>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
-            I partnered with Data Science and Product Growth to test messaging
-            across multiple territories. Leading with task offloading and agentic
-            delegation (managing email, booking reservations, tracking prices)
-            significantly outperformed the other hooks.
+            From the FB copy test: task offloading and agentic delegation
+            (managing email, booking reservations, tracking prices) tied with
+            customization and roughly doubled the weakest abstract hook. Task
+            offloading became the hero.
           </p>
           <ul className="space-y-2 text-sm">
             {hookTerritories.map((hook) => (
               <li key={hook.name} className="flex items-center justify-between gap-3">
-                <span className={hook.winner ? "font-medium text-zinc-900 dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400"}>
+                <span className={hook.status === "Hero" ? "font-medium text-zinc-900 dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400"}>
                   {hook.name}
                 </span>
-                {hook.winner ? <WinnerBadge /> : <span className="text-xs text-zinc-400 dark:text-zinc-500">Underperformed</span>}
+                {hook.status === "Hero" ? (
+                  <WinnerBadge>Hero</WinnerBadge>
+                ) : (
+                  <span className="shrink-0 text-xs text-zinc-400 dark:text-zinc-500">{hook.status}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -512,6 +671,18 @@ export default function MuseWhatsAppContent() {
           </figure>
         ))}
       </div>
+
+      <h3 className="text-lg font-semibold mt-8 mb-4">In execution: The Meta AI chat banner</h3>
+      <IconPoints points={chatBannerPoints} />
+      <figure className="mt-6 mb-8 max-w-md">
+        <Image
+          src="/work/muse-whatsapp/meta-ai-chat-banner.png"
+          alt="Banner at the top of the Meta AI chat in WhatsApp: Meet Muse, your new AI agent. Hand off tasks like managing your emails and calendar from WhatsApp. Try Muse."
+          width={1179}
+          height={400}
+          className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
+        />
+      </figure>
 
       <hr className="border-zinc-200 dark:border-zinc-800 my-8" />
 
