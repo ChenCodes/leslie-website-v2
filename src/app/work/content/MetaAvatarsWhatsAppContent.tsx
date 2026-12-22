@@ -46,13 +46,18 @@ export const metaAvatarsWhatsAppSections: CaseStudySection[] = [
 const researchPoints: IconPoint[] = [
   {
     Icon: UserRound,
-    label: "The “virtual self”",
-    text: "People wanted to connect in a way that felt more “them” than a standard emoji.",
+    label: "More ways to express themselves",
+    text: "WhatsApp users wanted richer expression. Standard emoji didn't feel personal, and stickers were fun but couldn't be customized. Sometimes they wanted a sticker that looked like them, and that's when they reached for Avatars.",
   },
   {
     Icon: VenetianMask,
-    label: "The “privacy mask” insight",
-    text: "People in large communities were often sensitive about sharing their actual face with strangers. So I positioned Avatars as a secure digital proxy: a way to mask their physical face while still engaging.",
+    label: "Private, even in big groups",
+    text: "In large group chats, like marketplace groups where people buy and sell, or when talking to a business, many didn't want to show their real face or photo.",
+  },
+  {
+    Icon: ShieldCheck,
+    label: "Clear protections",
+    text: "People wanted to understand exactly what data was shared, and reassurance that their most private conversations stayed protected. That told me the copy had to spell out their protections clearly.",
   },
 ];
 
@@ -66,7 +71,7 @@ const promoStrategyPoints: IconPoint[] = [
   {
     Icon: Smile,
     label: "An expression tool",
-    text: "I positioned the Avatar as a way to show up as yourself on your profile, expressing your emotions and style without sharing a real headshot.",
+    text: "Avatars let people show their emotions and style on their profile and in stickers, without sharing a real photo.",
     quotes: ["Show up as yourself"],
   },
   {
@@ -211,8 +216,8 @@ export default function MetaAvatarsWhatsAppContent() {
           <p className="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">Lead Content Designer</p>
           <p className="text-zinc-700 dark:text-zinc-300">
             I defined the tone framework and value proposition, turning research
-            into messaging that positioned Avatars as a virtual self for
-            expressing who you are and engaging in large groups safely.
+            into messaging that positioned Avatars as a way to express yourself
+            while staying private, even in large groups.
           </p>
         </InShortCard>
         <InShortCard label="The impact" className="sm:col-span-2">
@@ -256,6 +261,12 @@ export default function MetaAvatarsWhatsAppContent() {
       <Divider />
 
       <SectionHeading id="adapting-avatars">Adapting Meta Avatars for WhatsApp</SectionHeading>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        Avatars was one of the first Meta features to arrive on WhatsApp with
+        Meta&apos;s own colors and visuals. Facebook and Instagram never faced
+        the privacy concerns WhatsApp users raised, so their messaging
+        couldn&apos;t simply carry over. WhatsApp needed its own direction.
+      </p>
       <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] items-stretch mb-8">
         <InShortCard label="Facebook and Instagram">
           <p className="text-zinc-700 dark:text-zinc-300">Playful and bold.</p>
@@ -268,25 +279,24 @@ export default function MetaAvatarsWhatsAppContent() {
         </InShortCard>
       </div>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        Leaning on research, I created content that stayed consistent with the
-        broader Meta narrative while presenting features in a way that felt
-        natural to WhatsApp users.
+        Leaning on research, I kept the content consistent with the broader
+        Meta narrative while giving it a tone that felt natural to WhatsApp
+        users.
       </p>
 
       <Divider />
 
       <SectionHeading id="challenges-solutions">Navigating brand perception</SectionHeading>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        One of the hardest hurdles: launching a social Meta product on a
-        platform where people are traditionally more private, and sometimes
-        skeptical of outside branding.
+        The hardest hurdle was launching a social Meta product where people
+        are more private, and sometimes skeptical of Meta branding.
       </p>
       <IconPoints
         points={[
           {
             Icon: Drama,
             label: "Trust and privacy concerns",
-            text: "Research showed part of the WhatsApp user base was wary of features from Meta, and worried that creating an Avatar meant new types of data collection. They valued WhatsApp's end-to-end encryption and hesitated to use a profile tool that required biometric-style customization.",
+            text: "In early research, some WhatsApp users saw Meta's data practices as less safe. They worried that creating an Avatar meant new data collection or weaker end-to-end encryption, and hesitated to use a profile tool that needed biometric-style customization. So the copy showed how people stayed protected and was transparent about what changed.",
           },
         ]}
       />
@@ -297,42 +307,42 @@ export default function MetaAvatarsWhatsAppContent() {
           Personal privacy
         </span>
       </div>
-      <GoalPanel
-        Icon={VenetianMask}
-        eyebrow="The solution"
-        subtle
-        headline={
-          <>
-            Stay <Accent>hidden</Accent> while still being yourself.
-          </>
-        }
-      >
-        Instead of telling people Avatars were a way to be seen by everyone, I
-        framed them as a &ldquo;privacy mask&rdquo;, giving people a reason to
-        use the feature that actually supported their desire for privacy.
-      </GoalPanel>
 
       <Divider />
 
       <SectionHeading id="content-designer-role">What I did as the content designer</SectionHeading>
 
       <div className="mt-6">
-        <NumberedLabel index={1} part="Research" title="Confirming what our users cared about" size="lg" />
-        <p className="text-zinc-600 dark:text-zinc-400 mb-3">
-          I identified which aspects of Avatars appealed most to people in key
-          markets, and uncovered a deeper functional need.
+        <NumberedLabel index={1} part="Research" title="Grounding content in what users cared about" size="lg" />
+        <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+          I based every content decision on research with WhatsApp users in
+          India and Brazil, two key markets. Three needs stood out:
         </p>
-        <div className="mb-6">
-          <Chips items={["India", "Brazil"]} />
-        </div>
         <IconPoints points={researchPoints} />
       </div>
 
       <div className="mt-10">
         <NumberedLabel index={2} part="Strategy" title="Developing the promotional strategy" size="lg" />
         <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-          To drive adoption, I balanced excitement with the reassurance people
-          needed to engage with a new identity feature from Meta.
+          I applied these findings to frame Avatars as a way to be expressive
+          and private at the same time.
+        </p>
+        <GoalPanel
+          Icon={VenetianMask}
+          eyebrow="The value proposition twist"
+          subtle
+          headline={
+            <>
+              Be <Accent>expressive</Accent>, and stay private.
+            </>
+          }
+        >
+          An Avatar let people show up as themselves in a marketplace group or
+          a chat with a business, without exposing their face.
+        </GoalPanel>
+        <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+          From there, I balanced excitement with the reassurance people needed
+          to try a new identity feature from Meta:
         </p>
         <IconPoints points={promoStrategyPoints} columns={2} />
       </div>

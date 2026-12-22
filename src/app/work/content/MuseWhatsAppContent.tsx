@@ -455,7 +455,7 @@ export default function MuseWhatsAppContent() {
           </p>
           <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {[
-              { value: "4M", label: "daily active users on WhatsApp in six weeks, ~5× faster than planned" },
+              { value: "0 → 4M", label: "daily active users on WhatsApp in 1.5 months, ~5× faster than planned" },
             ].map((stat) => (
               <div key={stat.value}>
                 <p className="text-3xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
@@ -843,17 +843,18 @@ export default function MuseWhatsAppContent() {
         </p>
         <p>
           <span className="block text-5xl md:text-6xl font-semibold tracking-tight text-emerald-400">
-            4M
+            0 → 4M
           </span>
           <span className="mt-2 block text-lg text-zinc-200">
-            people use Muse daily on WhatsApp, six weeks after launch.
+            daily Muse users on WhatsApp, from zero at launch to 4M in 1.5
+            months.
           </span>
         </p>
         <dl className="mt-6 grid gap-4 border-t border-zinc-800 pt-6 sm:grid-cols-3">
           {[
             { label: "Goal", value: "2M in 2 months" },
             { label: "Expected", value: "4M around month 8" },
-            { label: "Actual", value: "4M in 6 weeks, ~5× faster" },
+            { label: "Actual", value: "4M in 1.5 months, ~5× faster" },
           ].map((row) => (
             <div key={row.label}>
               <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{row.label}</dt>
