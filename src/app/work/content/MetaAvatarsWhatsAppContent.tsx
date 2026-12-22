@@ -19,7 +19,6 @@ import type { CaseStudySection } from "@/app/components/case-study/types";
 import {
   Accent,
   CaseStudyHero,
-  Chips,
   Divider,
   GoalPanel,
   HeroAccent,
@@ -64,20 +63,19 @@ const researchPoints: IconPoint[] = [
 const promoStrategyPoints: IconPoint[] = [
   {
     Icon: Search,
-    label: "Choosing the right keywords",
-    text: "Slogan testing showed customization and “saying more” through stickers were the strongest hooks, and “personalize” was the word people naturally used to describe why they'd adopt an Avatar. I front-loaded these into the title and first two bullets.",
-    chips: ["Customization", "Say more", "Personalize"],
+    label: "Anchored on personalization and customization",
+    text: "Slogan testing showed customization and “saying more” with Avatars were the strongest hooks, and “personalize” was the word people used naturally in interviews. So I front-loaded these into the title and first two bullets.",
   },
   {
     Icon: Smile,
-    label: "An expression tool",
-    text: "Avatars let people show their emotions and style on their profile and in stickers, without sharing a real photo.",
-    quotes: ["Show up as yourself"],
+    label: "How you feel, not just how you look",
+    text: "Like emoji and stickers, Avatar stickers convey emotions, so the copy promised a way to share feelings, not only appearance.",
+    quotes: ["Share how you feel with avatar stickers"],
   },
   {
     Icon: ShieldCheck,
     label: "Assuring safety",
-    text: "I explicitly messaged that personal messages stay secure and was transparent about data handling, for people wary of Meta branding.",
+    text: "To meet the need for clear protections, the copy said plainly that personal messages and calls stay end-to-end encrypted, and was transparent about data handling.",
   },
   {
     Icon: Heart,
@@ -121,7 +119,7 @@ const viralPoints: IconPoint[] = [
   {
     Icon: Sticker,
     label: "Sticker sends as an entry point",
-    text: "When someone receives an Avatar sticker but hasn't made an Avatar yet, they can tap the sticker to launch the creation flow. Every message sent became an organic invitation.",
+    text: "When someone receives an Avatar sticker but hasn't made an Avatar yet, they can tap the sticker to launch the creation flow. Every sticker sent became an organic invitation.",
   },
 ];
 
@@ -232,7 +230,7 @@ export default function MetaAvatarsWhatsAppContent() {
               <p className="text-4xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400">
                 38%
               </p>
-              <p className="mt-1 text-zinc-700 dark:text-zinc-300">completion rate, over 2x the Meta average</p>
+              <p className="mt-1 text-zinc-700 dark:text-zinc-300">completion rate, about 2.5× the 15% Meta average</p>
             </div>
           </div>
         </InShortCard>
@@ -252,10 +250,10 @@ export default function MetaAvatarsWhatsAppContent() {
           </>
         }
       >
-        Meta product teams asked me to sell this to WhatsApp audiences at the
-        right moments in the app. It became an exercise in tone and promotional
-        strategy, using research to solve unique privacy and identity
-        challenges.
+        Meta product teams asked me to bring this to WhatsApp users at the
+        right moments in the app. It became an exercise in tone and
+        promotional strategy, using research to solve privacy and identity
+        challenges unique to WhatsApp.
       </GoalPanel>
 
       <Divider />
@@ -275,7 +273,7 @@ export default function MetaAvatarsWhatsAppContent() {
           <ArrowRight className="size-5" aria-hidden />
         </div>
         <InShortCard label="WhatsApp" className="border-emerald-200 dark:border-emerald-500/30">
-          <p className="text-zinc-700 dark:text-zinc-300">Serious and privacy-centric.</p>
+          <p className="text-zinc-700 dark:text-zinc-300">Reassuring and privacy-centric.</p>
         </InShortCard>
       </div>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
@@ -296,17 +294,14 @@ export default function MetaAvatarsWhatsAppContent() {
           {
             Icon: Drama,
             label: "Trust and privacy concerns",
-            text: "In early research, some WhatsApp users saw Meta's data practices as less safe. They worried that creating an Avatar meant new data collection or weaker end-to-end encryption, and hesitated to use a profile tool that needed biometric-style customization. So the copy showed how people stayed protected and was transparent about what changed.",
+            text: "In early research, some WhatsApp users saw Meta's data practices as less safe. They worried that creating an Avatar meant new data collection or weaker end-to-end encryption, and hesitated to build a likeness of their own face.",
           },
         ]}
       />
-      <div className="my-8 flex flex-wrap items-center gap-3">
-        <Chips items={["Social discovery"]} variant="struck" />
-        <ArrowRight className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
-        <span className="rounded-full bg-emerald-600 dark:bg-emerald-500 px-3 py-1 text-sm font-medium text-white dark:text-zinc-950">
-          Personal privacy
-        </span>
-      </div>
+      <p className="mt-6 text-zinc-600 dark:text-zinc-400">
+        So the pitch had to move away from social discovery, which works on
+        Facebook and Instagram, toward personal privacy.
+      </p>
 
       <Divider />
 
@@ -340,11 +335,13 @@ export default function MetaAvatarsWhatsAppContent() {
           An Avatar let people show up as themselves in a marketplace group or
           a chat with a business, without exposing their face.
         </GoalPanel>
+        <h4 className="font-semibold text-zinc-900 dark:text-zinc-100" style={{ marginTop: "2.5rem", marginBottom: "0.5rem" }}>
+          Content decisions that supported the strategy
+        </h4>
         <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-          From there, I balanced excitement with the reassurance people needed
-          to try a new identity feature from Meta:
+          Four decisions turned that strategy into copy:
         </p>
-        <IconPoints points={promoStrategyPoints} columns={2} />
+        <IconPoints points={promoStrategyPoints} />
       </div>
 
       <h3 className="text-lg font-semibold mt-10 mb-4">In execution: The promotional bottom sheet</h3>
@@ -361,7 +358,7 @@ export default function MetaAvatarsWhatsAppContent() {
         <IconPoints points={bottomSheetPoints} />
       </SplitWithScreen>
 
-      <h3 className="text-lg font-semibold mt-10 mb-4">In execution: Creating your avatar</h3>
+      <h3 className="text-lg font-semibold mt-10 mb-4">In execution: Creating your Avatar</h3>
       <div className="mb-8">
         <Screen
           src="/work/meta-avatars-whatsapp/avatars-walkthrough.png"
@@ -396,7 +393,7 @@ export default function MetaAvatarsWhatsAppContent() {
           alt="Five-panel flow: Stickers browser, Avatars pack preview, share to contact, message with sticker pack link, chat with View Stickers button"
           width={1024}
           height={423}
-          caption="Browse the Avatar sticker pack, share it to a contact, and they land on View Stickers."
+          caption="Browse the Avatar sticker pack and share it with a contact, who can tap View Stickers."
         />
       </div>
 
@@ -416,10 +413,10 @@ export default function MetaAvatarsWhatsAppContent() {
       <SectionHeading id="impact">The impact</SectionHeading>
       <StatsPanel Icon={ArrowUpRight} eyebrow="Far above Meta averages" stats={impactStats}>
         <p className="text-sm text-zinc-400">
-          Meta services can succeed on WhatsApp when adapted with a
-          privacy-first lens. Emphasizing privacy, personalization, and
-          strategic placement drove adoption far above Meta averages,
-          confirming the power of research-informed tone and flow.
+          The takeaway: Meta features can succeed on WhatsApp when they&apos;re
+          adapted with a privacy-first lens. Leading with privacy,
+          personalization, and well-placed entry points drove adoption far
+          above Meta averages.
         </p>
       </StatsPanel>
     </article>

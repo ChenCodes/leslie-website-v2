@@ -56,7 +56,7 @@ const frictionPoints: IconPoint[] = [
   {
     Icon: MessagesSquare,
     label: "Hard to track",
-    text: "Simple, routine questions triggered a flurry of disorganized messages in large group chats.",
+    text: "Answers got buried in a flurry of disorganized replies.",
   },
   {
     Icon: ListOrdered,
@@ -74,12 +74,12 @@ const goalEvidencePoints: IconPoint[] = [
   {
     Icon: Users,
     label: "Users asked for it",
-    text: "This wasn't just a corporate hypothesis. People explicitly requested polls many times in UXR sessions.",
+    text: "This wasn't just a hunch. People repeatedly asked for polls in UX research sessions.",
   },
   {
     Icon: Sparkles,
     label: "A messaging staple",
-    text: "Most of our messaging competitors offered polls, as did our app counterpart, Messenger.",
+    text: "Most messaging competitors offered polls, as did our sister app, Messenger.",
   },
 ];
 
@@ -87,17 +87,17 @@ const designPrinciplePoints: IconPoint[] = [
   {
     Icon: Search,
     label: "Audited competitors",
-    text: "I studied existing design and content patterns in competing products.",
+    text: "I studied design and content patterns in competing products.",
   },
   {
     Icon: Smartphone,
     label: "Native to each platform",
-    text: "I studied the specific system languages of Android and iOS.",
+    text: "I followed the design conventions of Android and iOS.",
   },
   {
     Icon: Brain,
     label: "Recognition over recall",
-    text: "I recommended hint text that tells people what to do, like our competitors, and input fields that feel visually similar to Messenger's polls. The goal: so familiar that people could onboard without having to think.",
+    text: "I recommended hint text that tells people what to do, like our competitors, and input fields that feel visually similar to Messenger's polls. The aim was an experience familiar enough that people could start without thinking.",
   },
   {
     Icon: TextCursorInput,
@@ -117,7 +117,7 @@ const reviewPoints: IconPoint[] = [
   {
     Icon: Scale,
     label: "Legal and other reviews",
-    text: "Once testing refined the UX copy, I was the primary point of contact for cross-functional alignment, securing formal approvals from product, legal, and design stakeholders so the content met our rigorous standards.",
+    text: "Once testing refined the UX copy, I was the primary point of contact for cross-functional alignment, securing formal approvals from product, legal, and design stakeholders.",
   },
 ];
 
@@ -157,7 +157,7 @@ const notificationPoints: IconPoint[] = [
 ];
 
 const impactStats = [
-  { value: "2.2M", label: "people cast votes in the first 30 days" },
+  { value: "2.2M", label: "votes cast on polls in the first 30 days" },
   { value: "~700K", label: "people created polls in the first 30 days" },
   { value: "2.5%", label: "Android participation rate, on a rapid growth path" },
 ];
@@ -260,7 +260,7 @@ export default function WhatsAppPollsContent() {
             2.2M
           </p>
           <p className="mt-1 text-zinc-700 dark:text-zinc-300">
-            votes on newly launched polls within 30 days.
+            votes cast on polls in the first 30 days.
           </p>
         </InShortCard>
       </div>
@@ -414,7 +414,7 @@ export default function WhatsAppPollsContent() {
           }
         >
           <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-            A heavily instructive tone enables the speediest possible actions.
+            An instructive tone helps people act as fast as possible.
             I advocated removing anything that didn&apos;t serve the immediate
             goal, including filler phrases in the titles that made the
             experience feel &ldquo;heavy&rdquo;:
