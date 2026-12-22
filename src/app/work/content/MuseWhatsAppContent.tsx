@@ -91,14 +91,6 @@ const privacyPoints: IconPoint[] = [
   },
 ];
 
-function CopyLine({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mt-4 border-l-2 border-emerald-500 pl-4 font-medium text-zinc-900 dark:text-zinc-100">
-      &ldquo;{children}&rdquo;
-    </p>
-  );
-}
-
 /** Wider break between major sections on this page. */
 function SectionBreak() {
   return <hr className="my-16 border-zinc-200 dark:border-zinc-800" />;
@@ -108,7 +100,7 @@ const executionSurfaces = [
   { label: "Official WhatsApp chat", href: "#exec-official-chat", src: "/work/muse-whatsapp/muse-announcement.jpg", width: 1170, height: 2185, fit: "object-cover object-bottom" },
   { label: "Meta AI null state", href: "#exec-null-state", src: "/work/muse-whatsapp/meta-ai-null-state.png", width: 1170, height: 2532, fit: "object-cover object-top" },
   { label: "Agents page", href: "#exec-agents-page", src: "/work/muse-whatsapp/agents-page.png", width: 1170, height: 2532, fit: "object-cover object-top" },
-  { label: "Meta AI chat banner", href: "#exec-chat-banner", src: "/work/muse-whatsapp/meta-ai-chat-banner.png", width: 1179, height: 400, fit: "object-contain" },
+  { label: "Meta AI chat banner", href: "#exec-chat-banner", src: "/work/muse-whatsapp/meta-ai-chat-banner.png", width: 1179, height: 400, fit: "banner" },
 ];
 
 /** Big header that opens the execution sections, with a jump-link strip of each surface. */
@@ -132,24 +124,88 @@ function ExecutionBanner() {
         {executionSurfaces.map((surface, i) => (
           <li key={surface.label}>
             <a href={surface.href} className="group block">
-              <div className="aspect-[3/4] overflow-hidden rounded-xl bg-zinc-900 shadow-lg shadow-emerald-950/10 ring-1 ring-black/5 dark:ring-white/10 transition-transform duration-300 group-hover:-translate-y-1">
-                <Image
-                  src={surface.src}
-                  alt=""
-                  width={surface.width}
-                  height={surface.height}
-                  className={`size-full ${surface.fit}`}
-                />
+              <div
+                className="overflow-hidden rounded-xl bg-zinc-900 shadow-lg shadow-emerald-950/10 ring-1 ring-black/5 dark:ring-white/10 transition-transform duration-300 group-hover:-translate-y-1"
+                style={{ aspectRatio: "3 / 4" }}
+              >
+                {surface.fit === "banner" ? (
+                  /* The banner on an otherwise empty Meta AI chat screen */
+                  <div style={{ position: "relative", width: "100%", height: "100%", background: "#0b0d0c" }}>
+                    <Image
+                      src={surface.src}
+                      alt=""
+                      width={surface.width}
+                      height={surface.height}
+                      style={{ display: "block", width: "100%", height: "auto" }}
+                    />
+                    <div
+                      aria-hidden
+                      style={{
+                        position: "absolute",
+                        left: "6%",
+                        right: "6%",
+                        bottom: "5%",
+                        height: "9%",
+                        borderRadius: "9999px",
+                        background: "#1f2321",
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <Image
+                    src={surface.src}
+                    alt=""
+                    width={surface.width}
+                    height={surface.height}
+                    className={surface.fit}
+                    style={{ width: "100%", height: "100%" }}
+                  />
+                )}
               </div>
-              <p className="mt-2 text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                <span className="mr-1.5 tabular-nums text-emerald-700 dark:text-emerald-400">{i + 1}</span>
-                {surface.label}
+              <p
+                className="flex items-start text-sm font-medium leading-snug text-zinc-900 dark:text-zinc-100"
+                style={{ marginTop: "0.75rem", gap: "0.5rem" }}
+              >
+                <span
+                  className="flex shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-semibold tabular-nums text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"
+                  style={{ width: "1.25rem", height: "1.25rem" }}
+                >
+                  {i + 1}
+                </span>
+                <span>{surface.label}</span>
               </p>
             </a>
           </li>
         ))}
       </ol>
     </section>
+  );
+}
+
+/** Which parts of the framework a screen uses, with the exact copy. */
+function FrameworkInAction({ items }: { items: { part: string; copy: string; note?: string }[] }) {
+  return (
+    <div style={{ marginTop: "1.5rem" }}>
+      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        Framework in action
+      </p>
+      <ul style={{ marginTop: "0.75rem" }} className="space-y-3">
+        {items.map((item) => (
+          <li key={item.part} className="flex text-sm" style={{ gap: "0.75rem" }}>
+            <span
+              className="shrink-0 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
+              style={{ width: "5.5rem", paddingTop: "0.125rem" }}
+            >
+              {item.part}
+            </span>
+            <span className="min-w-0">
+              <span className="font-medium text-zinc-900 dark:text-zinc-100">&ldquo;{item.copy}&rdquo;</span>
+              {item.note && <span className="text-zinc-500 dark:text-zinc-400"> &middot; {item.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -175,17 +231,17 @@ const testPrinciples = [
   {
     area: "Branding",
     finding: "The top three variants all opened with “Meet Muse.” The three abstract headlines finished last.",
-    rule: "Every first touch introduces Muse by name with the top-performing descriptor: “Meet Muse, your personal AI agent.”",
+    rule: "Open with “Meet Muse.”",
   },
   {
     area: "Value proposition",
     finding: "Same headline, sharper tasks: naming specific chores lifted taps from 51 to 59 per 10,000 people (p = 0.019).",
-    rule: "Lead with the concrete tasks Muse handles, like managing email, booking reservations, and tracking prices.",
+    rule: "Name specific tasks, not generic ones.",
   },
   {
     area: "Writing for CTAs and promotions",
     finding: "“Your life, handled” and its siblings promised a feeling. The weakest got about half the taps of the top headline.",
-    rule: "Say what people get, not how they'll feel. Start with a verb, name the task, and end on “Try Muse.”",
+    rule: "Promise outcomes, not feelings.",
   },
 ];
 
@@ -367,7 +423,7 @@ export default function MuseWhatsAppContent() {
           <p className="text-zinc-900 dark:text-zinc-100 font-semibold mb-2">Content Design Lead</p>
           <p className="text-zinc-700 dark:text-zinc-300">
             I directed UX and promotional content for the Muse launch across
-            five teams in one week.
+            five teams, including privacy, chat, and PSAs, in one week.
           </p>
         </div>
         <div className="sm:col-span-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
@@ -440,7 +496,7 @@ export default function MuseWhatsAppContent() {
       <CopyTestChart />
 
       <p className="mt-10 text-zinc-600 dark:text-zinc-400 mb-4">
-        I turned the results into three rules for WhatsApp:
+        I turned the results into three quick insights:
       </p>
       <ol className="mb-8 divide-y divide-zinc-200 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800">
         {testPrinciples.map((p, i) => (
@@ -458,6 +514,38 @@ export default function MuseWhatsAppContent() {
           </li>
         ))}
       </ol>
+
+      <h3 className="text-lg font-semibold mt-16 mb-3">Muse content principles</h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        Those quick insights became three content principles for all Muse
+        copy:
+      </p>
+      <ol className="space-y-6">
+        {contentPrinciples.map((item, i) => (
+          <li key={item.title} className="flex gap-4">
+            <span className="w-5 shrink-0 text-sm font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+              {i + 1}
+            </span>
+            <div>
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">{item.title}</p>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-10">
+        <GoalPanel
+          Icon={Lightbulb}
+          eyebrow="The takeaway"
+          headline={
+            <>
+              Telling people exactly{" "}
+              <span className="text-emerald-700 dark:text-emerald-400">what they&apos;ll get</span>{" "}
+              beats telling them how they&apos;ll feel.
+            </>
+          }
+        />
+      </div>
 
       <h3 className="text-lg font-semibold mt-16 mb-4">Aligning on one hero value proposition</h3>
       <div className="mb-4 grid gap-4 sm:grid-cols-2">
@@ -581,38 +669,6 @@ export default function MuseWhatsAppContent() {
         </li>
       </ol>
 
-      <h3 className="text-lg font-semibold mt-16 mb-3">Muse content principles</h3>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        I extracted three principles from the test findings to guide all Muse
-        copy:
-      </p>
-      <ol className="space-y-6">
-        {contentPrinciples.map((item, i) => (
-          <li key={item.title} className="flex gap-4">
-            <span className="w-5 shrink-0 text-sm font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
-              {i + 1}
-            </span>
-            <div>
-              <p className="font-semibold text-zinc-900 dark:text-zinc-100">{item.title}</p>
-              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{item.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-10">
-        <GoalPanel
-          Icon={Lightbulb}
-          eyebrow="The takeaway"
-          headline={
-            <>
-              Telling people exactly{" "}
-              <span className="text-emerald-700 dark:text-emerald-400">what they&apos;ll get</span>{" "}
-              beats telling them how they&apos;ll feel.
-            </>
-          }
-        />
-      </div>
-
       <ExecutionBanner />
 
       <ExecutionHeading id="exec-official-chat">1. The official WhatsApp chat</ExecutionHeading>
@@ -629,9 +685,17 @@ export default function MuseWhatsAppContent() {
         <p className="text-zinc-600 dark:text-zinc-400">
           Our first major promotion ran in the official WhatsApp chat, where we
           post PSAs about new features. It&apos;s a high-intent space: people
-          open it on purpose to learn what&apos;s new. The message used all four
-          parts of the framework.
+          open it on purpose to learn what&apos;s new. The message used every
+          part of the framework.
         </p>
+        <FrameworkInAction
+          items={[
+            { part: "Header", copy: "Meet Muse, your personal AI agent" },
+            { part: "Value prop", copy: "Hand off everyday tasks" },
+            { part: "Use cases", copy: "Managing your email, booking reservations, tracking prices", note: "validated by UX research" },
+            { part: "CTA", copy: "Try Muse" },
+          ]}
+        />
       </SplitWithScreen>
 
       <ExecutionHeading id="exec-null-state">2. The Meta AI null state</ExecutionHeading>
@@ -651,16 +715,26 @@ export default function MuseWhatsAppContent() {
           suggestion chip only fits a few words, so we used a short descriptor
           and let curiosity do the rest.
         </p>
-        <CopyLine>Meet Muse, your new AI agent</CopyLine>
+        <FrameworkInAction
+          items={[
+            { part: "Branding", copy: "Meet Muse", note: "the tested opener" },
+            { part: "Descriptor", copy: "your new AI agent", note: "the locked descriptor, shortened to fit" },
+          ]}
+        />
       </SplitWithScreen>
 
       <ExecutionHeading id="exec-agents-page">3. The Agents page in Settings</ExecutionHeading>
       <p className="text-zinc-600 dark:text-zinc-400">
         Our global audience likes to understand a feature before trying it, so
-        this page explains first: Muse doesn&apos;t just answer questions, it
-        handles tasks.
+        this page explains what Muse does once you connect it: it handles
+        tasks, not just questions.
       </p>
-      <CopyLine>Hand off tasks like managing emails and booking tables</CopyLine>
+      <FrameworkInAction
+        items={[
+          { part: "Value prop", copy: "Hand off tasks" },
+          { part: "Use cases", copy: "Managing emails and booking tables", note: "top validated use cases for WhatsApp" },
+        ]}
+      />
       <div className="mt-8 grid grid-cols-2 gap-6 max-w-lg">
         <Screen
           src="/work/muse-whatsapp/settings-agents-entry.png"
@@ -680,10 +754,16 @@ export default function MuseWhatsAppContent() {
 
       <ExecutionHeading id="exec-chat-banner">4. The Meta AI chat banner</ExecutionHeading>
       <p className="text-zinc-600 dark:text-zinc-400">
-        The framework in one line: Muse by name, concrete tasks, and &ldquo;Try
-        Muse.&rdquo; Adding &ldquo;personal&rdquo; would wrap the title onto a
-        second line, so we dropped it here.
+        The whole framework in one banner.
       </p>
+      <FrameworkInAction
+        items={[
+          { part: "Header", copy: "Meet Muse, your new AI agent", note: "dropped \u201cpersonal\u201d so the title fits on one line" },
+          { part: "Value prop", copy: "Hand off tasks" },
+          { part: "Use cases", copy: "Managing your emails and calendar", note: "a validated WhatsApp use case" },
+          { part: "CTA", copy: "Try Muse" },
+        ]}
+      />
       <figure className="mt-6 max-w-md">
         <Image
           src="/work/muse-whatsapp/meta-ai-chat-banner.png"
@@ -693,6 +773,10 @@ export default function MuseWhatsAppContent() {
           className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
         />
       </figure>
+      <p className="font-medium text-zinc-900 dark:text-zinc-100" style={{ marginTop: "3rem" }}>
+        Across all four surfaces, the same data-backed framework kept every
+        promotion consistent, without new testing each time.
+      </p>
 
       <SectionBreak />
 
