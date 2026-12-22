@@ -33,6 +33,24 @@ export const museWhatsAppSections: CaseStudySection[] = [
   { id: "outcomes", title: "Outcomes" },
 ];
 
+const centralFlow = [
+  {
+    src: "/work/muse-whatsapp/central-signup-meta-account.jpg",
+    alt: "Muse sign-up sheet: Muse, AI that gets it done for you on WhatsApp, with a Join with Meta Account button",
+    caption: "Sign up with a Meta account.",
+  },
+  {
+    src: "/work/muse-whatsapp/central-signup-education.jpg",
+    alt: "Muse screen titled A few things to know: Can take actions for you, Works around the clock, Stay in control, with terms and a Continue button",
+    caption: "See user education, privacy, and legal terms.",
+  },
+  {
+    src: "/work/muse-whatsapp/central-signup-chat.jpg",
+    alt: "WhatsApp chat with a Muse named Mochi greeting the user: I can now chat with you here on WhatsApp",
+    caption: "Land in the chat with Muse.",
+  },
+];
+
 const inShortConstraints = [
   {
     label: "7 business days",
@@ -58,13 +76,13 @@ const connectPoints: IconPoint[] = [
   {
     Icon: Lock,
     label: "Chats and contacts stay private",
-    text: "So people aren't put off from bringing an existing Muse account to WhatsApp.",
+    text: "Reassures people they can safely bring an existing Muse account to WhatsApp.",
     quotes: ["Yuki can't see your other WhatsApp chats or contacts unless you've taken action to share them."],
   },
   {
     Icon: Eye,
     label: "Clear about what Meta receives",
-    text: "Account, subscription, device, and chat activity data are named upfront, with a Learn more link.",
+    text: "Account, subscription, device, and chat activity data are named upfront, with a Learn more link, so people know what's shared before trusting Muse with sensitive tasks.",
   },
   {
     Icon: KeyRound,
@@ -78,7 +96,7 @@ const privacyPoints: IconPoint[] = [
   {
     Icon: Lock,
     label: "The same privacy promise",
-    text: "The switch repeats the line people saw when they first connected.",
+    text: "The switch restates the privacy promise people saw when they first connected.",
     quotes: [
       "Muse cannot read your other WhatsApp chats or see your contacts unless you have taken additional action to share them.",
     ],
@@ -101,6 +119,7 @@ const executionSurfaces = [
   { label: "Meta AI null state", href: "#exec-null-state", src: "/work/muse-whatsapp/meta-ai-null-state.png", width: 1170, height: 2532, fit: "object-cover object-top" },
   { label: "Agents page", href: "#exec-agents-page", src: "/work/muse-whatsapp/agents-page.png", width: 1170, height: 2532, fit: "object-cover object-top" },
   { label: "Meta AI chat banner", href: "#exec-chat-banner", src: "/work/muse-whatsapp/meta-ai-chat-banner.png", width: 1179, height: 400, fit: "banner" },
+  { label: "WhatsApp channel", href: "#exec-channel", src: "/work/muse-whatsapp/muse-channel-promo.jpg", width: 580, height: 1280, fit: "object-cover object-bottom" },
 ];
 
 /** Big header that opens the execution sections, with a jump-link strip of each surface. */
@@ -111,16 +130,16 @@ function ExecutionBanner() {
       style={{ marginTop: "5rem" }}
     >
       <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-        In execution
+        After · In execution
       </p>
       <h3 className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-        One framework, four surfaces
+        One framework, five surfaces
       </h3>
       <p className="mt-3 max-w-lg text-zinc-600 dark:text-zinc-400">
         Here&apos;s how the copy came together everywhere people first met Muse
         on WhatsApp.
       </p>
-      <ol className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <ol className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-5">
         {executionSurfaces.map((surface, i) => (
           <li key={surface.label}>
             <a href={surface.href} className="group block">
@@ -252,7 +271,7 @@ const contentPrinciples = [
   },
   {
     title: "Name the product in the headline.",
-    text: "The top three headlines all opened with \u201cMeet Muse.\u201d On a discovery surface, people need to know what they're tapping into.",
+    text: "A name gives people something to recognize. On a discovery surface, they need to know what they're tapping into.",
   },
   {
     title: "Abstract, aspirational positioning underperforms.",
@@ -487,6 +506,53 @@ export default function MuseWhatsAppContent() {
         AI is, and give people a reason to try it.
       </GoalPanel>
 
+      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400" style={{ marginTop: "4rem" }}>
+        Before
+      </p>
+      <h3 className="text-lg font-semibold mt-1 mb-3">Where we started: The Muse app&apos;s sign-up flow</h3>
+      <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+        The Muse Central team built this flow for the Muse app. None of it had
+        come to WhatsApp yet.
+      </p>
+      <div className="grid grid-cols-3 gap-3 sm:gap-6">
+        {centralFlow.map((step, i) => (
+          <figure key={step.src}>
+            <div
+              className="overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800"
+              style={{ borderRadius: "11% / 5%" }}
+            >
+              <Image src={step.src} alt={step.alt} width={576} height={1280} style={{ width: "100%", height: "auto" }} />
+            </div>
+            <figcaption className="text-xs text-zinc-500 dark:text-zinc-400" style={{ marginTop: "0.5rem" }}>
+              <span className="font-semibold text-zinc-700 dark:text-zinc-300">{i + 1}.</span> {step.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] items-stretch" style={{ marginTop: "2rem" }}>
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Muse app</p>
+          <p className="mt-2 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">1 full screen</p>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">per step, with room to explain, educate, and get consent</p>
+        </div>
+        <div className="hidden sm:flex items-center text-emerald-600 dark:text-emerald-400">
+          <ArrowRight className="size-5" aria-hidden />
+        </div>
+        <div className="rounded-xl border-2 border-emerald-500 bg-white dark:bg-zinc-950 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">WhatsApp</p>
+          <p className="mt-2 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Various small upsells</p>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            in chat connector pages and other surfaces, with a fraction of the
+            space
+          </p>
+        </div>
+      </div>
+      <p className="text-zinc-600 dark:text-zinc-400" style={{ marginTop: "1.5rem" }}>
+        Each entry point needed one impactful statement. We also elevated
+        WhatsApp-friendly use cases, since our users had their own sense of
+        what AI is most useful for. The after is below.
+      </p>
+
       <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "4rem" }}>Starting with data: An early Facebook copy test</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
         With 7 business days to build the strategy, I needed data fast. Facebook had
@@ -583,7 +649,8 @@ export default function MuseWhatsAppContent() {
 
       <h3 className="text-lg font-semibold mb-3" style={{ marginTop: "4rem" }}>The framework</h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        Every promotion was built from four parts:
+        Each promotion drew from the same four parts, using as many as its
+        space allowed:
       </p>
       <ol className="space-y-6 mb-6">
         {/* 1. Header */}
@@ -765,8 +832,35 @@ export default function MuseWhatsAppContent() {
           className="rounded-lg border border-zinc-200 dark:border-zinc-800 w-full h-auto"
         />
       </figure>
+
+      <ExecutionHeading id="exec-channel">5. The WhatsApp channel</ExecutionHeading>
+      <SplitWithScreen
+        screen={
+          <Screen
+            src="/work/muse-whatsapp/muse-channel-promo.jpg"
+            alt="WhatsApp channel post: New: Meet Muse, your personal AI agent. Hand off everyday tasks like managing your inbox, booking reservations, and tracking prices right from WhatsApp. Includes a Try Muse button."
+            width={580}
+            height={1280}
+          />
+        }
+      >
+        <p className="text-zinc-600 dark:text-zinc-400">
+          WhatsApp also runs its own channel, followed by 234M people for
+          product news. We promoted Muse there too, mirroring the official
+          chat message so the launch read the same everywhere.
+        </p>
+        <FrameworkInAction
+          items={[
+            { part: "Header", copy: "New: Meet Muse, your personal AI agent" },
+            { part: "Value prop", copy: "Hand off everyday tasks" },
+            { part: "Use cases", copy: "Managing your inbox, booking reservations, tracking prices", note: "validated by UX research" },
+            { part: "CTA", copy: "Try Muse" },
+          ]}
+        />
+      </SplitWithScreen>
+
       <p className="font-medium text-zinc-900 dark:text-zinc-100" style={{ marginTop: "3rem" }}>
-        Across all four surfaces, the same data-backed framework kept every
+        Across all five surfaces, the same data-backed framework kept every
         promotion consistent, without new testing each time.
       </p>
 
@@ -846,8 +940,7 @@ export default function MuseWhatsAppContent() {
             0 → 4M
           </span>
           <span className="mt-2 block text-lg text-zinc-200">
-            daily Muse users on WhatsApp, from zero at launch to 4M in 1.5
-            months.
+            daily Muse users on WhatsApp, 1.5 months after launch.
           </span>
         </p>
         <dl className="mt-6 grid gap-4 border-t border-zinc-800 pt-6 sm:grid-cols-3">
