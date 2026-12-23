@@ -26,6 +26,18 @@ function Thumb({ children }: { children: ReactNode }) {
   );
 }
 
+/** Turns **words** into bold text. */
+const withBold = (text: string) =>
+  text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-zinc-900 dark:text-zinc-50">{part}</strong> : part));
+
+function SpeakerNotes({ notes }: { notes: string[] }) {
+  return (
+    <section aria-label="Speaker notes" className="mt-4 space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-5 py-4 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+      {notes.map((line) => <p key={line} className="max-w-[80ch]">{withBold(line)}</p>)}
+    </section>
+  );
+}
+
 export default function SlidesApp({ initialDeck, initialSlide }: { initialDeck?: string; initialSlide?: string }) {
   const startDeck = Math.max(0, DECKS.findIndex((x) => x.slug === initialDeck));
   const startSlide = Math.min(DECKS[startDeck].slides.length, Math.max(1, Number(initialSlide) || 1)) - 1;
@@ -139,7 +151,7 @@ export default function SlidesApp({ initialDeck, initialSlide }: { initialDeck?:
         </div>
       </div>
       {showNotes && (
-        <p className="mt-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">{slide.notes}</p>
+        <SpeakerNotes notes={slide.notes} />
       )}
       <p className="mt-3 text-xs text-zinc-400">Arrow keys move between slides. Press F to present full screen.</p>
     </div>

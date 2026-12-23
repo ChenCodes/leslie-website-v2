@@ -5,8 +5,8 @@ import type { LucideIcon } from "lucide-react";
 export type SlideDef = {
   id: string;
   tone?: "tint" | "statement";
-  /** What the presenter says. Kept under a minute. */
-  notes: string;
+  /** What the presenter says, word for word: a short script in a few small paragraphs. Wrap words in **double asterisks** to bold them. */
+  notes: string[];
   content: ReactNode;
 };
 

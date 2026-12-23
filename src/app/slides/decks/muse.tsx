@@ -72,8 +72,10 @@ export const muse: Deck = {
   slides: [
     {
       id: "cover",
-      notes:
-        "Muse is Meta’s new personal AI agent. My goal was to get WhatsApp users to start using it. I did that in two ways: upsells that gave people a reason to try Muse, and privacy notices that helped them feel safe connecting it. I led content design for the launch across five teams, with seven business days to do it.",
+      notes: [
+        "Muse is Meta’s new personal AI agent, and my job was to get **WhatsApp users to start using it**.",
+        "That took two things: upsells that made people **want to try it**, and privacy notices that made them **feel safe** doing it. I led content design across five teams, and we had seven business days.",
+      ],
       content: (
         <Cover
           eyebrow="Case study · WhatsApp · Muse"
@@ -87,8 +89,10 @@ export const muse: Deck = {
     {
       id: "in-short",
       tone: "statement",
-      notes:
-        "Here’s the whole story in one sentence. In seven business days, with no WhatsApp research, I created a Muse writing playbook. It helped me launch promotions across WhatsApp, and helped Muse hit 4 million daily prompts from WhatsApp in a month and a half. Let me show you how we got there.",
+      notes: [
+        "Here’s the short version. Seven days. No WhatsApp research. So I wrote the **Muse writing playbook**, and we used it to launch promotions across WhatsApp.",
+        "A month and a half later, Muse hit **4 million daily prompts** from WhatsApp. Here’s how it happened.",
+      ],
       content: (
         <InShort
           art={
@@ -115,8 +119,10 @@ export const muse: Deck = {
     },
     {
       id: "ask",
-      notes:
-        "Leadership, including Mark Zuckerberg, wanted new entry points and promotions that WhatsApp users would engage with, so they’d download Muse and talk to it right from WhatsApp. Then the launch happened a couple of months earlier than planned. I had seven business days, no time for WhatsApp research or content testing, and no content system for writing about Muse at all.",
+      notes: [
+        "It started with a big ask. Leadership, including Mark Zuckerberg, wanted people to **download Muse and talk to it right from WhatsApp**. That meant new entry points and new promotions.",
+        "Then the launch moved up by a couple of months. Suddenly I had seven business days, and **no research, no testing and no playbook** for how to write about Muse.",
+      ],
       content: (
         <>
           <Head eyebrow="The ask">Launch Muse on WhatsApp, fast</Head>
@@ -132,8 +138,10 @@ export const muse: Deck = {
     {
       id: "space",
       tone: "tint",
-      notes:
-        "We did have one thing to start from. The Muse team gave us their education screen as a reference for how to sell Muse in WhatsApp. But there were two problems. First, they had a whole bottom sheet to explain the value, privacy and consent. We usually had a much smaller space, so we couldn’t lift all that language. We had to be far more effective: selective with our words, and making them resonate with a WhatsApp-specific audience. Second, it had no hook. People saw that screen when they’d already decided to sign up, so it didn’t need to convince them. That wasn’t its job. Our promotions showed up suddenly, on different surfaces. We needed wording that made people stop and read a banner, and we had a couple of seconds to get the value across. So we still had to come up with our own hook.",
+      notes: [
+        "What I did have was this. The Muse team shared their education screen as a reference, but it could only take us so far.",
+        "They had a **whole bottom sheet**. We had far less space, so every word had to earn its place with a WhatsApp audience. And their screen **had no hook**, because it didn’t need one. Those people had already decided to sign up. Ours hadn’t, and we had a couple of seconds to stop them. **We needed our own hook.**",
+      ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
           <div>
@@ -167,8 +175,10 @@ export const muse: Deck = {
     },
     {
       id: "test",
-      notes:
-        "With no time and no WhatsApp data, I didn’t want to guess. I’d heard that a Facebook team had tested some content variants earlier in the year, so I used that to anchor my decisions in at least some data. They tested six Muse headlines in the Facebook feed, same image and button, only the copy changed, across 734,000 people. The top three all opened with Meet Muse. Two of them used the exact same headline, but the copy named different tasks. Specific tasks, like canceling subscriptions and catching price drops, beat everyday ones, like reservations and groceries. The three abstract, feel-good headlines finished last.",
+      notes: [
+        "But I didn’t want to guess at it. I’d heard a **Facebook team** had tested content variants earlier in the year, so I went and found the data. Six headlines, 734,000 people, and only the words changed.",
+        "The top three all opened the same way: **“Meet Muse.”** Specific tasks, like canceling subscriptions, beat everyday ones, like groceries. And the abstract headlines? Dead last.",
+      ],
       content: (
         <>
           <Head eyebrow="What I did with no time or research" mb={20}>I anchored our content in a Facebook test</Head>
@@ -194,8 +204,10 @@ export const muse: Deck = {
     {
       id: "principles",
       tone: "tint",
-      notes:
-        "I turned that data into three content principles. First, the top headlines all opened with Meet Muse, so we name the product first. Users were drawn to promotions with a clear name and branding. It gives them something to recognize, and Meet feels like being introduced to someone or something new. Second, specific descriptions got more taps with the same headline, so we name tasks and use cases. Third, aspirational headlines, the ones that tried to create a feeling, got the fewest taps. Let Muse take things off your plate was too vague. So we promise clear outcomes, not abstract feelings. In short: say what people will get, not how they’ll feel.",
+      notes: [
+        "That gave me three principles. **Name the product first**, because “Meet Muse” won. **Name the tasks**, because specific beat general. And **promise clear outcomes**, because “take things off your plate” sounds nice, but it doesn’t tell you anything.",
+        "In other words, **say what people will get, not how they’ll feel.**",
+      ],
       content: (
         <>
           <Head eyebrow="From data to content principles">Three content principles from the data</Head>
@@ -230,8 +242,10 @@ export const muse: Deck = {
     },
     {
       id: "framework",
-      notes:
-        "Those principles became our writing framework. It has the four parts that stayed most consistent: a header, a leading line, use cases in a set order, and one clear call to action, Try Muse. We drew from it to write different variations, and these four parts made up all of the promotional copy across the chat surfaces we needed to launch fast. For the leading line, we chose task delegation as the hero use case over personalization, so this personal AI agent isn’t mistaken for a different product. The use cases were validated by past WhatsApp research on what users would want AI to do. Tracking prices was also a popular one, so we added it whenever we had the room. And for the call to action, we picked Try Muse from four options because it balanced simplicity and a clear action while bringing in the brand name.",
+      notes: [
+        "Then I turned those principles into something we could write with, fast. **Four parts.** Say hello: “Meet Muse.” Say what it does: “Hand off everyday tasks.” Show how: email, calendar, reservations. Then ask: “Try Muse.”",
+        "Each part was a choice. We led with handing off tasks, not personalization, so Muse isn’t mistaken for a different product. The use cases came from past WhatsApp research. And “Try Muse” was simple, active and on brand.",
+      ],
       content: (
         <>
           <Head eyebrow="The writing framework">Four consistent parts, many variations</Head>
@@ -261,8 +275,10 @@ export const muse: Deck = {
     {
       id: "official-chat",
       tone: "tint",
-      notes:
-        "We launched across five surfaces. The first was the official WhatsApp chat, where WhatsApp posts announcements about new features. It’s a high-intent space, because people open it on purpose to learn what’s new. That made it the right place for our first major promotion, and there was room for a full message, so we could use all four parts of the framework.",
+      notes: [
+        "So here it is in the real world. We started with the **official WhatsApp chat**, because people open it on purpose to find out what’s new. They’re already curious.",
+        "And because there’s room for a full message, you can see **all four parts** at work, from “Meet Muse” down to “Try Muse.”",
+      ],
       content: (
         <SurfaceCallouts
           src={`${B}/muse-announcement.jpg`}
@@ -283,8 +299,10 @@ export const muse: Deck = {
     {
       id: "channel",
       tone: "tint",
-      notes:
-        "The second surface was WhatsApp’s own channel, which 234 million people follow for product news. It’s a broadcast feed, so the Muse post sits right alongside other WhatsApp updates. We mirrored the official chat message, using the same four parts, so the launch read the same everywhere.",
+      notes: [
+        "Then we went bigger. WhatsApp’s own channel has **234 million followers**.",
+        "It’s a busy feed, and our post sat right next to other updates. So we kept it familiar: the same four parts, mirroring the official chat. **Wherever you met Muse, you heard the same story.**",
+      ],
       content: (
         <SurfaceCallouts
           src={`${B}/muse-channel-promo.jpg`}
@@ -304,8 +322,10 @@ export const muse: Deck = {
     },
     {
       id: "surfaces",
-      notes:
-        "From there, the messaging scaled from entry points to banners, and you can see the framework in action on all three. On the Agents page, where people connect Muse, we lead with the value prop and use cases: hand off tasks like managing emails and booking tables. In a new Meta AI chat, there’s only room for the header: Meet Muse, your new AI agent. And the chat banner brings all four parts together, ending with Try Muse. Each surface uses the parts it has room for, so Muse sounds the same everywhere. That’s five surfaces, one framework, and no new testing each time.",
+      notes: [
+        "Then we went smaller. On the Agents page, there’s room for the leading line and the use cases. In a new Meta AI chat, just the header. And the banner is tiny, but it still fits all four.",
+        "So the space kept changing, but the voice never did. **Five surfaces, one framework**, and no new testing each time.",
+      ],
       content: (
         <>
           <Head eyebrow="In execution · Surfaces 3, 4 and 5">Messaging scaled from entry points to banners</Head>
@@ -348,8 +368,10 @@ export const muse: Deck = {
     {
       id: "privacy",
       tone: "tint",
-      notes:
-        "We didn’t want privacy concerns to become a barrier to adoption on WhatsApp. Research surfaced three fears: can Muse read my chats, what does Meta receive, and is it safe to share things like my email? So the first time someone connected a Muse account to WhatsApp, we showed them this bottom sheet to reinforce their privacy protections. I wrote the copy with Muse legal, marketing and WhatsApp, and it answers each fear right where people decide to connect.",
+      notes: [
+        "But getting people curious is only half of it. **They also have to trust you.** And privacy worries could have stopped people from ever using Muse on WhatsApp.",
+        "So the first time someone connected their Muse account, we showed them this. Can Muse read my chats? What does Meta receive? Is my agent safe? **We answered each fear right at the moment they decide**, and I aligned every line with Muse legal, marketing and WhatsApp.",
+      ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 110, height: "100%", alignItems: "center" }}>
           <div>
@@ -369,8 +391,10 @@ export const muse: Deck = {
     {
       id: "impact",
       tone: "statement",
-      notes:
-        "Muse took off: 4 million daily Muse prompts, all from WhatsApp, within a month and a half. That’s about five times faster than planned. The goal was 2 million daily prompts in two months. In India, our researchers heard people call Muse so useful, and say the promotions helped them understand right away what it could do.",
+      notes: [
+        "And it worked. Muse went from zero to **4 million daily prompts** from WhatsApp in a month and a half. We’d expected that around month eight, so that’s about **five times faster** than planned.",
+        "And in India, people called Muse “so useful,” and said the promotions helped them understand right away what it could do. **That’s what clear words can do.**",
+      ],
       content: (
         <>
           <Dots />
