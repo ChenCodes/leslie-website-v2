@@ -7,6 +7,7 @@ import { cookies } from "next/headers";
 export const PROTECTED_CASE_STUDIES: Record<string, { password: string; lockPage?: boolean }> = {
   "muse-whatsapp": { password: "cdtime!", lockPage: true },
   "ai-communications-playbook": { password: "cdtime!", lockPage: true },
+  slides: { password: "cdtime!", lockPage: true },
 };
 
 export const unlockCookieName = (slug: string) => `case-study-unlocked-${slug}`;
