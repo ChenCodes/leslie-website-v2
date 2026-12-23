@@ -156,19 +156,19 @@ export const muse: Deck = {
       id: "principles",
       tone: "tint",
       notes:
-        "I turned that data into three content principles. First, the top headlines all opened with Meet Muse, so we name the product upfront. Second, the same headline got more taps when it named sharper, more specific tasks, so we name specific tasks. Third, the abstract, feeling-based headlines, like let Muse take things off your plate, got the fewest taps, so we promise outcomes, not feelings. In short, telling people exactly what they’ll get beats telling them how they’ll feel.",
+        "I turned that data into three content principles. First, the top headlines all opened with Meet Muse, so we name the product first. A name gives people something to recognize. They’re drawn to a clear, stated entity, and Meet feels like being introduced to someone or something new. Second, specific tasks got more taps under the same headline, so we name specific tasks. Third, the feeling-based headlines, like let Muse take things off your plate, got the fewest taps, so we promise outcomes, not feelings. In short: say what people will get, not how they’ll feel.",
       content: (
         <>
-          <Head eyebrow="From data to content principles">The data led us to three content principles</Head>
+          <Head eyebrow="From data to content principles">Three content principles from the data</Head>
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 36 }}>
               {[
-                ["1", "blue", "The top headlines opened with “Meet Muse”", "Name the product first", "It gives people something to recognize."],
-                ["2", "green", "The same headline got more taps when it named sharper, more specific tasks", "Name specific tasks", "Show people what they can hand off."],
-                ["3", "red", "Abstract, feeling-based headlines got the fewest taps", "Promise outcomes, not feelings", "“Take things off your plate” was too vague."],
+                ["1", "blue", "Top headlines opened with “Meet Muse”", "Name the product first", "A name gives people something to recognize. “Meet” feels like being introduced to someone."],
+                ["2", "green", "Specific tasks got more taps", "Name specific tasks", "Show what people can hand off."],
+                ["3", "red", "Feeling-based headlines got the fewest taps", "Promise outcomes, not feelings", "“Take things off your plate” is too vague."],
               ].map(([n, c, finding, t, b], i) => (
                 <div key={n} className="rise" style={{ ...d(i + 1), display: "flex", flexDirection: "column", alignItems: "center" }}>
-                  <div className="card flat" style={{ width: "100%", height: 236, padding: "28px 36px", borderColor: "#AECBFA" }}>
+                  <div className="card flat" style={{ width: "100%", height: 190, padding: "28px 36px", borderColor: "#AECBFA" }}>
                     <p className="label">What the data showed</p>
                     <p className={`c-${c}`} style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.25 }}>{finding}</p>
                   </div>
@@ -184,7 +184,7 @@ export const muse: Deck = {
                 </div>
               ))}
             </div>
-            <p className="quote rise" style={{ ...d(4), marginTop: 36, fontSize: 32 }}>Telling people exactly what they’ll get beats telling them how they’ll feel.</p>
+            <p className="quote rise" style={{ ...d(4), marginTop: 36, fontSize: 32 }}>Say what people will get, not how they’ll feel.</p>
           </div>
         </>
       ),
