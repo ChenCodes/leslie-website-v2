@@ -373,7 +373,7 @@ export const cultural: Deck = {
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 12 }}>
                     {Array.from({ length: 15 }, (_, i) => (
                       <div key={i} style={{ height: 72, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 42, lineHeight: 1, background: i < 2 ? "#E6F4EA" : "#F1F3F4", border: i < 2 ? "4px solid #34A853" : "2px solid #DADCE0" }}>
-                        {["🇮🇳", "🇮🇩", "🪔", "🎆", "🌙", "🎄"][i] ?? "⭐"}
+                        {["🇮🇳", "🇮🇩", "🪔", "🎆", "🎄"][i]}
                       </div>
                     ))}
                   </div>

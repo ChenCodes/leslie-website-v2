@@ -414,7 +414,7 @@ function CalendarMoments() {
 }
 
 /** Other holidays on the calendar that we can name. */
-const upcomingHolidayIcons = ["🪔", "🎆", "🌙", "🎄"];
+const upcomingHolidayIcons = ["🪔", "🎆", "🎄"];
 
 /** Data science sets the markets; three partner lists feed one 15-holiday calendar. */
 function HolidaySelectionDiagram() {
@@ -460,7 +460,7 @@ function HolidaySelectionDiagram() {
                 : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"
             }`}
           >
-            {calendarMoments[i]?.icon ?? upcomingHolidayIcons[i - calendarMoments.length] ?? "⭐"}
+            {calendarMoments[i]?.icon ?? upcomingHolidayIcons[i - calendarMoments.length]}
           </span>
         ))}
       </div>
