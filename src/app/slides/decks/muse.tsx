@@ -137,8 +137,7 @@ export const muse: Deck = {
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 378px 400px", gap: 64, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The challenge" mb={28}>We couldn’t just reuse the Muse app’s story</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 40 }}>The <b className="c-ink">Muse Central team</b> had a whole bottom sheet to explain value, privacy and consent.</p>
+            <Head eyebrow="The challenge" mb={48}>We couldn’t just reuse the Muse app’s story</Head>
             <div className="points">
               <Step i={2} n={1} color="blue" title="It wasn’t tailored to WhatsApp users"><p className="small">What works on one app doesn’t always land on another, so we had to adapt the language and choose angles that would resonate.</p></Step>
               <Step i={3} n={2} color="green" title="We had much less space to convince people"><p className="small">We had to distill the value, be selective and make every word land, so people would sign up.</p></Step>
