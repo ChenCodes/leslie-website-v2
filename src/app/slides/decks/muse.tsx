@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { ArrowDown, ArrowRight, BookOpen, CalendarClock, Check, Database, Eye, KeyRound, Lock, Megaphone, Newspaper, NotebookPen, ShieldCheck, Users } from "lucide-react";
-import { CardPoint, Cover, d, Dots, Head, Img, InShort, Point, type Deck } from "../kit";
+import { ArrowDown, ArrowRight, CalendarClock, Check, Database, Eye, KeyRound, Lock, Megaphone, Newspaper, NotebookPen, Users } from "lucide-react";
+import { CardPoint, Cover, d, Dots, Head, Img, InShort, Point, Step, type Deck } from "../kit";
 import { MusePreview } from "../../components/ThumbnailPreviews";
 
 const B = "/work/muse-whatsapp";
@@ -133,15 +133,15 @@ export const muse: Deck = {
       id: "space",
       tone: "tint",
       notes:
-        "Here’s the challenge. For the Muse app, the Muse Central team had a whole bottom sheet to explain how Muse works and its value propositions, plus privacy consent: what the agent can do, that it keeps working after you close the app, how you stay in control, and the terms you agree to. None of that could fit in WhatsApp’s small promotional components, like a banner at the top of a chat. So I had to decide what one line needed to say to make people want to try Muse. To make that call, I looked for data.",
+        "Here’s the challenge. For the Muse app, the Muse Central team had a whole bottom sheet in their sign-up flow to explain Muse’s value, plus privacy and consent. We couldn’t just reuse it, for two reasons. First, it wasn’t tailored to WhatsApp users. Like with other cross-app features, a use case or value proposition that works on one app doesn’t necessarily feel compelling on another. So we had to adapt the language and choose angles that would resonate with our audience. Second, we didn’t have the real estate to go into that much detail. We had far less space to convince people of the value and encourage them to sign up, so we had to be selective about what we said and make it land. To decide what to say, I started by looking for data I could learn from and adapt.",
       content: (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 378px 440px", gap: 72, height: "100%", alignItems: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 378px 400px", gap: 64, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The challenge">Muse’s full story wouldn’t fit in a small promo</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 40 }}>For the Muse app, the <b style={{ color: "#202124" }}>Muse Central team</b> had a whole bottom sheet to explain:</p>
+            <Head eyebrow="The challenge" mb={28}>We couldn’t just reuse the Muse app’s story</Head>
+            <p className="body rise" style={{ ...d(1), marginBottom: 40 }}>The <b className="c-ink">Muse Central team</b> had a whole bottom sheet to explain value, privacy and consent.</p>
             <div className="points">
-              <Point i={1} Icon={BookOpen} color="blue" title="How Muse works and why to use it">Value propositions, what it can do and how to stay in control.</Point>
-              <Point i={2} Icon={ShieldCheck} color="green" title="Privacy and consent">Terms, privacy policy and what needs your approval.</Point>
+              <Step i={2} n={1} color="blue" title="It wasn’t tailored to WhatsApp users"><p className="small">What works on one app doesn’t always land on another, so we had to adapt the language and choose angles that would resonate.</p></Step>
+              <Step i={3} n={2} color="green" title="We had much less space to convince people"><p className="small">We had to distill the value, be selective and make every word land, so people would sign up.</p></Step>
             </div>
           </div>
           <figure className="rise" style={d(1)}>
@@ -149,9 +149,9 @@ export const muse: Deck = {
             <p className="cap">What Muse Central had</p>
           </figure>
           <figure className="rise" style={d(3)}>
-            <Img src={`${B}/meta-ai-chat-banner.png`} alt="Small Muse banner at the top of a WhatsApp chat" className="shot" style={{ width: 440, height: "auto" }} />
+            <Img src={`${B}/meta-ai-chat-banner.png`} alt="Small Muse banner at the top of a WhatsApp chat" className="shot" style={{ width: 400, height: "auto" }} />
             <p className="cap">What we had on WhatsApp</p>
-            <p className="hand" style={{ marginTop: 40, textAlign: "center" }}>What’s the one thing to say?</p>
+            <p className="hand" style={{ marginTop: 40, textAlign: "center" }}>What’s the one<br />thing to say?</p>
           </figure>
         </div>
       ),
