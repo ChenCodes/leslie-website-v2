@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowDownRight, ArrowRight, CalendarHeart, Check, Heart, Languages, LayoutGrid, MapPin, MessageCircleOff, Palette, PartyPopper, Pizza, ScanSearch, ShieldCheck } from "lucide-react";
 import { Fragment } from "react";
-import { Cover, d, Dots, Head, Img, Point, Stat, type Deck } from "../kit";
+import { Cover, d, Dots, Head, Img, InShort, Point, Stat, type Deck } from "../kit";
 import { CulturalCampaignsPreview } from "../../components/ThumbnailPreviews";
 
 const B = "/work/whatsapp-genai-cultural-campaigns";
@@ -34,6 +34,31 @@ export const cultural: Deck = {
             </div>
           }
         />
+      ),
+    },
+    {
+      id: "in-short",
+      tone: "statement",
+      notes:
+        "Here’s the whole story in one sentence. AI image use was slipping outside the US, so I turned our illustrators into an AI art studio, and daily prompting grew nearly six times. On the left is what people saw before. On the right is what we made. Let me show you how we got there.",
+      content: (
+        <InShort
+          art={
+            <>
+              <figure className="rise" style={d(2)}>
+                <Img src={`${B}/inspiration-grid-western-centric.png`} alt="Before: AI image ideas based on US pop culture" className="phone" style={{ width: 290, height: 625, opacity: 0.75, filter: "grayscale(0.6)" }} />
+                <p className="cap" style={{ color: "#E8F0FE" }}>Before</p>
+              </figure>
+              <ArrowRight size={56} color="#FDE293" aria-hidden />
+              <figure className="rise" style={d(3)}>
+                <Img src={`${B}/new-inventory-2.jpg`} alt="After: new AI image ideas like a smiling sun and a child’s birthday" className="phone" style={{ width: 290, height: 625 }} />
+                <p className="cap" style={{ color: "#FDE293" }}>After</p>
+              </figure>
+            </>
+          }
+        >
+          AI image use was slipping outside the US, so I turned our illustrators into an <span className="c-sun">AI art studio</span>, and daily prompting grew <span className="c-sun">nearly 6×</span>.
+        </InShort>
       ),
     },
     {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { ArrowDown, BookOpen, CalendarClock, Database, Eye, KeyRound, Lock, Megaphone, Newspaper, NotebookPen, ShieldCheck, Users } from "lucide-react";
-import { CardPoint, Cover, d, Dots, Head, Img, Point, type Deck } from "../kit";
+import { ArrowDown, ArrowRight, BookOpen, CalendarClock, Check, Database, Eye, KeyRound, Lock, Megaphone, Newspaper, NotebookPen, ShieldCheck, Users } from "lucide-react";
+import { CardPoint, Cover, d, Dots, Head, Img, InShort, Point, type Deck } from "../kit";
 import { MusePreview } from "../../components/ThumbnailPreviews";
 
 const B = "/work/muse-whatsapp";
@@ -82,6 +82,35 @@ export const muse: Deck = {
           chips={[["Content Design Lead", "blue"], ["5 teams", "green"], ["7 business days", "yellow"]]}
           art={<Img src={`${B}/muse-channel-promo.jpg`} alt="WhatsApp channel post introducing Muse, with a Try Muse button" className="phone pop" style={{ position: "absolute", left: 1300, top: 100, width: 399, height: 880, borderRadius: 46, transform: "rotate(3deg)", ...d(2) }} />}
         />
+      ),
+    },
+    {
+      id: "in-short",
+      tone: "statement",
+      notes:
+        "Here’s the whole story in one sentence. In seven business days, with no WhatsApp research, I created a Muse writing playbook. It helped me launch promotions across WhatsApp, and helped Muse hit 4 million daily prompts from WhatsApp in a month and a half. Let me show you how we got there.",
+      content: (
+        <InShort
+          art={
+            <>
+              <div className="card rise" style={{ ...d(2), width: 270, padding: 28 }}>
+                <p className="mid c-blue" style={{ textAlign: "center" }}>7</p>
+                <p className="point-title" style={{ textAlign: "center", fontSize: 26, marginBottom: 20 }}>business days</p>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 8, marginTop: 20 }}>
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <div key={i} style={{ height: 52, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: i < 7 ? "#CEEAD6" : "#F1F3F4" }}>
+                      {i < 7 && <Check size={24} color="#188038" strokeWidth={3} aria-hidden />}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <ArrowRight size={56} color="#FDE293" aria-hidden />
+              <Img src={`${B}/muse-announcement.jpg`} alt="WhatsApp message introducing Muse, with a Try Muse button" className="phone rise" style={{ width: 330, height: 616, ...d(3) }} />
+            </>
+          }
+        >
+          In 7 days, I created a <span className="c-sun">Muse writing playbook</span> for promotions across WhatsApp, helping Muse hit <span className="c-sun">4M daily prompts</span> in 1.5 months.
+        </InShort>
       ),
     },
     {

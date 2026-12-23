@@ -99,6 +99,19 @@ export function Head({ eyebrow, children, mb }: { eyebrow: string; children: Rea
   );
 }
 
+/** One-sentence snapshot of the whole story: situation, bold move, impact. */
+export function InShort({ children, art }: { children: ReactNode; art: ReactNode }) {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 700px", gap: 90, height: "100%", alignItems: "center" }}>
+      <div>
+        <p className="eyebrow rise" style={{ ...d(0), marginBottom: 32 }}>In short</p>
+        <h2 className="statement-text rise" style={{ ...d(1), fontSize: 68, lineHeight: 1.18 }}>{children}</h2>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>{art}</div>
+    </div>
+  );
+}
+
 export function Cover({ eyebrow, title, lede, chips, art }: { eyebrow: string; title: ReactNode; lede: string; chips: [string, Color | "ink"][]; art: ReactNode }) {
   return (
     <>
