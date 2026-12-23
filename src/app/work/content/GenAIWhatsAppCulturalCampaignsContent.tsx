@@ -1,11 +1,11 @@
 import Image from "next/image";
 import {
+  ArrowDown,
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   CalendarHeart,
-  ChartColumn,
   Eye,
   Globe,
   GraduationCap,
@@ -341,26 +341,28 @@ const funnelHealth = [
   { Icon: TrendingDown, name: "Need", value: "49% → 45%", detail: "Declining" },
 ];
 
-const calendarPartnerPoints: IconPoint[] = [
+const priorityMarkets = [
+  { name: "Brazil", flag: "🇧🇷" },
+  { name: "India", flag: "🇮🇳" },
+  { name: "Indonesia", flag: "🇮🇩" },
+  { name: "Mexico", flag: "🇲🇽" },
+];
+
+const holidayListPoints: IconPoint[] = [
   {
-    Icon: ChartColumn,
-    label: "Data Science",
-    text: "Showed where WhatsApp chat and voice messaging was concentrated, and where our biggest opportunities to convert people to AI were.",
+    Icon: Megaphone,
+    label: "WhatsApp Cultural Marketing",
+    text: "Shared the holidays WhatsApp had celebrated before, already endorsed by our comms team.",
   },
   {
     Icon: PenTool,
     label: "Facebook Cultural Activations (Content Design)",
-    text: "Shared which of their holiday celebrations and greetings performed best in our target countries.",
-  },
-  {
-    Icon: Megaphone,
-    label: "WhatsApp Marketing",
-    text: "Shared results from their holiday sticker campaigns, like stickers celebrating Diwali and other market-specific holidays.",
+    text: "Gave us their own holiday list, also proven and endorsed.",
   },
   {
     Icon: Languages,
     label: "Translation & Localization",
-    text: "Our translators come from these markets, so they named the holidays that matter most to their own communities.",
+    text: "Added their own list of holidays.",
   },
 ];
 
@@ -411,70 +413,61 @@ function CalendarMoments() {
   );
 }
 
-/** Four partner lists overlapping on the four priority markets. */
-function MarketOverlapDiagram() {
-  const circles = [
-    { cx: 136, cy: 131, className: "fill-emerald-500/15 stroke-emerald-500" },
-    { cx: 204, cy: 131, className: "fill-sky-500/15 stroke-sky-500" },
-    { cx: 136, cy: 199, className: "fill-amber-500/15 stroke-amber-500" },
-    { cx: 204, cy: 199, className: "fill-violet-500/15 stroke-violet-500" },
-  ];
-  const labels = [
-    { x: 30, y: 24, anchor: "start", lines: ["Data Science"] },
-    { x: 310, y: 24, anchor: "end", lines: ["FB Cultural", "Activations"] },
-    { x: 30, y: 326, anchor: "start", lines: ["WhatsApp", "Marketing"] },
-    { x: 310, y: 326, anchor: "end", lines: ["Translation &", "Localization"] },
-  ] as const;
-  const markets = ["Brazil", "India", "Indonesia", "Mexico"];
+/** Other holidays on the calendar that we can name. */
+const upcomingHolidayIcons = ["🪔", "💀", "🌙"];
+
+/** Data science sets the markets; three partner lists feed one 15-holiday calendar. */
+function HolidaySelectionDiagram() {
+  const stepLabel = "text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400";
+  const arrow = (
+    <ArrowDown className="mx-auto my-4 size-6 text-zinc-400 dark:text-zinc-500" aria-hidden />
+  );
   return (
-    <figure>
-      <svg
-        viewBox="0 0 340 336"
-        className="w-full h-auto"
+    <div className="mb-10 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-5 sm:p-8">
+      <p className={stepLabel}>1. Where to focus</p>
+      <p className="mt-2 mb-4 text-zinc-600 dark:text-zinc-400">
+        <span className="font-semibold text-zinc-900 dark:text-zinc-50">Data Science</span>{" "}
+        pointed us to four markets with most of our user activity, but declining AI image use.
+      </p>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {priorityMarkets.map((m) => (
+          <li
+            key={m.name}
+            className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 text-center"
+          >
+            <span className="block text-3xl leading-tight" aria-hidden>{m.flag}</span>
+            <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{m.name}</span>
+          </li>
+        ))}
+      </ul>
+      {arrow}
+      <p className={`${stepLabel} mb-4`}>2. Which holidays to celebrate</p>
+      <IconPoints points={holidayListPoints} />
+      {arrow}
+      <p className={stepLabel}>3. Our seasonal calendar</p>
+      <p className="mt-2 mb-4 text-lg font-semibold text-zinc-900 dark:text-zinc-50">15 holidays</p>
+      <div
+        className="grid grid-cols-5 gap-2"
         role="img"
-        aria-label="Venn diagram of four partner inputs, Data Science, FB Cultural Activations, WhatsApp Marketing, and Translations and Localization, overlapping on four priority markets: Brazil, India, Indonesia, and Mexico"
+        aria-label="A calendar of 15 holidays, including Diwali, Día de los Muertos, and Ramadan, with India's and Indonesia's Independence Days highlighted as the first two launches"
       >
-        {circles.map((circle) => (
-          <circle
-            key={`${circle.cx}-${circle.cy}`}
-            cx={circle.cx}
-            cy={circle.cy}
-            r={90}
-            strokeWidth={1.5}
-            className={circle.className}
-          />
-        ))}
-        {labels.map((label) => (
-          <text
-            key={label.lines[0]}
-            x={label.x}
-            y={label.y - (label.y > 165 ? (label.lines.length - 1) * 16 : 0)}
-            textAnchor={label.anchor}
-            className="fill-zinc-500 dark:fill-zinc-400 text-[14px] font-semibold"
+        {Array.from({ length: 15 }, (_, i) => (
+          <span
+            key={i}
+            className={`flex h-12 items-center justify-center rounded-lg border text-2xl leading-none ${
+              i < calendarMoments.length
+                ? "border-emerald-500 bg-emerald-100 dark:bg-emerald-500/15"
+                : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"
+            }`}
           >
-            {label.lines.map((line, i) => (
-              <tspan key={line} x={label.x} dy={i === 0 ? 0 : 16}>
-                {line}
-              </tspan>
-            ))}
-          </text>
+            {calendarMoments[i]?.icon ?? upcomingHolidayIcons[i - calendarMoments.length]}
+          </span>
         ))}
-        {markets.map((market, i) => (
-          <text
-            key={market}
-            x={170}
-            y={145 + i * 17}
-            textAnchor="middle"
-            className="fill-zinc-900 dark:fill-zinc-50 text-[15px] font-semibold"
-          >
-            {market}
-          </text>
-        ))}
-      </svg>
-      <figcaption className="mt-2 text-center text-sm text-zinc-500 dark:text-zinc-400">
-        Where all four lists overlapped: the priority markets.
-      </figcaption>
-    </figure>
+      </div>
+      <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        Including Diwali, Día de los Muertos, Ramadan, and more. Highlighted: our first two launches.
+      </p>
+    </div>
   );
 }
 
@@ -1128,24 +1121,17 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         Prioritizing markets and building a culturally sensitive holiday calendar
       </h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        Before writing a single prompt, I needed a holiday calendar that would
-        grow daily prompting and feel authentic and respectful. Instead of
-        guessing, I gathered input from four partners:
-      </p>
-      <div className="mb-10 grid gap-8 md:grid-cols-[1fr_19rem] items-center">
-        <IconPoints points={calendarPartnerPoints} />
-        <div className="mx-auto w-full max-w-80">
-          <MarketOverlapDiagram />
-        </div>
-      </div>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-        Four markets showed up on every list:{" "}
+        Before writing a single prompt, I needed to know which markets to focus
+        on and which holidays would feel authentic there. Data science told us
+        that most of our user activity was concentrated in{" "}
         <span className="font-medium text-zinc-900 dark:text-zinc-100">
           Brazil, India, Indonesia, and Mexico
         </span>
-        . That&apos;s where cultural moments could make the biggest splash and
-        lift prompting DAU. From there, we locked in a seasonal calendar.
+        , but AI image use there was declining. These were the people we really
+        had to convert. Then, instead of guessing at holidays, I gathered lists
+        from three partners and built one seasonal calendar of 15.
       </p>
+      <HolidaySelectionDiagram />
       <p className="mt-10 mb-8 text-xl font-medium leading-snug text-zinc-900 dark:text-zinc-50">
         This case study covers our first two launches from that calendar:{" "}
         <span className="text-emerald-700 dark:text-emerald-400">

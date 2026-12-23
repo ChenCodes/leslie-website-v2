@@ -14,12 +14,12 @@ export const cultural: Deck = {
     {
       id: "cover",
       notes:
-        "This is the story of how I made WhatsApp’s AI image creation hub feel like it was built for our biggest markets, not just the US. I founded the AI image model team that made it happen, and daily prompting grew from 4 million to 22.9 million.",
+        "This is the story of how we supercharged daily AI image prompting in global markets, by making content people actually wanted to send. I founded the AI image model team that made it happen, and daily prompting on WhatsApp grew nearly six times, from 4 million to 22.9 million.",
       content: (
         <Cover
           eyebrow="Case study · WhatsApp · AI images"
           title={<>Making GenAI expressions <span className="c-blue">truly global</span></>}
-          lede="Turning a US-centric AI image hub into one that our top markets wanted to send in chat."
+          lede="How we supercharged daily AI image prompting in global markets, with content people wanted to send."
           chips={[["Founder, AI image model team", "blue"], ["India + Indonesia", "green"], ["~6× daily prompting", "yellow"]]}
           art={
             <div style={{ position: "absolute", left: 1170, top: 190, width: 620, height: 700 }}>
@@ -67,7 +67,7 @@ export const cultural: Deck = {
       id: "research",
       tone: "tint",
       notes:
-        "To find out why, UX Research ran a study with 41 WhatsApp users in Brazil, India, Indonesia and Egypt. They looked at the inventory you just saw. They weren’t sharing for two reasons. First, it was irrelevant to their everyday chats, so there was no reason to send it to family and friends. Second, it was stylistically off: too dark, aggressive, fake and too complex. What they wanted was playful, fresh and relatable: happy people, celebrations, real emotion. So promotion alone wouldn’t fix this. We had to change the inventory itself.",
+        "To find out why, UX Research ran a study with 41 WhatsApp users in Brazil, India, Indonesia and Egypt. They looked at the inventory you just saw. They weren’t sharing for two reasons. First, it was irrelevant to their everyday chats, so there was no reason to send it to family and friends. Second, it was stylistically off: too dark, aggressive, fake and too complex. What they wanted was playful, fresh and relatable: happy people, celebrations, real emotion. Cute, anime and lighthearted styles scored well, especially in Indonesia. So promotion alone wouldn’t fix this. We had to change the inventory itself.",
       content: (
         <>
           <Head eyebrow="What users told us" mb={20}>Our images didn’t fit the chats people were having</Head>
@@ -90,7 +90,7 @@ export const cultural: Deck = {
                 <p className="label" style={{ color: "#188038" }}>What they wanted instead</p>
                 <div className="points" style={{ gap: 28, margin: "28px 0 32px" }}>
                   <Point Icon={Heart} color="green" title="Relatable, with real emotion">Human experiences they recognize from their own lives.</Point>
-                  <Point Icon={Palette} color="green" title="Playful, fresh styles">Not the serious, gritty look of our existing images.</Point>
+                  <Point Icon={Palette} color="green" title="Playful, fresh styles">Cute, anime and lighthearted aesthetics scored well, especially in Indonesia.</Point>
                 </div>
                 <div className="chips">
                   {["Happy people", "Celebrations", "Relatable moments"].map((t) => <p key={t} className="chip chip-green">{t}</p>)}
@@ -210,6 +210,71 @@ export const cultural: Deck = {
       ),
     },
     {
+      id: "working-prompts",
+      notes:
+        "Here’s what the studio made. These are 15 of the roughly 50 icebreakers, with the key part of each prompt underneath. Human emotions are for reacting to the chat, like a cozy hug or a surprised bunny. Special moments are for celebrating, like a child’s birthday. And everyday delight is food and home. You can see the prompting structure I taught at work: a clear subject up close, then a soft 3D style, bright color and gentle light. That’s what makes them feel like one set.",
+      content: (
+        <>
+          <Head eyebrow="Prong 1 · The working prompts" mb={28}>What the AI art studio created</Head>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", columnGap: 20, rowGap: 32 }}>
+            {[
+              {
+                name: "Human emotions", Icon: Heart, c: "#C5221F", span: 7,
+                tiles: [
+                  ["emo-cozy-hug", "Cozy hug", "Two fuzzy ball characters hugging, wrapped in blanket"],
+                  ["emo-comforting-you", "Comforting you", "A furry friend chick holding umbrella over crying friend"],
+                  ["emo-surprised-bunny", "Surprised bunny", "Bunny in shocked face, floating exclamation marks"],
+                  ["emo-turtle", "Tired turtle", "Tired looking turtle inside the shell, holding coffee mug"],
+                  ["emo-sleeping-time", "Sleeping time", "Crescent Moon and a small star hugging each other"],
+                  ["emo-smiling-sun", "Smiling sun", "Close-up of a smiling sun with sunglasses"],
+                  ["emo-hearts-v3", "Hearts in the air", "Many 3D hearts hugging each other, soft texture"],
+                ],
+              },
+              {
+                name: "Special moments", Icon: PartyPopper, c: "#B06000", span: 3,
+                tiles: [
+                  ["childs-birthday", "Child’s birthday", "Large cake with candle, surrounded by baby wooden toys"],
+                  ["confetti-presents", "Confetti presents", "Gift boxes bursting with confetti and ribbons"],
+                  ["confetti-in-the-air", "Confetti in the air", "Vibrant confetti floating in light blue sky"],
+                ],
+              },
+              {
+                name: "Everyday delight", Icon: Pizza, c: "#188038", span: 5,
+                tiles: [
+                  ["pizza", "Pizza slices", "Floating pepperoni pizza slices, large and small"],
+                  ["picnic", "Picnic", "Picnic blanket, basket, fruits, sandwich and drinks"],
+                  ["kitchen", "Sunlit kitchen", "Pumpkin, pie, onion and spices on soft-toned tiles"],
+                  ["donuts", "Donut swim tubes", "Donut swim tubes, popsicles and pineapples"],
+                  ["hamburger-house", "Hamburger house", "Huge hamburger house in a village of lego blocks"],
+                ],
+              },
+            ].map((g, gi) => (
+              <Fragment key={g.name}>
+                <div className="rise" style={{ ...d(gi + 1), gridColumn: `span ${g.span}`, borderTop: `6px solid ${g.c}`, paddingTop: 14 }}>
+                  <p className="point-title" style={{ color: g.c, fontSize: 28, display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}><g.Icon size={28} aria-hidden />{g.name}</p>
+                  <div style={{ display: "grid", gridTemplateColumns: `repeat(${g.span}, 1fr)`, gap: 20 }}>
+                    {g.tiles.map(([src, n, t]) => (
+                      <figure key={src}>
+                        <Img src={`${B}/tile-${src}.jpg`} alt={n} className="tile" style={{ width: "100%", height: 190 }} />
+                        <p className="point-title" style={{ marginTop: 10, fontSize: 21 }}>{n}</p>
+                        <p className="small" style={{ fontSize: 18, lineHeight: 1.3 }}>{t}</p>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+                {gi === 0 && (
+                  <div className="rise" style={{ ...d(2), alignSelf: "center", textAlign: "center" }}>
+                    <p className="point-title" style={{ fontSize: 64, lineHeight: 1.1 }}>~50</p>
+                    <p className="small" style={{ fontSize: 22 }}>icebreakers in all. Here are 15.</p>
+                  </div>
+                )}
+              </Fragment>
+            ))}
+          </div>
+        </>
+      ),
+    },
+    {
       id: "validated",
       notes:
         "So did the new inventory work? In interviews across Brazil, India and Indonesia, participants compared the before and after, and the after scored higher on relevance and preferred style. Among AI image users, those who preferred it for sharing on WhatsApp went from 7 to 17 out of 21. Among non-users, from 2 to 14 out of 17. It’s a small, directional study, but people in every market preferred the new images. So prong one was working.",
@@ -254,42 +319,71 @@ export const cultural: Deck = {
       id: "calendar",
       tone: "tint",
       notes:
-        "The new inventory gave people everyday reasons to create. Prong two was the moments they’re most motivated to: holidays. I didn’t want to guess which ones, so I asked four partners. Data science showed where people message most, and where we could convert them to AI. Facebook’s cultural activations team shared which holiday greetings performed best. WhatsApp marketing shared their sticker campaign results, like Diwali. And our translators, who come from these markets, named the holidays that matter most. Four markets were on every list, and we started with India’s and Indonesia’s Independence Days.",
+        "The new inventory gave people everyday reasons to create. Prong two was the moments they’re most motivated to: holidays. First, we picked the markets. Data science told us most of our user activity was in Brazil, India, Indonesia and Mexico, but AI image use there was declining. So these were the people we really had to convert. Then, we picked the holidays. WhatsApp cultural marketing and Facebook’s cultural activations team shared the holidays they’d celebrated before, which our comms team had already endorsed. Our translation and localization team gave us their list too. Together, that made a seasonal calendar of 15 holidays, including Diwali, Día de los Muertos and Ramadan. India’s and Indonesia’s Independence Days were the first two we launched.",
       content: (
         <>
-          <Head eyebrow="Prong 2 · Seasonal holiday content" mb={20}>Next, we chose which holidays to create for</Head>
-          <p className="lede rise" style={d(1)}>In high-growth markets, people used AI images to celebrate: festival greetings, holiday stickers and patriotic images.</p>
+          <Head eyebrow="Prong 2 · Seasonal holiday content" mb={20}>We picked the markets, then the holidays</Head>
           <div className="fill">
-            <div style={{ display: "grid", gridTemplateColumns: "1130px 1fr", gap: 56, alignItems: "center" }}>
-              <div className="rise" style={{ ...d(1), position: "relative", height: 540 }}>
-                {[
-                  { n: "Data Science", c: "#34A853", ink: "#188038", x: 0, y: 0, t: "Where people message most, and our biggest chances to convert them to AI" },
-                  { n: "FB Cultural Activations", c: "#4285F4", ink: "#1967D2", x: 1, y: 0, t: "Which holiday greetings did best in our target countries" },
-                  { n: "WhatsApp Marketing", c: "#FBBC04", ink: "#B06000", x: 0, y: 1, t: "Results from their holiday sticker campaigns, like Diwali" },
-                  { n: "Translation + Localization", c: "#9177C7", ink: "#6B4FA8", x: 1, y: 1, t: "Translators from these markets named the holidays that matter most" },
-                ].map((q) => (
-                  <Fragment key={q.n}>
-                    <div style={{ position: "absolute", left: 305 + q.x * 200, top: 10 + q.y * 200, width: 320, height: 320, borderRadius: "50%", background: `${q.c}22`, border: `4px solid ${q.c}` }} />
-                    <div style={{ position: "absolute", [q.x ? "right" : "left"]: 0, top: 40 + q.y * 280, width: 280 }}>
-                      <p className="point-title" style={{ fontSize: 26, color: q.ink }}>{q.n}</p>
-                      <p className="small" style={{ fontSize: 23 }}>{q.t}</p>
-                    </div>
-                  </Fragment>
-                ))}
-                <div className="card pop" style={{ ...d(3), position: "absolute", left: 425, top: 185, width: 280, padding: 22, textAlign: "center" }}>
-                  <p className="label" style={{ fontSize: 20, marginBottom: 8 }}>On all 4 lists</p>
-                  <p className="point-title" style={{ fontSize: 26 }}>Brazil · India · Indonesia · Mexico</p>
+            <div style={{ display: "grid", gridTemplateColumns: "430px 60px 500px 90px 1fr", alignItems: "stretch", height: 720 }}>
+              <div className="rise" style={{ ...d(1), display: "flex", flexDirection: "column" }}>
+                <p className="label" style={{ color: "#188038", height: 64 }}>1 · Where to focus</p>
+                <div className="card" style={{ flex: 1, padding: 32, borderTop: "10px solid #34A853", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                  <p className="point-title" style={{ color: "#188038" }}>Data Science</p>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px 12px" }}>
+                    {[["🇧🇷", "Brazil"], ["🇮🇳", "India"], ["🇮🇩", "Indonesia"], ["🇲🇽", "Mexico"]].map(([f, n]) => (
+                      <div key={n}>
+                        <p style={{ fontSize: 60, lineHeight: 1.1 }}>{f}</p>
+                        <p className="point-title" style={{ fontSize: 26 }}>{n}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="small" style={{ fontSize: 24 }}>Most of our user activity, but <strong style={{ color: "#C5221F" }}>AI image use was declining</strong></p>
                 </div>
               </div>
-              <div className="points">
-                <p className="label rise" style={d(2)}>First launches</p>
-                {[["🇮🇳", "India’s Independence Day", "Aug. 15"], ["🇮🇩", "Indonesia’s Independence Day", "Aug. 17"]].map(([f, n, dt], i) => (
-                  <div key={n} className="card rise" style={{ ...d(i + 3), display: "flex", gap: 28, alignItems: "center", padding: 28 }}>
-                    <p style={{ fontSize: 72, lineHeight: 1 }}>{f}</p>
-                    <div><p className="point-title">{n}</p><p className="small">{dt}</p></div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 64 }}>
+                <ArrowRight size={44} color="#5F6368" aria-hidden />
+              </div>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <p className="label rise" style={{ ...d(2), color: "#1967D2", height: 64 }}>2 · Which holidays to celebrate</p>
+                <div style={{ flex: 1, display: "grid", gridTemplateRows: "repeat(3, 1fr)", gap: 20 }}>
+                  {[
+                    { n: "WhatsApp Cultural Marketing", c: "#FBBC04", ink: "#B06000", t: "Holidays we’d done before, endorsed by comms" },
+                    { n: "FB Cultural Activations", c: "#4285F4", ink: "#1967D2", t: "Their holiday list, also proven and endorsed" },
+                    { n: "Translation + Localization", c: "#9177C7", ink: "#6B4FA8", t: "Their own list of holidays" },
+                  ].map((q, i) => (
+                    <div key={q.n} className="card rise" style={{ ...d(i + 2), padding: "20px 28px", borderLeft: `10px solid ${q.c}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                      <p className="point-title" style={{ fontSize: 28, color: q.ink }}>{q.n}</p>
+                      <p className="small" style={{ fontSize: 24 }}>{q.t}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div style={{ paddingTop: 64 }}>
+                <svg viewBox="0 0 90 656" width="90" height="656" fill="none" strokeWidth="4" aria-hidden>
+                  <path d="M6 103 C50 103 30 328 72 328" stroke="#FBBC04" />
+                  <path d="M6 553 C50 553 30 328 72 328" stroke="#9177C7" />
+                  <path d="M6 328 H72" stroke="#4285F4" />
+                  <path d="M66 316 L82 328 L66 340" stroke="#5F6368" />
+                </svg>
+              </div>
+              <div className="rise" style={{ ...d(5), display: "flex", flexDirection: "column" }}>
+                <p className="label" style={{ height: 64 }}>3 · Our seasonal calendar</p>
+                <div className="card" style={{ flex: 1, padding: 32, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                  <p className="point-title" style={{ fontSize: 40 }}>15 holidays</p>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 12 }}>
+                    {Array.from({ length: 15 }, (_, i) => (
+                      <div key={i} style={{ height: 72, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 42, lineHeight: 1, background: i < 2 ? "#E6F4EA" : "#F1F3F4", border: i < 2 ? "4px solid #34A853" : "2px solid #DADCE0" }}>
+                        {["🇮🇳", "🇮🇩", "🪔", "💀", "🌙"][i]}
+                      </div>
+                    ))}
                   </div>
-                ))}
-                <p className="body rise" style={d(5)}>Each launched only in the country that celebrates it.</p>
+                  <p className="small" style={{ fontSize: 24 }}>Including Diwali, Día de los Muertos, Ramadan and more</p>
+                  <div>
+                    <p className="label" style={{ color: "#188038", fontSize: 22, marginBottom: 8 }}>First two launches</p>
+                    <p className="point-title" style={{ fontSize: 26 }}>India’s Independence Day · Aug. 15</p>
+                    <p className="point-title" style={{ fontSize: 26 }}>Indonesia’s Independence Day · Aug. 17</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

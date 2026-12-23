@@ -73,12 +73,12 @@ export const muse: Deck = {
     {
       id: "cover",
       notes:
-        "Muse is Meta’s personal AI agent. Leadership wanted it on WhatsApp with new entry points from day one. I led content design for the launch across five teams, and built the writing framework that let all of them ship consistent copy in a week.",
+        "Muse is Meta’s new personal AI agent. My goal was to get WhatsApp users to start using it. I did that in two ways: upsells that gave people a reason to try Muse, and privacy notices that helped them feel safe connecting it. I led content design for the launch across five teams, with seven business days to do it.",
       content: (
         <Cover
           eyebrow="Case study · WhatsApp · Muse"
           title={<>Driving <span className="c-blue">Muse</span> engagement on WhatsApp</>}
-          lede="Data-backed upsells and trust-first onboarding for a personal AI agent."
+          lede="The goal: get WhatsApp users to start using our new personal AI agent, through upsells and privacy notices."
           chips={[["Content Design Lead", "blue"], ["5 teams", "green"], ["7 business days", "yellow"]]}
           art={<Img src={`${B}/muse-channel-promo.jpg`} alt="WhatsApp channel post introducing Muse, with a Try Muse button" className="phone pop" style={{ position: "absolute", left: 1300, top: 100, width: 399, height: 880, borderRadius: 46, transform: "rotate(3deg)", ...d(2) }} />}
         />
@@ -87,13 +87,13 @@ export const muse: Deck = {
     {
       id: "ask",
       notes:
-        "Mark Zuckerberg wanted WhatsApp to roll out Muse entry points and get people engaging from day one. Then the launch moved up by a couple of months. I had seven business days, no time for WhatsApp research or content testing, and no content system for writing about Muse at all.",
+        "Leadership, including Mark Zuckerberg, wanted new entry points and promotions that WhatsApp users would engage with, so they’d download Muse and talk to it right from WhatsApp. Then the launch happened a couple of months earlier than planned. I had seven business days, no time for WhatsApp research or content testing, and no content system for writing about Muse at all.",
       content: (
         <>
           <Head eyebrow="The ask">Launch Muse on WhatsApp, fast</Head>
-          <div className="fill"><p className="lede rise" style={{ ...d(1), width: 1300, marginBottom: 56 }}>Leadership wanted new entry points to Muse, and people engaging from day one. Then the launch moved up.</p>
+          <div className="fill"><p className="lede rise" style={{ ...d(1), width: 1560, marginBottom: 56 }}>Leadership wanted new entry points and promotions that got WhatsApp users to <b style={{ color: "#202124" }}>download Muse and talk to it from WhatsApp</b>. Then the launch moved up a couple of months.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 36 }}>
-            <CardPoint i={2} Icon={CalendarClock} color="red" title="7 business days"><p>The launch moved up a couple of months.</p></CardPoint>
+            <CardPoint i={2} Icon={CalendarClock} color="red" title="7 business days"><p>To build the content strategy for launch.</p></CardPoint>
             <CardPoint i={3} Icon={Database} color="yellow" title="No WhatsApp data"><p>No time for new UX research or content testing.</p></CardPoint>
             <CardPoint i={4} Icon={NotebookPen} color="blue" title="No playbook"><p>No content system for writing about Muse.</p></CardPoint>
           </div></div>
