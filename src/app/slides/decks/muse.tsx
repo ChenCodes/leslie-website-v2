@@ -8,7 +8,7 @@ const B = "/work/muse-whatsapp";
 const test = [
   { t: "Meet Muse, the AI you can customize", a: "Customization: name it, design its avatar", v: 59, tier: 1 },
   { t: "Meet Muse, your new personal AI agent", a: "Specific tasks: canceling subscriptions, catching price drops", v: 59, tier: 1 },
-  { t: "Meet Muse, your new personal AI agent", a: "Everyday tasks: reservations, groceries, calendar", v: 51, tier: 2 },
+  { t: "Meet Muse, your new personal AI agent", a: "Everyday tasks: reservations, groceries", v: 51, tier: 2 },
   { t: "Your life, handled", a: "Abstract", v: 47, tier: 3 },
   { t: "Your to-dos, handled", a: "Abstract", v: 39, tier: 3 },
   { t: "Let Muse take things off your plate", a: "Abstract", v: 29, tier: 3 },
@@ -133,24 +133,34 @@ export const muse: Deck = {
       id: "space",
       tone: "tint",
       notes:
-        "Here’s the challenge. For the Muse app, the Muse Central team had a whole bottom sheet in their sign-up flow to explain Muse’s value, plus privacy and consent. We couldn’t just reuse it, for two reasons. First, it wasn’t tailored to WhatsApp users. Like with other cross-app features, a use case or value proposition that works on one app doesn’t necessarily feel compelling on another. So we had to adapt the language and choose angles that would resonate with our audience. Second, we didn’t have the real estate to go into that much detail. We had far less space to convince people of the value and encourage them to sign up, so we had to be selective about what we said and make it land. To decide what to say, I started by looking for data I could learn from and adapt.",
+        "We did have one thing to start from. The Muse team gave us their education screen as a reference for how to sell Muse in WhatsApp. But there were two problems. First, they had a whole bottom sheet to explain the value, privacy and consent. We usually had a much smaller space, so we couldn’t lift all that language. We had to be far more effective: selective with our words, and making them resonate with a WhatsApp-specific audience. Second, it had no hook. People saw that screen when they’d already decided to sign up, so it didn’t need to convince them. That wasn’t its job. Our promotions showed up suddenly, on different surfaces. We needed wording that made people stop and read a banner, and we had a couple of seconds to get the value across. So we still had to come up with our own hook.",
       content: (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 378px 400px", gap: 64, height: "100%", alignItems: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The challenge" mb={48}>We couldn’t just reuse the Muse app’s story</Head>
+            <Head eyebrow="The challenge" mb={28}>The Muse app’s education screen could only take us so far</Head>
+            <p className="body rise" style={{ ...d(1), marginBottom: 44 }}>The Muse team gave us a reference for selling Muse in WhatsApp, but it had two problems.</p>
             <div className="points">
-              <Step i={2} n={1} color="blue" title="It wasn’t tailored to WhatsApp users"><p className="small">What works on one app doesn’t always land on another, so we had to adapt the language and choose angles that would resonate.</p></Step>
-              <Step i={3} n={2} color="green" title="We had much less space to convince people"><p className="small">We had to distill the value, be selective and make every word land, so people would sign up.</p></Step>
+              <Step i={2} n={1} color="blue" title="We had far less space"><p className="small">We had to be selective with our words and ensure they resonated with a WhatsApp audience.</p></Step>
+              <Step i={3} n={2} color="red" title="It had no hook"><p className="small">Their users had already decided to sign up. We had seconds to make people stop and read.</p></Step>
             </div>
           </div>
           <figure className="rise" style={d(1)}>
-            <Img src={`${B}/central-signup-education.jpg`} alt="Muse app screen titled A few things to know, filled with education, terms and privacy information" className="phone" style={{ width: 378, height: 840 }} />
-            <p className="cap">What Muse Central had</p>
+            <p className="label" style={{ textAlign: "center", marginBottom: 16 }}>Their education screen</p>
+            <div style={{ position: "relative" }}>
+              <Img src={`${B}/central-signup-education.jpg`} alt="Muse app education screen titled A few things to know, filled with education, terms and privacy information" className="phone" style={{ width: 350, height: 778 }} />
+              <div className="pop" style={{ ...d(4), position: "absolute", left: "10%", top: "19.8%", width: "80%", height: "5.6%", border: "4px dashed #EA4335", borderRadius: 12, boxSizing: "border-box" }} />
+              <p className="chip chip-red pop" style={{ ...d(4), position: "absolute", right: -28, top: "13.2%", fontSize: 22, padding: "8px 18px" }}>No hook</p>
+            </div>
+            <p className="cap">Seen once people are signing up</p>
           </figure>
           <figure className="rise" style={d(3)}>
-            <Img src={`${B}/meta-ai-chat-banner.png`} alt="Small Muse banner at the top of a WhatsApp chat" className="shot" style={{ width: 400, height: "auto" }} />
-            <p className="cap">What we had on WhatsApp</p>
-            <p className="hand" style={{ marginTop: 40, textAlign: "center" }}>What’s the one<br />thing to say?</p>
+            <p className="label" style={{ textAlign: "center", marginBottom: 16 }}>Our WhatsApp banner</p>
+            <div style={{ position: "relative" }}>
+              <Img src={`${B}/meta-ai-chat-banner.png`} alt="Small Muse banner at the top of a WhatsApp chat: Meet Muse, your new AI agent" className="shot" style={{ width: "100%", height: "auto" }} />
+              <div className="pop" style={{ ...d(5), position: "absolute", left: "9.8%", top: "50.5%", width: "51.5%", height: "14%", border: "4px solid #34A853", borderRadius: 10, boxSizing: "border-box" }} />
+              <p className="chip chip-green pop" style={{ ...d(5), position: "absolute", left: "37%", top: "25%", fontSize: 21, padding: "7px 18px" }}>Our hook</p>
+            </div>
+            <p className="cap">Shows up suddenly, with seconds to land</p>
           </figure>
         </div>
       ),
@@ -158,18 +168,19 @@ export const muse: Deck = {
     {
       id: "test",
       notes:
-        "With no WhatsApp data, I found the closest thing: Facebook had already tested six Muse headlines in its feed, same image and button, only the copy changed, across 734,000 people. The top three all opened with Meet Muse. Two of them used the exact same headline, but the copy named different tasks. Specific tasks, like canceling subscriptions and catching price drops, beat everyday ones, like reservations, groceries and calendar. The three abstract, feel-good headlines finished last.",
+        "With no time and no WhatsApp data, I didn’t want to guess. I’d heard that a Facebook team had tested some content variants earlier in the year, so I used that to anchor my decisions in at least some data. They tested six Muse headlines in the Facebook feed, same image and button, only the copy changed, across 734,000 people. The top three all opened with Meet Muse. Two of them used the exact same headline, but the copy named different tasks. Specific tasks, like canceling subscriptions and catching price drops, beat everyday ones, like reservations and groceries. The three abstract, feel-good headlines finished last.",
       content: (
         <>
-          <Head eyebrow="Starting with data">A Facebook copy test I could build on</Head>
+          <Head eyebrow="What I did with no time or research" mb={20}>I anchored our content in a Facebook test</Head>
+          <p className="lede rise" style={d(1)}>A Facebook team had tested content variants earlier in the year, so I had <b className="c-ink">some data</b> to start from.</p>
           <div className="fill">
-            <div className="card rise" style={{ ...d(1), padding: "36px 44px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 26 }}>
+            <div className="card rise" style={{ ...d(1), marginTop: 24, padding: "28px 44px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 18 }}>
                 <p className="label">Taps per 10,000 people who saw each headline</p>
                 <p className="label">Facebook feed · 734K people</p>
               </div>
               {test.map((r, i) => (
-                <div key={i} style={{ display: "grid", gridTemplateColumns: "640px 1fr 70px", gap: 28, alignItems: "center", marginBottom: i < 5 ? 20 : 0 }}>
+                <div key={i} style={{ display: "grid", gridTemplateColumns: "640px 1fr 70px", gap: 28, alignItems: "center", marginBottom: i < 5 ? 14 : 0 }}>
                   <p style={{ fontSize: 26, fontWeight: r.tier < 3 ? 600 : 400, color: r.tier < 3 ? "#202124" : "#5F6368" }}>“{r.t}”<span className="small" style={{ display: "block", fontSize: 23, fontWeight: 400 }}>{r.a.includes(": ") ? <><b className="c-ink">{r.a.split(": ")[0]}:</b> {r.a.split(": ")[1]}</> : r.a}</span></p>
                   <div className="bar"><div className="bar-fill sd-grow" style={{ width: `${(r.v / 60) * 100}%`, background: r.tier === 1 ? "#34A853" : r.tier === 2 ? "#81C995" : "#BDC1C6", ...d(i) }} /></div>
                   <p style={{ fontSize: 28, fontWeight: 700, color: r.tier < 3 ? "#188038" : "#5F6368" }}>{r.v}</p>
