@@ -6,9 +6,9 @@ import { MusePreview } from "../../components/ThumbnailPreviews";
 const B = "/work/muse-whatsapp";
 
 const test = [
-  { t: "Meet Muse, the AI you can customize", a: "Customization", v: 59, tier: 1 },
-  { t: "Meet Muse, your new personal AI agent", a: "Specific tasks", v: 59, tier: 1 },
-  { t: "Meet Muse, your new personal AI agent", a: "Everyday tasks", v: 51, tier: 2 },
+  { t: "Meet Muse, the AI you can customize", a: "Customization: name it, design its avatar", v: 59, tier: 1 },
+  { t: "Meet Muse, your new personal AI agent", a: "Specific tasks: canceling subscriptions, catching price drops", v: 59, tier: 1 },
+  { t: "Meet Muse, your new personal AI agent", a: "Everyday tasks: reservations, groceries, calendar", v: 51, tier: 2 },
   { t: "Your life, handled", a: "Abstract", v: 47, tier: 3 },
   { t: "Your to-dos, handled", a: "Abstract", v: 39, tier: 3 },
   { t: "Let Muse take things off your plate", a: "Abstract", v: 29, tier: 3 },
@@ -130,7 +130,7 @@ export const muse: Deck = {
     {
       id: "test",
       notes:
-        "With no WhatsApp data, I found the closest thing: Facebook had already tested six Muse headlines in its feed, same image and button, only the copy changed, across 734,000 people. The top three all opened with Meet Muse. The three abstract, feel-good headlines finished last.",
+        "With no WhatsApp data, I found the closest thing: Facebook had already tested six Muse headlines in its feed, same image and button, only the copy changed, across 734,000 people. The top three all opened with Meet Muse. Two of them used the exact same headline, but the copy named different tasks. Specific tasks, like canceling subscriptions and catching price drops, beat everyday ones, like reservations, groceries and calendar. The three abstract, feel-good headlines finished last.",
       content: (
         <>
           <Head eyebrow="Starting with data">A Facebook copy test I could build on</Head>
@@ -142,7 +142,7 @@ export const muse: Deck = {
               </div>
               {test.map((r, i) => (
                 <div key={i} style={{ display: "grid", gridTemplateColumns: "640px 1fr 70px", gap: 28, alignItems: "center", marginBottom: i < 5 ? 20 : 0 }}>
-                  <p style={{ fontSize: 26, fontWeight: r.tier < 3 ? 600 : 400, color: r.tier < 3 ? "#202124" : "#5F6368" }}>“{r.t}” <span className="small" style={{ fontSize: 20 }}>· {r.a}</span></p>
+                  <p style={{ fontSize: 26, fontWeight: r.tier < 3 ? 600 : 400, color: r.tier < 3 ? "#202124" : "#5F6368" }}>“{r.t}”<span className="small" style={{ display: "block", fontSize: 23, fontWeight: 400 }}>{r.a.includes(": ") ? <><b className="c-ink">{r.a.split(": ")[0]}:</b> {r.a.split(": ")[1]}</> : r.a}</span></p>
                   <div className="bar"><div className="bar-fill sd-grow" style={{ width: `${(r.v / 60) * 100}%`, background: r.tier === 1 ? "#34A853" : r.tier === 2 ? "#81C995" : "#BDC1C6", ...d(i) }} /></div>
                   <p style={{ fontSize: 28, fontWeight: 700, color: r.tier < 3 ? "#188038" : "#5F6368" }}>{r.v}</p>
                 </div>
