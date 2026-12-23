@@ -425,15 +425,22 @@ export const cultural: Deck = {
       id: "flag",
       tone: "tint",
       notes:
-        "Now we had the content, but it only works if people find it, and only 5% or fewer of people who opened the attachment tray tapped AI Images. So with motion design, we swapped the AI Images icon for an animated national flag on each Independence Day. Taps on the icon went up 20% in India and 25% in Indonesia.",
+        "In the middle of the launch, we hit a challenge. I was digging into the clicks on our entry points, and I noticed that only 5% or fewer of the people who opened the attachment tray tapped AI Images. I saw a risk: new people who’d be interested in our holiday content might never discover it. So with the motion design team, we swapped the AI Images icon for an animated national flag on each Independence Day. Taps on the icon went up 20% in India and 25% in Indonesia.",
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 620px", gap: 90, paddingRight: 70, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="Prong 2 · Getting it seen">Then a flag led people to it</Head>
-            <p className="lede rise" style={{ ...d(1), marginBottom: 48 }}>Only <b className="c-ink">5% or fewer</b> tapped AI Images in the attachment tray. So with motion design, we turned its icon into an animated flag on each Independence Day. Tapping it opened the holiday icebreakers.</p>
+            <Head eyebrow="Prong 2 · A challenge mid-launch" mb={36}>New users might never find our holiday content</Head>
+            <div className="rise" style={{ ...d(1), borderLeft: "8px solid #EA4335", paddingLeft: 28, marginBottom: 32 }}>
+              <p className="label" style={{ color: "#C5221F", marginBottom: 8 }}>What I noticed</p>
+              <p className="body">Digging into entry point clicks, I saw only <b className="c-ink">5% or fewer</b> tapped AI Images in the attachment tray. People who’d be interested could miss it.</p>
+            </div>
+            <div className="rise" style={{ ...d(2), borderLeft: "8px solid #34A853", paddingLeft: 28, marginBottom: 44 }}>
+              <p className="label" style={{ color: "#188038", marginBottom: 8 }}>What we did</p>
+              <p className="body">With the motion design team, we turned the icon into an <b className="c-ink">animated flag</b> on each Independence Day. Tapping it opened the holiday icebreakers.</p>
+            </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
-              <Stat i={2} value="+20%" label="taps on the icon in India 🇮🇳" />
-              <Stat i={3} value="+25%" label="taps on the icon in Indonesia 🇮🇩" />
+              <Stat i={3} value="+20%" label="taps on the icon in India 🇮🇳" />
+              <Stat i={4} value="+25%" label="taps on the icon in Indonesia 🇮🇩" />
             </div>
           </div>
           <video className="shot rise" style={{ width: 620, height: "auto", ...d(2) }} src={`${B}/independence-day-flag-entry-point.mp4`} autoPlay muted loop playsInline aria-label="Tapping the flag in the attachment tray and creating an Independence Day image" />
