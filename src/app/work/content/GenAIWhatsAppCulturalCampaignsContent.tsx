@@ -414,7 +414,7 @@ function CalendarMoments() {
 }
 
 /** Other holidays on the calendar that we can name. */
-const upcomingHolidayIcons = ["🪔", "💀", "🌙"];
+const upcomingHolidayIcons = ["🪔", "🎆", "🌙", "🎄"];
 
 /** Data science sets the markets; three partner lists feed one 15-holiday calendar. */
 function HolidaySelectionDiagram() {
@@ -449,7 +449,7 @@ function HolidaySelectionDiagram() {
       <div
         className="grid grid-cols-5 gap-2"
         role="img"
-        aria-label="A calendar of 15 holidays, including Diwali, Día de los Muertos, and Ramadan, with India's and Indonesia's Independence Days highlighted as the first two launches"
+        aria-label="A calendar of 15 holidays, including Diwali, Día de los Muertos, Ramadan, and Christmas, with India's and Indonesia's Independence Days highlighted as the first two launches"
       >
         {Array.from({ length: 15 }, (_, i) => (
           <span
@@ -460,12 +460,12 @@ function HolidaySelectionDiagram() {
                 : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"
             }`}
           >
-            {calendarMoments[i]?.icon ?? upcomingHolidayIcons[i - calendarMoments.length]}
+            {calendarMoments[i]?.icon ?? upcomingHolidayIcons[i - calendarMoments.length] ?? "⭐"}
           </span>
         ))}
       </div>
       <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
-        Including Diwali, Día de los Muertos, Ramadan, and more. Highlighted: our first two launches.
+        Including Diwali, Día de los Muertos, Ramadan, Christmas, and more. Highlighted: our first two launches.
       </p>
     </div>
   );

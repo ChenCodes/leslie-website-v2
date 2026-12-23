@@ -319,7 +319,7 @@ export const cultural: Deck = {
       id: "calendar",
       tone: "tint",
       notes:
-        "The new inventory gave people everyday reasons to create. Prong two was the moments they’re most motivated to: holidays. First, we picked the markets. Data science told us most of our user activity was in Brazil, India, Indonesia and Mexico, but AI image use there was declining. So these were the people we really had to convert. Then, we picked the holidays. WhatsApp cultural marketing and Facebook’s cultural activations team shared the holidays they’d celebrated before, which our comms team had already endorsed. Our translation and localization team gave us their list too. Together, that made a seasonal calendar of 15 holidays, including Diwali, Día de los Muertos and Ramadan. India’s and Indonesia’s Independence Days were the first two we launched.",
+        "The new inventory gave people everyday reasons to create. Prong two was the moments they’re most motivated to: holidays. First, we picked the markets. Data science told us most of our user activity was in Brazil, India, Indonesia and Mexico, but AI image use there was declining. So these were the people we really had to convert. Then, we picked the holidays. WhatsApp cultural marketing and Facebook’s cultural activations team shared the holidays they’d celebrated before, which our comms team had already endorsed. Our translation and localization team gave us their list too. Together, that made a seasonal calendar of 15 holidays, including Diwali, Día de los Muertos, Ramadan and Christmas. India’s and Indonesia’s Independence Days were the first two we launched.",
       content: (
         <>
           <Head eyebrow="Prong 2 · Seasonal holiday content" mb={20}>We picked the markets, then the holidays</Head>
@@ -373,11 +373,11 @@ export const cultural: Deck = {
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 12 }}>
                     {Array.from({ length: 15 }, (_, i) => (
                       <div key={i} style={{ height: 72, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 42, lineHeight: 1, background: i < 2 ? "#E6F4EA" : "#F1F3F4", border: i < 2 ? "4px solid #34A853" : "2px solid #DADCE0" }}>
-                        {["🇮🇳", "🇮🇩", "🪔", "💀", "🌙"][i]}
+                        {["🇮🇳", "🇮🇩", "🪔", "🎆", "🌙", "🎄"][i] ?? "⭐"}
                       </div>
                     ))}
                   </div>
-                  <p className="small" style={{ fontSize: 24 }}>Including Diwali, Día de los Muertos, Ramadan and more</p>
+                  <p className="small" style={{ fontSize: 24 }}>Including Diwali, Día de los Muertos, Ramadan, Christmas and more</p>
                   <div>
                     <p className="label" style={{ color: "#188038", fontSize: 22, marginBottom: 8 }}>First two launches</p>
                     <p className="point-title" style={{ fontSize: 26 }}>India’s Independence Day · Aug. 15</p>
@@ -396,7 +396,7 @@ export const cultural: Deck = {
         "With our first two holidays chosen, my team designed a look for each one. We set the color palette and composition, so the images felt beautiful and celebratory: fireworks and confetti in each flag’s colors. We also worked with our localization team to understand the common concepts people connect with each holiday, like kipas, traditional fans, and frangipani flowers for Indonesia. Then every prompt and image went through checks I set up for legal, privacy, comms and cultural fit, to catch insensitive content and anything that might pose a risk.",
       content: (
         <>
-          <Head eyebrow="Prong 2 · Creating the holiday content">We designed a celebratory look for each holiday</Head>
+          <Head eyebrow="Prong 2 · Creating the holiday content">We designed a celebratory look for the Independence Days</Head>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 700px", gap: 80, flex: 1, minHeight: 0, alignItems: "center" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
               {[
