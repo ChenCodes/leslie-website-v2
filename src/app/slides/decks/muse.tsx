@@ -192,7 +192,7 @@ export const muse: Deck = {
     {
       id: "framework",
       notes:
-        "Those principles became our writing framework. It has the four parts that stayed most consistent: a header, a leading line, use cases in a set order, and one clear call to action, Try Muse. We drew from it to write different variations, and these four parts made up all of the promotional copy across the chat surfaces we needed to launch fast. For the leading line, we chose task delegation as the hero use case over personalization. The use cases were validated by past WhatsApp research on what users would want AI to do. Tracking prices was also a popular one, so we added it whenever we had the room. And for the call to action, we picked Try Muse from four options because it balanced simplicity and a clear action while bringing in the brand name.",
+        "Those principles became our writing framework. It has the four parts that stayed most consistent: a header, a leading line, use cases in a set order, and one clear call to action, Try Muse. We drew from it to write different variations, and these four parts made up all of the promotional copy across the chat surfaces we needed to launch fast. For the leading line, we chose task delegation as the hero use case over personalization, so this personal AI agent isn’t mistaken for a different product. The use cases were validated by past WhatsApp research on what users would want AI to do. Tracking prices was also a popular one, so we added it whenever we had the room. And for the call to action, we picked Try Muse from four options because it balanced simplicity and a clear action while bringing in the brand name.",
       content: (
         <>
           <Head eyebrow="The writing framework">Four consistent parts, many variations</Head>
@@ -201,7 +201,7 @@ export const muse: Deck = {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 40px" }}>
               {[
                 [1, "blue", "Header", "New: Meet Muse, your personal AI agent", "Locked brand descriptor + tested opener"],
-                [2, "green", "Leading line", "Hand off everyday tasks…", "Chosen as the hero use case over personalization"],
+                [2, "green", "Leading line", "Hand off everyday tasks…", "Chosen as the hero use case over personalization. So this personal AI agent isn’t mistaken for a different product."],
                 [3, "yellow", "Use cases, in order", "Email + calendar · booking reservations", "Validated by past WhatsApp research on what users would want AI to do. We added tracking prices, another popular use case, when there was room."],
                 [4, "red", "One clear CTA", "Try Muse", "Chosen from 4 options with content designers across Meta: simple, action-oriented and on brand"],
               ].map(([n, c, t, copy, why], i) => (
