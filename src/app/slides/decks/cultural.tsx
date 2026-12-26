@@ -337,7 +337,7 @@ export const cultural: Deck = {
       tone: "tint",
       notes: [
         "With the everyday working, we turned to holidays. First, where? Data science pointed us to **Brazil, India, Indonesia and Mexico**: most of our activity, but AI image use was declining.",
-        "Then, which holidays? Three teams gave us their lists: WhatsApp cultural marketing, Facebook’s cultural activations team, and localization. That became one calendar of **15 holidays**. And we started with two: India’s and Indonesia’s Independence Days.",
+        "Then, which holidays? Three teams shaped the list. WhatsApp’s holiday team shared past activations that did well, like stickers. Facebook’s cultural team, who feature holiday greetings in Feed, shared their insights. And our localization and translation partners, who are from these countries, gave us the holidays that matter most to them, from lived experience. That became one calendar of **15 holidays**. And we started with two: India’s and Indonesia’s Independence Days.",
       ],
       content: (
         <>
@@ -366,9 +366,9 @@ export const cultural: Deck = {
                 <p className="label rise" style={{ ...d(2), color: "#1967D2", height: 64 }}>2 · Which holidays to celebrate</p>
                 <div style={{ flex: 1, display: "grid", gridTemplateRows: "repeat(3, 1fr)", gap: 20 }}>
                   {[
-                    { n: "WhatsApp Cultural Marketing", c: "#FBBC04", ink: "#B06000", t: "Holidays we’d done before, endorsed by comms" },
-                    { n: "FB Cultural Activations", c: "#4285F4", ink: "#1967D2", t: "Their holiday list, also proven and endorsed" },
-                    { n: "Translation + Localization", c: "#9177C7", ink: "#6B4FA8", t: "Their own list of holidays" },
+                    { n: "WhatsApp holiday team", c: "#FBBC04", ink: "#B06000", t: "Past activations that did well, like stickers" },
+                    { n: "Facebook cultural team", c: "#4285F4", ink: "#1967D2", t: "Insights from holiday greetings in Feed" },
+                    { n: "Localization + translation", c: "#9177C7", ink: "#6B4FA8", t: "The holidays that matter most, from lived experience" },
                   ].map((q, i) => (
                     <div key={q.n} className="card rise" style={{ ...d(i + 2), padding: "20px 28px", borderLeft: `10px solid ${q.c}`, display: "flex", flexDirection: "column", justifyContent: "center" }}>
                       <p className="point-title" style={{ fontSize: 28, color: q.ink }}>{q.n}</p>
