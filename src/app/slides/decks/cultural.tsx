@@ -52,12 +52,12 @@ export const cultural: Deck = {
               <p className="big c-red" style={{ whiteSpace: "nowrap" }}>−4%</p>
               <div>
                 <p className="lede" style={{ color: "#202124", fontWeight: 600 }}>daily active prompting outside the US</p>
-                <p className="body">The number of AI image prompts we get a day, in early 2026</p>
+                <p className="body">Early 2026</p>
               </div>
             </div>
             <div className="points">
-              <Point i={2} Icon={ArrowDownRight} color="red" title="Lagging where we usually win">India and Indonesia, two of WhatsApp’s strongest markets.</Point>
-              <Point i={3} Icon={ScanSearch} color="yellow" title="Our suspect: the icebreakers">Where people first discover AI images, we showed only US-centric imagery, in one style.</Point>
+              <Point i={2} Icon={ArrowDownRight} color="red" title="Lagging where we usually win">India and Indonesia</Point>
+              <Point i={3} Icon={ScanSearch} color="yellow" title="Our suspect: the icebreakers">US-centric imagery, one style, on the first page people see</Point>
             </div>
           </div>
           <div>
@@ -77,15 +77,15 @@ export const cultural: Deck = {
       content: (
         <>
           <Head eyebrow="UX Research confirmed it" mb={20}>Our icebreakers weren’t landing outside the US</Head>
-          <p className="lede rise" style={d(1)}>UX Research study with 41 WhatsApp users in Brazil, India, Indonesia and Egypt</p>
+          <p className="lede rise" style={d(1)}>41 users · Brazil, India, Indonesia, Egypt</p>
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
               <div className="card rise" style={{ ...d(2), borderTop: "12px solid #EA4335" }}>
                 <p className="label" style={{ color: "#C5221F" }}>Why they weren’t sharing</p>
                 <div className="points" style={{ gap: 28, margin: "28px 0 32px" }}>
-                  <Point Icon={MessageCircleOff} color="red" title="Irrelevant to everyday chats">Not what they talk about with family and friends, so no reason to send it.</Point>
+                  <Point Icon={MessageCircleOff} color="red" title="Irrelevant to everyday chats">No reason to send it</Point>
                   <Point Icon={Palette} color="red" title="Stylistically off">
-                    The images felt:
+                    
                     <div className="chips" style={{ marginTop: 16 }}>
                       {["Too dark", "Aggressive", "Fake", "Too complex"].map((t) => <p key={t} className="chip chip-red" style={{ padding: "8px 18px", fontSize: 22 }}>{t}</p>)}
                     </div>
@@ -95,15 +95,15 @@ export const cultural: Deck = {
               <div className="card rise" style={{ ...d(3), borderTop: "12px solid #34A853" }}>
                 <p className="label" style={{ color: "#188038" }}>What they wanted instead</p>
                 <div className="points" style={{ gap: 28, margin: "28px 0 32px" }}>
-                  <Point Icon={Heart} color="green" title="Relatable, with real emotion">Human experiences they recognize from their own lives.</Point>
-                  <Point Icon={Palette} color="green" title="Playful, fresh styles">Cute, anime and lighthearted aesthetics scored well, especially in Indonesia.</Point>
+                  <Point Icon={Heart} color="green" title="Relatable, with real emotion" />
+                  <Point Icon={Palette} color="green" title="Playful, fresh styles">Cute and anime, especially in Indonesia</Point>
                 </div>
                 <div className="chips">
                   {["Happy people", "Celebrations", "Relatable moments"].map((t) => <p key={t} className="chip chip-green">{t}</p>)}
                 </div>
               </div>
             </div>
-            <p className="quote rise" style={{ ...d(4), marginTop: 44, fontSize: 34, borderColor: "#1967D2" }}>To win outside the US, we had to change the inventory itself.</p>
+            <p className="quote rise" style={{ ...d(4), marginTop: 44, fontSize: 34, borderColor: "#1967D2" }}>We had to change the images themselves.</p>
           </div>
         </>
       ),
@@ -122,16 +122,16 @@ export const cultural: Deck = {
               <div className="card rise" style={{ ...d(1), borderTop: "12px solid #EA4335" }}>
                 <p className="label" style={{ color: "#C5221F" }}>Our recurring UXR survey</p>
                 <p className="mid c-red" style={{ margin: "36px 0 28px", whiteSpace: "nowrap" }}>49% → 45%</p>
-                <p className="body">felt they needed AI features. People found less and less reason to create.</p>
+                <p className="body">felt they needed AI features</p>
               </div>
               <div className="card rise" style={{ ...d(2), borderTop: "12px solid #34A853" }}>
                 <p className="label" style={{ color: "#188038" }}>Central Meta data science</p>
                 <p className="point-title" style={{ fontSize: 38, margin: "32px 0 24px" }}>Usage <span className="c-green">spiked around holidays</span></p>
-                <p className="body">People sent each other Christmas cards and Happy Diwali greetings.</p>
+                <p className="body">Christmas cards, Diwali greetings</p>
               </div>
             </div>
             <div className="card flat rise" style={{ ...d(3), marginTop: 40, display: "flex", justifyContent: "space-between", gap: 40, alignItems: "center", borderColor: "#1967D2" }}>
-              <p className="point-title" style={{ fontSize: 34 }}>So we built on that behavior: seasonal holiday content</p>
+              <p className="point-title" style={{ fontSize: 34 }}>So: seasonal holiday content</p>
               <div className="chips" style={{ flexWrap: "nowrap" }}>
                 {["🎄 Christmas", "🪔 Diwali", "💀 Día de los Muertos"].map((t) => <p key={t} className="chip chip-blue">{t}</p>)}
               </div>
