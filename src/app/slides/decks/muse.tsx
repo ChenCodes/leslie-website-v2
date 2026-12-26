@@ -185,7 +185,7 @@ export const muse: Deck = {
               {[
                 ["1", "blue", "Top headlines opened with “Meet Muse”", "Name the product first", "Users were drawn to promotions with a clear name and branding."],
                 ["2", "green", "Specific descriptions got more taps with the same headline", "Name tasks and use cases", "Show what people can hand off."],
-                ["3", "red", "Aspirational headlines got the fewest taps", "Promise clear outcomes, not abstract feelings", "“Take things off your plate” was too vague."],
+                ["3", "red", "Aspirational headlines got the fewest taps", "Promise clear outcomes, not abstract feelings", "“Do less and breathe easy” lost to concrete outcomes and things you can do with Muse."],
               ].map(([n, c, finding, t, b], i) => (
                 <div key={n} className="rise" style={{ ...d(i + 1), display: "flex", flexDirection: "column", alignItems: "center" }}>
                   <div className="card flat" style={{ width: "100%", height: 236, padding: "28px 36px", borderColor: "#AECBFA" }}>
