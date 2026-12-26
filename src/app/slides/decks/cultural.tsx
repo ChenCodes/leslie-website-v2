@@ -22,7 +22,7 @@ export const cultural: Deck = {
           eyebrow="Case study · WhatsApp · AI images"
           title={<>Making GenAI expressions <span className="c-blue">truly global</span></>}
           lede="How we supercharged daily AI image prompting in global markets, with content people wanted to send."
-          chips={[["Founder, AI image model team", "blue"], ["India + Indonesia", "green"], ["~6× daily prompting", "yellow"]]}
+          chips={[["Founder, AI image model team", "blue"], ["Transformed icebreaker images", "green"], ["~6× daily prompting", "yellow"]]}
           art={
             <div style={{ position: "absolute", left: 1170, top: 190, width: 620, height: 700 }}>
               {[
