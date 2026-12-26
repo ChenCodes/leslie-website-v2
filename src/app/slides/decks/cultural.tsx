@@ -95,8 +95,8 @@ export const cultural: Deck = {
               <div className="card rise" style={{ ...d(3), borderTop: "12px solid #34A853" }}>
                 <p className="label" style={{ color: "#188038" }}>What they wanted instead</p>
                 <div className="points" style={{ gap: 28, margin: "28px 0 32px" }}>
-                  <Point Icon={Heart} color="green" title="Relatable, with real emotion" />
-                  <Point Icon={Palette} color="green" title="Playful, fresh styles">Cute and anime, especially in Indonesia</Point>
+                  <Point Icon={Heart} color="green" title="Everyday scenes and emotions">Moments from daily life, and feelings they’d send in group and 1:1 chats with friends and family</Point>
+                  <Point Icon={Palette} color="green" title="Cute, playful styles">Styles like anime did better across the board</Point>
                 </div>
                 <div className="chips">
                   {["Happy people", "Celebrations", "Relatable moments"].map((t) => <p key={t} className="chip chip-green">{t}</p>)}
