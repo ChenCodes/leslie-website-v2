@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowDownRight, ArrowRight, CalendarHeart, Check, Heart, Languages, LayoutGrid, MapPin, MessageCircleOff, Palette, PartyPopper, Pizza, ScanSearch, ShieldCheck } from "lucide-react";
 import { Fragment } from "react";
-import { Cover, d, Dots, Head, Img, InShort, Point, Stat, type Deck } from "../kit";
+import { Cover, d, Dots, Head, Img, Point, Stat, type Deck } from "../kit";
 import { CulturalCampaignsPreview } from "../../components/ThumbnailPreviews";
 
 const B = "/work/whatsapp-genai-cultural-campaigns";
@@ -36,33 +36,6 @@ export const cultural: Deck = {
             </div>
           }
         />
-      ),
-    },
-    {
-      id: "in-short",
-      tone: "statement",
-      notes: [
-        "Here’s the short version. AI use was slipping outside the US. So I created a **new AI art function** that helped grow daily prompting by **nearly six times**.",
-        "We went from this, on the left, to this, on the right. So let’s go back to where it started.",
-      ],
-      content: (
-        <InShort
-          art={
-            <>
-              <figure className="rise" style={d(2)}>
-                <Img src={`${B}/inspiration-grid-western-centric.png`} alt="Before: AI image ideas based on US pop culture" className="phone" style={{ width: 290, height: 625, opacity: 0.75, filter: "grayscale(0.6)" }} />
-                <p className="cap" style={{ color: "#E8F0FE" }}>Before</p>
-              </figure>
-              <ArrowRight size={56} color="#FDE293" aria-hidden />
-              <figure className="rise" style={d(3)}>
-                <Img src={`${B}/new-inventory-2.jpg`} alt="After: new AI image ideas like a smiling sun and a child’s birthday" className="phone" style={{ width: 290, height: 625 }} />
-                <p className="cap" style={{ color: "#FDE293" }}>After</p>
-              </figure>
-            </>
-          }
-        >
-          AI use was slipping outside the US. So I created a <span className="c-sun">new AI art function</span> that helped grow daily prompting by <span className="c-sun">nearly 6×</span>.
-        </InShort>
       ),
     },
     {
