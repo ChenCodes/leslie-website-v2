@@ -42,7 +42,7 @@ export const cultural: Deck = {
       id: "problem",
       notes: [
         "In early 2026, the number of AI image prompts we get a day was **down 4% outside the US**. Even India and Indonesia were lagging, and those are places WhatsApp usually wins.",
-        "So I looked at what people there were seeing. Red carpets. Superheroes. **US pop culture.** We were asking the world to make images that had little to do with their lives.",
+        "We had a suspect: **the icebreakers**. That page is where people first see what AI image creation is about, and it showed only US-centric imagery, all in one style.",
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 110, height: "100%", alignItems: "center" }}>
@@ -57,7 +57,7 @@ export const cultural: Deck = {
             </div>
             <div className="points">
               <Point i={2} Icon={ArrowDownRight} color="red" title="Lagging where we usually win">India and Indonesia, two of WhatsApp’s strongest markets.</Point>
-              <Point i={3} Icon={ScanSearch} color="yellow" title="Inspiration that didn’t translate">Our prompts leaned on US pop culture, like the Oscars and superheroes.</Point>
+              <Point i={3} Icon={ScanSearch} color="yellow" title="Our suspect: the icebreakers">Where people first discover AI images, we showed only US-centric imagery, in one style.</Point>
             </div>
           </div>
           <div>
@@ -71,12 +71,12 @@ export const cultural: Deck = {
       id: "research",
       tone: "tint",
       notes: [
-        "So we asked them. UX Research talked to 41 people in Brazil, India, Indonesia and Egypt, and they told us two things. The images were **irrelevant to their everyday chats**, and the **style felt off**: too dark, too aggressive, too fake.",
+        "UX Research **confirmed our suspicion**. In a study with 41 people in Brazil, India, Indonesia and Egypt, the icebreakers weren’t landing, for exactly those reasons. The images were **irrelevant to their everyday chats**, and the **style felt off**: too dark, too aggressive, too fake.",
         "What they wanted was warmth. Real emotion, playful styles, and in Indonesia especially, cute and anime. Promotion couldn’t fix that. **We had to change the images themselves.**",
       ],
       content: (
         <>
-          <Head eyebrow="What users told us" mb={20}>Our images didn’t fit the chats people were having</Head>
+          <Head eyebrow="UX Research confirmed it" mb={20}>Our icebreakers weren’t landing outside the US</Head>
           <p className="lede rise" style={d(1)}>UX Research study with 41 WhatsApp users in Brazil, India, Indonesia and Egypt</p>
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
@@ -111,8 +111,8 @@ export const cultural: Deck = {
     {
       id: "holiday-insight",
       notes: [
-        "But better images weren’t enough, because people also needed **a reason to create**. In our survey, the share who felt they needed AI features fell from 49% to 45%.",
-        "Then data science showed us when people do create: **holidays**. Image creation rose around every popular one, and holidays are the biggest motivator for new users. So there was our reason: Christmas, Diwali, Día de los Muertos.",
+        "Our recurring UXR survey showed a second problem: people found **less and less reason to create** AI images. The share who felt they needed AI features fell from 49% to 45%.",
+        "Then data science on Central Meta products spotted when people do create: **holidays**. Usage spiked as people sent each other Christmas cards and Happy Diwali greetings. So we set out to **build on that behavior**.",
       ],
       content: (
         <>
@@ -120,18 +120,18 @@ export const cultural: Deck = {
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
               <div className="card rise" style={{ ...d(1), borderTop: "12px solid #EA4335" }}>
-                <p className="label" style={{ color: "#C5221F" }}>Fewer people saw a need for AI</p>
+                <p className="label" style={{ color: "#C5221F" }}>Our recurring UXR survey</p>
                 <p className="mid c-red" style={{ margin: "36px 0 28px", whiteSpace: "nowrap" }}>49% → 45%</p>
-                <p className="body">felt they needed AI features, in a survey of about 1,000 WhatsApp users</p>
+                <p className="body">felt they needed AI features. People found less and less reason to create.</p>
               </div>
               <div className="card rise" style={{ ...d(2), borderTop: "12px solid #34A853" }}>
-                <p className="label" style={{ color: "#188038" }}>What data science found</p>
-                <p className="point-title" style={{ fontSize: 38, margin: "32px 0 24px" }}><span className="c-green">Holidays</span> are the biggest motivator for new users to try AI images</p>
-                <p className="body">Image creation rose globally around every popular holiday.</p>
+                <p className="label" style={{ color: "#188038" }}>Central Meta data science</p>
+                <p className="point-title" style={{ fontSize: 38, margin: "32px 0 24px" }}>Usage <span className="c-green">spiked around holidays</span></p>
+                <p className="body">People sent each other Christmas cards and Happy Diwali greetings.</p>
               </div>
             </div>
             <div className="card flat rise" style={{ ...d(3), marginTop: 40, display: "flex", justifyContent: "space-between", gap: 40, alignItems: "center", borderColor: "#1967D2" }}>
-              <p className="point-title" style={{ fontSize: 34 }}>The solution: seasonal holiday content</p>
+              <p className="point-title" style={{ fontSize: 34 }}>So we built on that behavior: seasonal holiday content</p>
               <div className="chips" style={{ flexWrap: "nowrap" }}>
                 {["🎄 Christmas", "🪔 Diwali", "💀 Día de los Muertos"].map((t) => <p key={t} className="chip chip-blue">{t}</p>)}
               </div>
