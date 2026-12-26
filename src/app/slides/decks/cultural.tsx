@@ -452,18 +452,18 @@ export const cultural: Deck = {
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 620px", gap: 90, paddingRight: 70, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="Prong 2 · A challenge mid-launch" mb={36}>New users might never find our holiday content</Head>
+            <Head eyebrow="Prong 2 · A challenge mid-launch" mb={36}>New users might miss our holiday content</Head>
             <div className="rise" style={{ ...d(1), borderLeft: "8px solid #EA4335", paddingLeft: 28, marginBottom: 32 }}>
               <p className="label" style={{ color: "#C5221F", marginBottom: 8 }}>What I noticed</p>
-              <p className="body">Digging into entry point clicks, I saw only <b className="c-ink">5% or fewer</b> tapped AI Images in the attachment tray. People who’d be interested could miss it.</p>
+              <p className="body">Only <b className="c-ink">≤5%</b> tapped AI Images in the attachment tray</p>
             </div>
             <div className="rise" style={{ ...d(2), borderLeft: "8px solid #34A853", paddingLeft: 28, marginBottom: 44 }}>
               <p className="label" style={{ color: "#188038", marginBottom: 8 }}>What we did</p>
-              <p className="body">With the motion design team, we turned the icon into an <b className="c-ink">animated flag</b> on each Independence Day. Tapping it opened the holiday icebreakers.</p>
+              <p className="body">An <b className="c-ink">animated flag</b> on the icon for each Independence Day</p>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
-              <Stat i={3} value="+20%" label="taps on the icon in India 🇮🇳" />
-              <Stat i={4} value="+25%" label="taps on the icon in Indonesia 🇮🇩" />
+              <Stat i={3} value="+20%" label="taps in India 🇮🇳" />
+              <Stat i={4} value="+25%" label="taps in Indonesia 🇮🇩" />
             </div>
           </div>
           <video className="shot rise" style={{ width: 620, height: "auto", ...d(2) }} src={`${B}/independence-day-flag-entry-point.mp4`} autoPlay muted loop playsInline aria-label="Tapping the flag in the attachment tray and creating an Independence Day image" />
@@ -504,21 +504,20 @@ export const cultural: Deck = {
       id: "impact",
       tone: "statement",
       notes: [
-        "So, everyday images plus holidays. Daily prompting went from 4 million to **22.9 million**. Nearly six times. Non-US daily users rose 70% in our first holiday month, and that 4% decline? It turned around.",
-        "We couldn’t isolate each launch, but we saw daily prompting jump every time one went live. And what I took away is this: **relevance beats reach.** Make something people want to send, and meet them in the moments they celebrate.",
+        "So, everyday images plus holidays. Daily prompting went from 4 million to **22.9 million**. Nearly six times. Non-US daily users rose 70% in our first holiday month.",
+        "We couldn’t isolate each launch, but we saw daily prompting jump every time one went live. What made it a winning strategy was **designing for global appeal**: inspiring people, meeting them where they are, and staying relevant to how they actually use it.",
       ],
       content: (
         <>
           <Dots />
           <p className="eyebrow rise" style={d(0)}>The impact of both prongs · Spring to mid-December 2026</p>
           <h2 className="head rise" style={{ ...d(0), marginBottom: 64 }}>Daily prompting grew nearly 6×</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr 1fr", gap: 64, marginBottom: 64 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 64, marginBottom: 64 }}>
             <Stat light i={1} value="4M→22.9M" label="daily AI image prompting on WhatsApp" />
             <Stat light i={2} value="+70%" label="non-US daily users in our first holiday month" />
-            <Stat light i={3} value="−4% → ↑" label="non-US daily active prompting (AI image prompts a day)" />
           </div>
           <p className="lede rise" style={{ ...d(4), paddingTop: 40, borderTop: "2px solid rgba(248,249,250,.3)", width: 1500 }}>
-            <b style={{ color: "#F8F9FA" }}>The lesson:</b> relevance beats reach. Make content people want to send, then meet them at the moments they celebrate.
+            <b style={{ color: "#F8F9FA" }}>What won:</b> designing for global appeal. Inspire people, meet them where they are, and stay relevant to how they actually chat.
           </p>
         </>
       ),
