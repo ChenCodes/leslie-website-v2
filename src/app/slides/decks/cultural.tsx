@@ -412,8 +412,8 @@ export const cultural: Deck = {
     {
       id: "prompts",
       notes: [
-        "For those two, we wanted people to feel **celebrated**. So my team designed the look, with fireworks and confetti in each flag’s colors.",
-        "But beautiful isn’t enough if it feels foreign. So localization helped us find what people truly connect with, like kipas fans and frangipani for Indonesia. And before anything launched, it went through the checks I set up for **legal, privacy, comms and cultural fit**.",
+        "Three things made these work. First, **styled by research**: we wrote the prompt language to match the aesthetic UXR said users wanted, and held the holiday images to that style.",
+        "Second, **culturally accurate**: localization and translation gave us symbols and concepts that resonate, like kipas fans and frangipani for Indonesia. Third, **safe to celebrate**: I set up legal, privacy and comms approvals to make sure no holiday had sensitive undertones, to flag risky content, and to check it against what’s happening in the world.",
       ],
       content: (
         <>
@@ -434,9 +434,9 @@ export const cultural: Deck = {
               ))}
             </div>
             <div className="points">
-              <Point i={3} Icon={Palette} color="blue" title="A beautiful, celebratory style">My team set the color palette and composition for each holiday.</Point>
-              <Point i={4} Icon={Languages} color="yellow" title="Concepts people recognize">We worked with localization to find common ways to illustrate each holiday.</Point>
-              <Point i={5} Icon={ShieldCheck} color="green" title="Reviewed before launch">I set up legal, privacy, comms and cultural fit checks to catch insensitive or risky content.</Point>
+              <Point i={3} Icon={Palette} color="blue" title="1 · Styled by research">Prompt language matched the styles UXR said users wanted</Point>
+              <Point i={4} Icon={Languages} color="yellow" title="2 · Culturally accurate">Localization chose resonant symbols and concepts</Point>
+              <Point i={5} Icon={ShieldCheck} color="green" title="3 · Safe to celebrate">Legal, privacy and comms checks for sensitive holidays, risky content and world events</Point>
             </div>
           </div>
         </>
