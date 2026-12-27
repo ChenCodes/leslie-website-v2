@@ -223,7 +223,7 @@ export const muse: Deck = {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 40px" }}>
               {[
                 [1, "blue", "Header", "New: Meet Muse, your personal AI agent", "Locked brand descriptor + tested opener"],
-                [2, "green", "Leading line", "Hand off everyday tasks…", "Chosen as the hero use case over personalization. So this personal AI agent isn’t mistaken for a different product."],
+                [2, "green", "Leading line", "Hand off everyday tasks…", "Tasks tied with customization in testing. A quick huddle with app partners made tasks the hero, to set Muse apart from Meta’s other AI."],
                 [3, "yellow", "Use cases, in order", "Email + calendar · booking reservations", "Validated by past WhatsApp research on what users would want AI to do. We added tracking prices, another popular use case, when there was room."],
                 [4, "red", "One clear CTA", "Try Muse", "Chosen from 4 options with content designers across Meta: simple, action-oriented and on brand"],
               ].map(([n, c, t, copy, why], i) => (
