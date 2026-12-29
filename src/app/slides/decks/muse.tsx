@@ -212,27 +212,27 @@ export const muse: Deck = {
     {
       id: "framework",
       notes: [
-        "Then I turned those principles into something we could write with, fast. **Four parts.** Say hello: “Meet Muse.” Say what it does: “Hand off everyday tasks.” Show how: email, calendar, reservations. Then ask: “Try Muse.”",
-        "Each part was a choice. We led with handing off tasks, not personalization, so Muse isn’t mistaken for a different product. The use cases came from past WhatsApp research. And “Try Muse” was simple, active and on brand.",
+        "Then I turned those principles into a **reusable template**: four slots we could plug and play on every touchpoint. Header: “Meet Muse.” Leading line: “Hand off everyday tasks.” Use cases: email, calendar, reservations. CTA: “Try Muse.”",
+        "Each slot maps to a principle. Name the product first. Lead with tasks, so Muse isn’t mistaken for Meta’s other AI. Show what it does, using use cases from past WhatsApp research. And one simple, on-brand CTA. Any team could fill it in and stay consistent.",
       ],
       content: (
         <>
-          <Head eyebrow="The writing framework">Four consistent parts, many variations</Head>
-          <p className="lede rise" style={{ ...d(1), width: 1560 }}>We drew from this framework to write <b style={{ color: "#202124" }}>all the promotional copy</b> across the chat surfaces we needed to launch fast.</p>
+          <Head eyebrow="The reusable template">One plug-and-play template for every touchpoint</Head>
+          <p className="lede rise" style={{ ...d(1), width: 1560 }}>Four slots built on our principles. Fill them in, and <b style={{ color: "#202124" }}>any surface gets on-brand copy, fast</b>.</p>
           <div className="fill">
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 40px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 40px", marginTop: 40 }}>
               {[
-                [1, "blue", "Header", "New: Meet Muse, your personal AI agent", "Locked brand descriptor + tested opener"],
-                [2, "green", "Leading line", "Hand off everyday tasks…", "Tasks tied with customization in testing. A quick huddle with app partners made tasks the hero, to set Muse apart from Meta’s other AI."],
-                [3, "yellow", "Use cases, in order", "Email + calendar · booking reservations", "Validated by past WhatsApp research on what users would want AI to do. We added tracking prices, another popular use case, when there was room."],
-                [4, "red", "One clear CTA", "Try Muse", "Chosen from 4 options with content designers across Meta: simple, action-oriented and on brand"],
+                [1, "blue", "Header · name the product", "New: Meet Muse, your personal AI agent", "Locked name + descriptor, every time"],
+                [2, "green", "Leading line · lead with tasks", "Hand off everyday tasks…", "The hero task that sets Muse apart from Meta’s other AI"],
+                [3, "yellow", "Use cases · show what it does", "Email + calendar · booking reservations", "Top use cases from research, in order. Add more when there’s room."],
+                [4, "red", "CTA · one clear action", "Try Muse", "Simple, active and on brand"],
               ].map(([n, c, t, copy, why], i) => (
-                <div key={n as number} className="card rise" style={{ ...d(i + 1), display: "flex", gap: 24 }}>
+                <div key={n as number} className="card rise" style={{ ...d(i + 1), display: "flex", gap: 28, padding: "38px 40px 42px" }}>
                   <p className={`step s-${c}`}>{n}</p>
                   <div>
-                    <p className="label" style={{ marginBottom: 8 }}>{t}</p>
-                    <p className="point-title" style={{ fontSize: 32 }}>{copy}</p>
-                    <p className="small">{why}</p>
+                    <p className="label" style={{ marginBottom: 12, fontSize: 22 }}>{t}</p>
+                    <p className="point-title" style={{ fontSize: 36, marginBottom: 8 }}>{copy}</p>
+                    <p className="small" style={{ fontSize: 26 }}>{why}</p>
                   </div>
                 </div>
               ))}
