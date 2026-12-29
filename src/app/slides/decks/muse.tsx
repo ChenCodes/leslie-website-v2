@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowDown, CalendarClock, Database, Eye, KeyRound, Lock, Megaphone, Newspaper, NotebookPen, Users } from "lucide-react";
+import { CalendarClock, Database, Eye, Megaphone, Newspaper, NotebookPen, Users } from "lucide-react";
 import { CardPoint, Cover, d, Dots, Head, Img, Point, Step, type Deck } from "../kit";
 import { MusePreview } from "../../components/ThumbnailPreviews";
 
@@ -170,40 +170,70 @@ export const muse: Deck = {
       ),
     },
     {
-      id: "principles",
+      id: "insights",
       tone: "tint",
       notes: [
-        "That gave me three principles. **Name the product first**, because “Meet Muse” won. **Name the tasks**, because specific beat general. And **promise clear outcomes**, because “take things off your plate” sounds nice, but it doesn’t tell you anything.",
+        "Here’s what the top three told me. **All three opened with “Meet Muse.”** People tapped when they knew exactly what it was.",
+        "With the same headline, **specific tasks beat everyday ones**, 59 to 51. And the abstract promises, like “Your life, handled,” all came last.",
+      ],
+      content: (
+        <>
+          <Head eyebrow="What the data showed" mb={28}>The top 3 headlines had a lot in common</Head>
+          <div className="fill" style={{ gap: 32 }}>
+            <div className="card rise" style={{ ...d(1), padding: "30px 44px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 18 }}>
+                <p className="label">Top 3 · taps per 10,000 people</p>
+                <p className="label">Facebook feed · 734K people</p>
+              </div>
+              {test.slice(0, 3).map((r, i) => (
+                <div key={i} style={{ display: "grid", gridTemplateColumns: "640px 1fr 70px", gap: 28, alignItems: "center", marginBottom: i < 2 ? 16 : 0 }}>
+                  <p style={{ fontSize: 26, fontWeight: 600, color: "#202124" }}>“{r.t}”<span className="small" style={{ display: "block", fontSize: 23, fontWeight: 400 }}><b className="c-ink">{r.a.split(": ")[0]}:</b> {r.a.split(": ")[1]}</span></p>
+                  <div className="bar"><div className="bar-fill sd-grow" style={{ width: `${(r.v / 60) * 100}%`, background: r.tier === 1 ? "#34A853" : "#81C995", ...d(i) }} /></div>
+                  <p style={{ fontSize: 28, fontWeight: 700, color: "#188038" }}>{r.v}</p>
+                </div>
+              ))}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32 }}>
+              {[
+                ["blue", "All three opened with “Meet Muse”", "People tapped when they knew exactly what it was."],
+                ["green", "Specific tasks beat everyday ones", "59 vs. 51, with the same headline."],
+                ["red", "Abstract promises came last", "“Your life, handled” and the like trailed at 29 to 47."],
+              ].map(([c, t, b], i) => (
+                <div key={t} className="card rise" style={{ ...d(i + 3), padding: "30px 36px", borderTop: `8px solid ${c === "blue" ? "#1A73E8" : c === "green" ? "#188038" : "#D93025"}` }}>
+                  <p className={`c-${c}`} style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.25, marginBottom: 10 }}>{t}</p>
+                  <p className="small">{b}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "principles",
+      notes: [
+        "That gave me three principles. **Name the product first**, because “Meet Muse” won. **Name the tasks**, because specific beat general. And **show what Muse does**, because “take things off your plate” sounds nice, but it doesn’t tell you anything.",
         "In other words, **say what people will get, not how they’ll feel.**",
       ],
       content: (
         <>
-          <Head eyebrow="From data to content principles">Three content principles from the data</Head>
+          <Head eyebrow="From data to content principles">Three content principles</Head>
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 36 }}>
               {[
-                ["1", "blue", "Top headlines opened with “Meet Muse”", "Name the product first", "Users were drawn to promotions with a clear name and branding."],
-                ["2", "green", "Specific descriptions got more taps with the same headline", "Name tasks and use cases", "Show what people can hand off."],
-                ["3", "red", "Lofty, abstract promises got the fewest taps", "Show what Muse does, not how it feels", "Users wanted Muse’s capabilities, not “Do less and breathe easy.”"],
-              ].map(([n, c, finding, t, b], i) => (
-                <div key={n} className="rise" style={{ ...d(i + 1), display: "flex", flexDirection: "column", alignItems: "center" }}>
-                  <div className="card flat" style={{ width: "100%", height: 236, padding: "28px 36px", borderColor: "#AECBFA" }}>
-                    <p className="label">What the data showed</p>
-                    <p className={`c-${c}`} style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.25 }}>{finding}</p>
-                  </div>
-                  <ArrowDown size={40} color="#5F6368" style={{ margin: "16px 0" }} aria-hidden />
-                  <div className="card" style={{ width: "100%", flex: 1, display: "flex", gap: 22 }}>
-                    <p className={`step s-${c}`}>{n}</p>
-                    <div>
-                      <p className="label">Principle</p>
-                      <p className="point-title" style={{ fontSize: 32 }}>{t}</p>
-                      <p className="small">{b}</p>
-                    </div>
-                  </div>
+                ["1", "blue", "Name the product first", "Users were drawn to promotions with a clear name and branding."],
+                ["2", "green", "Name tasks and use cases", "Show what people can hand off."],
+                ["3", "red", "Show what Muse does, not how it feels", "Users wanted Muse’s capabilities, not “Do less and breathe easy.”"],
+              ].map(([n, c, t, b], i) => (
+                <div key={n} className="card rise" style={{ ...d(i + 1), padding: "44px 40px 48px" }}>
+                  <p className={`step s-${c}`} style={{ marginBottom: 24 }}>{n}</p>
+                  <p className="label">Principle</p>
+                  <p className="point-title" style={{ fontSize: 40, marginBottom: 12 }}>{t}</p>
+                  <p className="small" style={{ fontSize: 26 }}>{b}</p>
                 </div>
               ))}
             </div>
-            <p className="quote rise" style={{ ...d(4), marginTop: 36, fontSize: 32 }}>Say what people will get, not how they’ll feel.</p>
+            <p className="quote rise" style={{ ...d(4), marginTop: 48, fontSize: 34 }}>Say what people will get, not how they’ll feel.</p>
           </div>
         </>
       ),
@@ -331,29 +361,6 @@ export const muse: Deck = {
             </div>
           </div>
         </>
-      ),
-    },
-    {
-      id: "privacy",
-      tone: "tint",
-      notes: [
-        "But getting people curious is only half of it. **They also have to trust you.** And privacy worries could have stopped people from ever using Muse on WhatsApp.",
-        "So the first time someone connected their Muse account, we showed them this. Can Muse read my chats? What does Meta receive? Is my agent safe? **We answered each fear right at the moment they decide**, and I aligned every line with WhatsApp and Muse legal and marketing teams.",
-      ],
-      content: (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 110, height: "100%", alignItems: "center" }}>
-          <div>
-            <Head eyebrow="Trust-first onboarding">Answering privacy fears where people decide</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 36 }}>We answered <b style={{ color: "#202124" }}>privacy fears</b> the first time people connected Muse.</p>
-            <div className="points" style={{ gap: 30 }}>
-              <Point i={1} Icon={Lock} color="green" title="“Can Muse read my chats?”"><p className="quote" style={{ borderColor: "#34A853", fontSize: 24 }}>Yuki can’t see your other WhatsApp chats or contacts unless you’ve taken action to share them.</p></Point>
-              <Point i={2} Icon={Eye} color="blue" title="“What does Meta receive?”">Account, subscription, device and chat activity, named upfront with a Learn more link.</Point>
-              <Point i={3} Icon={KeyRound} color="yellow" title="“Is my agent safe?”">A footnote warns not to share the Connect link, so no one can take over your Muse.</Point>
-            </div>
-            <p className="small rise" style={{ ...d(4), marginTop: 30 }}>Aligned every line with WhatsApp and Muse legal and marketing teams.</p>
-          </div>
-          <Img src={`${B}/connect-existing-muse-sheet.jpg`} alt="Connect Yuki to WhatsApp sheet with privacy sections and a Connect button" className="phone rise" style={{ width: 400, height: 800, ...d(2) }} />
-        </div>
       ),
     },
     {
