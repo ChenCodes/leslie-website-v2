@@ -181,6 +181,7 @@ export const cultural: Deck = {
       content: (
         <>
           <Head eyebrow="Prong 1 · A new everyday inventory" mb={32}>We created ~50 new images people would want to send</Head>
+          <div className="fill">
           <div className="rise" style={{ ...d(1), display: "grid", gridTemplateColumns: "1fr 44px 1.25fr 44px 1fr", gap: 20, alignItems: "center" }}>
             {[
               { l: "Who made it", c: "#5F6368", t: "Our in-house illustrators", x: "They’d done iconography, brand and marketing illustration" },
@@ -203,21 +204,6 @@ export const cultural: Deck = {
               </div>,
             ])}
           </div>
-          <div className="fill">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32 }}>
-              {[
-                { Icon: Heart, color: "red" as const, name: "Human emotions", why: "To react to what just happened in the chat", tiles: ["emo-cozy-hug", "emo-surprised-bunny"] },
-                { Icon: PartyPopper, color: "yellow" as const, name: "Special moments", why: "To mark birthdays, parties and greetings with friends and family", tiles: ["childs-birthday", "confetti-presents"] },
-                { Icon: Pizza, color: "green" as const, name: "Everyday delight", why: "Food and home, so it feels part of daily life", tiles: ["pizza", "picnic"] },
-              ].map((c, i) => (
-                <div key={c.name} className="card rise" style={{ ...d(i + 2), padding: 28, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                  <Point Icon={c.Icon} color={c.color} title={c.name}>{c.why}</Point>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 24 }}>
-                    {c.tiles.map((t) => <Img key={t} src={`${B}/tile-${t}.jpg`} alt="" className="tile" style={{ width: "100%", height: 200 }} />)}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </>
       ),
