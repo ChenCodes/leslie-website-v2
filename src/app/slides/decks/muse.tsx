@@ -115,10 +115,10 @@ export const muse: Deck = {
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The challenge" mb={44}>Our only reference wasn’t built to sell</Head>
+            <Head eyebrow="The challenge" mb={44}>Their page informed. Ours had to sell.</Head>
             <div className="points">
-              <Step i={2} n={1} color="blue" title="Explanatory, not persuasive"><p className="small">It explained what Muse does, but didn’t try to hook people. We needed to.</p></Step>
-              <Step i={3} n={2} color="red" title="We had far less space"><p className="small">They had a full page. We had a small banner, so every word had to work harder.</p></Step>
+              <Step i={2} n={1} color="blue" title="Their page: written to inform"><p className="small">New users had already signed up, so it just explained what Muse does.</p></Step>
+              <Step i={3} n={2} color="green" title="Our banner: written to hook"><p className="small">With seconds and a few words, we had to grab people and say only what mattered.</p></Step>
             </div>
           </div>
           <figure className="rise" style={d(1)}>
