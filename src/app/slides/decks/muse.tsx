@@ -108,21 +108,22 @@ export const muse: Deck = {
       id: "space",
       tone: "tint",
       notes: [
-        "What I did have was this. The Muse team shared their education screen as a reference, but it could only take us so far.",
-        "They had a **whole bottom sheet**. We had far less space, so every word had to earn its place with a WhatsApp audience. And their screen **had no hook**, because it didn’t need one. Those people had already decided to sign up. Ours hadn’t, and we had a couple of seconds to stop them. **We needed our own hook.**",
+        "All we had from the Muse team was this: their **user education page**. It listed Muse’s main use cases, but it was written to **inform, not to sell**.",
+        "That made sense for them. Their users had already decided to sign up, so the page **didn’t need a hook**. Ours hadn’t decided, so we did.",
+        "And they had **a full page**. We had a small banner and a couple of seconds, so we had to be far more selective with every word.",
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The challenge" mb={28}>The Muse app’s education screen could only take us so far</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 44 }}>The Muse team gave us a reference for selling Muse in WhatsApp, but it had two problems.</p>
+            <Head eyebrow="The challenge" mb={28}>All we had was the Muse app’s user education page</Head>
+            <p className="body rise" style={{ ...d(1), marginBottom: 44 }}>It listed Muse’s main use cases, but it was written to inform, not to sell.</p>
             <div className="points">
-              <Step i={2} n={1} color="blue" title="We had far less space"><p className="small">We had to be selective with our words and ensure they resonated with a WhatsApp audience.</p></Step>
-              <Step i={3} n={2} color="red" title="It had no hook"><p className="small">Their users had already decided to sign up. We had seconds to make people stop and read.</p></Step>
+              <Step i={2} n={1} color="blue" title="Explanatory, not persuasive"><p className="small">It explained what Muse does, but didn’t try to hook people. We needed to.</p></Step>
+              <Step i={3} n={2} color="red" title="We had far less space"><p className="small">They had a full page. We had a small banner, so every word had to work harder.</p></Step>
             </div>
           </div>
           <figure className="rise" style={d(1)}>
-            <p className="label" style={{ textAlign: "center", marginBottom: 16 }}>Their education screen</p>
+            <p className="label" style={{ textAlign: "center", marginBottom: 16 }}>Their education page</p>
             <div style={{ position: "relative" }}>
               <Img src={`${B}/central-signup-education.jpg`} alt="Muse app education screen titled A few things to know, filled with education, terms and privacy information" className="phone" style={{ width: 350, height: 778 }} />
               <div className="pop" style={{ ...d(4), position: "absolute", left: "10%", top: "19.8%", width: "80%", height: "5.6%", border: "4px dashed #EA4335", borderRadius: 12, boxSizing: "border-box" }} />
