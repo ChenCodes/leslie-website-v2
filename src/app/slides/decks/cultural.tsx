@@ -174,36 +174,37 @@ export const cultural: Deck = {
       id: "team",
       tone: "tint",
       notes: [
-        "We needed a whole new inventory, and **no team owned it. So I built one.**",
-        "Our illustrators were making icons, brand and marketing art. I convinced them to become an AI art studio. I set them up on internal playgrounds, taught them how to structure a prompt, and set the goals.",
-        "Together, they made about **50 new images**, all around what people said they’d share: human emotions, special moments and everyday delight.",
+        "We needed a whole new image inventory, but WhatsApp had **no AI art team, and no headcount to hire one. So I built it.**",
+        "Our in-house illustrators were making icons, brand and marketing art. I pitched them on becoming an AI art team, set them up on internal playgrounds, taught them how to structure a prompt, and set the goals.",
+        "That became **WhatsApp’s first AI art team**. Together, they made about **50 new images** people would want to send.",
       ],
       content: (
         <>
-          <Head eyebrow="Prong 1 · A new everyday inventory" mb={32}>We created ~50 new images people would want to send</Head>
+          <Head eyebrow="Prong 1 · Building the team" mb={32}>I built WhatsApp’s first AI art team, with no headcount</Head>
           <div className="fill">
-          <div className="rise" style={{ ...d(1), display: "grid", gridTemplateColumns: "1fr 44px 1.25fr 44px 1fr", gap: 20, alignItems: "center" }}>
-            {[
-              { l: "Who made it", c: "#5F6368", t: "Our in-house illustrators", x: "They’d done iconography, brand and marketing illustration" },
-              { l: "How I led them", c: "#1967D2", t: "", x: "", list: ["Set them up on internal playgrounds", "Taught them prompting structures", "Set the goals"] },
-              { l: "What they became", c: "#188038", t: "Our first AI art studio", x: "Creating across three categories users said they’d share" },
-            ].flatMap((b, i) => [
-              ...(i ? [<ArrowRight key={`a${b.l}`} size={44} color="#5F6368" aria-hidden />] : []),
-              <div key={b.l} className="card" style={{ padding: "24px 28px", height: "100%", borderTop: `8px solid ${b.c}` }}>
-                <p className="label" style={{ color: b.c }}>{b.l}</p>
-                {b.list ? (
-                  b.list.map((t) => (
-                    <p key={t} style={{ display: "flex", gap: 12, alignItems: "center", fontSize: 26, fontWeight: 600, lineHeight: 1.45 }}><Check size={24} color={b.c} strokeWidth={3} aria-hidden />{t}</p>
-                  ))
-                ) : (
-                  <>
-                    <p className="point-title">{b.t}</p>
-                    <p className="small">{b.x}</p>
-                  </>
-                )}
-              </div>,
-            ])}
-          </div>
+            <div className="rise" style={{ ...d(1), display: "grid", gridTemplateColumns: "1fr 56px 1.2fr 56px 1fr", gap: 20, alignItems: "stretch" }}>
+              {[
+                { l: "The gap", c: "#C5221F", t: "No AI art team, no headcount", x: "Our illustrators made icons, brand and marketing art. No one owned AI images." },
+                { l: "How I built it", c: "#1967D2", list: ["Pitched illustrators on AI art", "Set them up on internal playgrounds", "Taught them prompting structures", "Set the goals"] },
+                { l: "The result", c: "#188038", big: "~50", t: "new images people would want to send", x: "Made by WhatsApp’s first AI art team" },
+              ].flatMap((b, i) => [
+                ...(i ? [<div key={`a${b.l}`} style={{ display: "grid", placeItems: "center" }}><ArrowRight size={52} color="#5F6368" aria-hidden /></div>] : []),
+                <div key={b.l} className="card" style={{ padding: "40px 40px 44px", borderTop: `10px solid ${b.c}`, display: "flex", flexDirection: "column", justifyContent: "flex-start", gap: 14 }}>
+                  <p className="label" style={{ color: b.c, fontSize: 22, marginBottom: 6 }}>{b.l}</p>
+                  {b.list ? (
+                    b.list.map((t) => (
+                      <p key={t} style={{ display: "flex", gap: 14, alignItems: "flex-start", fontSize: 32, fontWeight: 600, lineHeight: 1.3, margin: "6px 0" }}><Check size={32} color={b.c} strokeWidth={3} aria-hidden style={{ flex: "none", marginTop: 3 }} />{t}</p>
+                    ))
+                  ) : (
+                    <>
+                      {b.big && <p style={{ fontSize: 120, fontWeight: 700, lineHeight: 1, color: b.c, margin: 0 }}>{b.big}</p>}
+                      <p style={{ fontSize: 40, fontWeight: 600, lineHeight: 1.2, margin: 0 }}>{b.t}</p>
+                      <p style={{ fontSize: 28, lineHeight: 1.4, color: "#5F6368", margin: 0 }}>{b.x}</p>
+                    </>
+                  )}
+                </div>,
+              ])}
+            </div>
           </div>
         </>
       ),
@@ -216,7 +217,7 @@ export const cultural: Deck = {
       ],
       content: (
         <>
-          <Head eyebrow="Prong 1 · The working prompts" mb={28}>What the AI art studio created</Head>
+          <Head eyebrow="Prong 1 · The working prompts" mb={28}>What the AI art team created</Head>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", columnGap: 20, rowGap: 32 }}>
             {[
               {
