@@ -212,7 +212,7 @@ export const muse: Deck = {
     {
       id: "principles",
       notes: [
-        "That gave me three principles. **Name the product first**, because “Meet Muse” won. **Name the tasks**, because specific beat general. And **show what Muse does**, because “take things off your plate” sounds nice, but it doesn’t tell you anything.",
+        "That gave me three principles. **Name the product first**, because “Meet Muse” won. **Name the tasks**, because specific beat general. And **inform, don’t appeal to emotion**, because “take things off your plate” sounds nice, but it doesn’t tell you anything.",
         "In other words, **say what people will get, not how they’ll feel.**",
       ],
       content: (
@@ -223,7 +223,7 @@ export const muse: Deck = {
               {[
                 ["1", "blue", "Name the product first", "Users were drawn to promotions with a clear name and branding."],
                 ["2", "green", "Name tasks and use cases", "Show what people can hand off."],
-                ["3", "red", "Show what Muse does, not how it feels", "Users wanted Muse’s capabilities, not “Do less and breathe easy.”"],
+                ["3", "red", "Inform, don’t appeal to emotion", "Users wanted information, not lofty, abstract promises."],
               ].map(([n, c, t, b], i) => (
                 <div key={n} className="card rise" style={{ ...d(i + 1), padding: "44px 40px 48px" }}>
                   <p className={`step s-${c}`} style={{ marginBottom: 24 }}>{n}</p>
