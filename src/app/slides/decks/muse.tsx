@@ -178,7 +178,7 @@ export const muse: Deck = {
       ],
       content: (
         <>
-          <Head eyebrow="What the data showed" mb={28}>The top 3 headlines had a lot in common</Head>
+          <Head eyebrow="The Facebook test" mb={28}>What the top 3 variants showed</Head>
           <div className="fill" style={{ gap: 32 }}>
             <div className="card rise" style={{ ...d(1), padding: "30px 44px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 18 }}>
@@ -195,13 +195,14 @@ export const muse: Deck = {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32 }}>
               {[
-                ["blue", "All three opened with “Meet Muse”", "People tapped when they knew exactly what it was."],
-                ["green", "Specific tasks beat everyday ones", "59 vs. 51, with the same headline."],
-                ["red", "Abstract promises came last", "“Your life, handled” and the like trailed at 29 to 47."],
+                ["blue", "Top headlines opened with “Meet Muse”", ""],
+                ["green", "Specific descriptions got more taps with the same headline", ""],
+                ["red", "Lofty, abstract promises got the fewest taps", ""],
               ].map(([c, t, b], i) => (
                 <div key={t} className="card rise" style={{ ...d(i + 3), padding: "30px 36px", borderTop: `8px solid ${c === "blue" ? "#1A73E8" : c === "green" ? "#188038" : "#D93025"}` }}>
-                  <p className={`c-${c}`} style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.25, marginBottom: 10 }}>{t}</p>
-                  <p className="small">{b}</p>
+                  <p className="label" style={{ marginBottom: 10 }}>What the data showed</p>
+                  <p className={`c-${c}`} style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.25 }}>{t}</p>
+                  {b && <p className="small">{b}</p>}
                 </div>
               ))}
             </div>
