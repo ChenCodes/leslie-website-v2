@@ -185,7 +185,7 @@ export const muse: Deck = {
               {[
                 ["1", "blue", "Top headlines opened with “Meet Muse”", "Name the product first", "Users were drawn to promotions with a clear name and branding."],
                 ["2", "green", "Specific descriptions got more taps with the same headline", "Name tasks and use cases", "Show what people can hand off."],
-                ["3", "red", "Aspirational headlines got the fewest taps", "Promise clear outcomes, not abstract feelings", "“Do less and breathe easy” lost to concrete outcomes and things you can do with Muse."],
+                ["3", "red", "Lofty, abstract promises got the fewest taps", "Show what Muse does, not how it feels", "Users wanted Muse’s capabilities, not “Do less and breathe easy.”"],
               ].map(([n, c, finding, t, b], i) => (
                 <div key={n} className="rise" style={{ ...d(i + 1), display: "flex", flexDirection: "column", alignItems: "center" }}>
                   <div className="card flat" style={{ width: "100%", height: 236, padding: "28px 36px", borderColor: "#AECBFA" }}>
@@ -339,7 +339,7 @@ export const muse: Deck = {
       tone: "tint",
       notes: [
         "But getting people curious is only half of it. **They also have to trust you.** And privacy worries could have stopped people from ever using Muse on WhatsApp.",
-        "So the first time someone connected their Muse account, we showed them this. Can Muse read my chats? What does Meta receive? Is my agent safe? **We answered each fear right at the moment they decide**, and I aligned every line with Muse legal, marketing and WhatsApp.",
+        "So the first time someone connected their Muse account, we showed them this. Can Muse read my chats? What does Meta receive? Is my agent safe? **We answered each fear right at the moment they decide**, and I aligned every line with WhatsApp and Muse legal and marketing teams.",
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 110, height: "100%", alignItems: "center" }}>
@@ -351,7 +351,7 @@ export const muse: Deck = {
               <Point i={2} Icon={Eye} color="blue" title="“What does Meta receive?”">Account, subscription, device and chat activity, named upfront with a Learn more link.</Point>
               <Point i={3} Icon={KeyRound} color="yellow" title="“Is my agent safe?”">A footnote warns not to share the Connect link, so no one can take over your Muse.</Point>
             </div>
-            <p className="small rise" style={{ ...d(4), marginTop: 30 }}>Aligned with Muse legal, marketing and WhatsApp on every line.</p>
+            <p className="small rise" style={{ ...d(4), marginTop: 30 }}>Aligned every line with WhatsApp and Muse legal and marketing teams.</p>
           </div>
           <Img src={`${B}/connect-existing-muse-sheet.jpg`} alt="Connect Yuki to WhatsApp sheet with privacy sections and a Connect button" className="phone rise" style={{ width: 400, height: 800, ...d(2) }} />
         </div>

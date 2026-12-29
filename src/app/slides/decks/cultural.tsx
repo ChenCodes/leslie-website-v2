@@ -433,24 +433,25 @@ export const cultural: Deck = {
       id: "flag",
       tone: "tint",
       notes: [
-        "Then, mid-launch, I noticed a problem. In the attachment tray, only **5% or fewer** were tapping AI Images. We’d made something people would love, and they might never find it.",
-        "So with the motion design team, we turned that icon into an **animated flag** on each Independence Day. Taps jumped **20% in India and 25% in Indonesia**.",
+        "Then, mid-launch, I noticed a problem. Globally, when people opened the chat menu, only **5% or fewer** tapped the AI image entry point. Marginal users might never find what we’d made.",
+        "So with the motion design team, we turned that icon into an **animated flag** on each Independence Day. After it launched, click-through to AI images went up **20% in India and 25% in Indonesia**.",
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 620px", gap: 90, paddingRight: 70, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="Prong 2 · A challenge mid-launch" mb={36}>New users might miss our holiday content</Head>
+            <Head eyebrow="Prong 2 · A challenge mid-launch" mb={36}>Marginal users may miss our content</Head>
             <div className="rise" style={{ ...d(1), borderLeft: "8px solid #EA4335", paddingLeft: 28, marginBottom: 32 }}>
               <p className="label" style={{ color: "#C5221F", marginBottom: 8 }}>What I noticed</p>
-              <p className="body">Only <b className="c-ink">≤5%</b> tapped AI Images in the attachment tray</p>
+              <p className="body">Globally, only <b className="c-ink">≤5%</b> of people who opened the chat menu tapped the AI image entry point</p>
             </div>
             <div className="rise" style={{ ...d(2), borderLeft: "8px solid #34A853", paddingLeft: 28, marginBottom: 44 }}>
               <p className="label" style={{ color: "#188038", marginBottom: 8 }}>What we did</p>
-              <p className="body">An <b className="c-ink">animated flag</b> on the icon for each Independence Day</p>
+              <p className="body">An <b className="c-ink">animated flag</b> on that entry point for each Independence Day</p>
             </div>
+            <p className="label rise" style={{ ...d(3), color: "#1967D2", marginBottom: 4 }}>After the flag launched</p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
-              <Stat i={3} value="+20%" label="taps in India 🇮🇳" />
-              <Stat i={4} value="+25%" label="taps in Indonesia 🇮🇩" />
+              <Stat i={3} value="+20%" label="click-through in India 🇮🇳" />
+              <Stat i={4} value="+25%" label="click-through in Indonesia 🇮🇩" />
             </div>
           </div>
           <video className="shot rise" style={{ width: 620, height: "auto", ...d(2) }} src={`${B}/independence-day-flag-entry-point.mp4`} autoPlay muted loop playsInline aria-label="Tapping the flag in the attachment tray and creating an Independence Day image" />
