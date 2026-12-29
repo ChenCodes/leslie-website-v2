@@ -115,8 +115,7 @@ export const muse: Deck = {
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The challenge" mb={28}>Our only reference wasn’t built to sell</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 44 }}>The Muse app’s user education page listed the main use cases, but it was written to inform.</p>
+            <Head eyebrow="The challenge" mb={44}>Our only reference wasn’t built to sell</Head>
             <div className="points">
               <Step i={2} n={1} color="blue" title="Explanatory, not persuasive"><p className="small">It explained what Muse does, but didn’t try to hook people. We needed to.</p></Step>
               <Step i={3} n={2} color="red" title="We had far less space"><p className="small">They had a full page. We had a small banner, so every word had to work harder.</p></Step>
@@ -151,8 +150,7 @@ export const muse: Deck = {
       ],
       content: (
         <>
-          <Head eyebrow="What I did with no time or research" mb={20}>I anchored our content in a Facebook test</Head>
-          <p className="lede rise" style={d(1)}>A Facebook team had tested content variants earlier in the year, so I had <b className="c-ink">some data</b> to start from.</p>
+          <Head eyebrow="What I did with no time or research" mb={28}>I anchored our content in a Facebook test</Head>
           <div className="fill">
             <div className="card rise" style={{ ...d(1), marginTop: 24, padding: "28px 44px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 18 }}>
@@ -219,7 +217,7 @@ export const muse: Deck = {
       content: (
         <>
           <Head eyebrow="The reusable template">One plug-and-play template for every touchpoint</Head>
-          <p className="lede rise" style={{ ...d(1), width: 1560 }}>Four slots built on our principles. Fill them in, and <b style={{ color: "#202124" }}>any surface gets on-brand copy, fast</b>.</p>
+          <p className="lede rise" style={{ ...d(1), width: 1560 }}>Four slots, built on our principles, for <b style={{ color: "#202124" }}>on-brand copy on any surface</b>.</p>
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 40px", marginTop: 40 }}>
               {[
@@ -346,7 +344,7 @@ export const muse: Deck = {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 110, height: "100%", alignItems: "center" }}>
           <div>
             <Head eyebrow="Trust-first onboarding">Answering privacy fears where people decide</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 36 }}>To keep privacy concerns from becoming a <b style={{ color: "#202124" }}>barrier to adoption</b> on WhatsApp, we showed this bottom sheet the first time people connected a Muse account.</p>
+            <p className="body rise" style={{ ...d(1), marginBottom: 36 }}>We answered <b style={{ color: "#202124" }}>privacy fears</b> the first time people connected Muse.</p>
             <div className="points" style={{ gap: 30 }}>
               <Point i={1} Icon={Lock} color="green" title="“Can Muse read my chats?”"><p className="quote" style={{ borderColor: "#34A853", fontSize: 24 }}>Yuki can’t see your other WhatsApp chats or contacts unless you’ve taken action to share them.</p></Point>
               <Point i={2} Icon={Eye} color="blue" title="“What does Meta receive?”">Account, subscription, device and chat activity, named upfront with a Learn more link.</Point>
