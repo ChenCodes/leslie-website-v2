@@ -178,7 +178,7 @@ export const muse: Deck = {
       ],
       content: (
         <>
-          <Head eyebrow="The Facebook test" mb={28}>What the top 3 variants showed</Head>
+          <Head eyebrow="The Facebook test" mb={28}>What the numbers taught us</Head>
           <div className="fill" style={{ gap: 32 }}>
             <div className="card rise" style={{ ...d(1), padding: "30px 44px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 18 }}>
@@ -193,16 +193,15 @@ export const muse: Deck = {
                 </div>
               ))}
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 40, padding: "0 8px", marginTop: 28 }}>
               {[
-                ["blue", "Top headlines opened with “Meet Muse”", ""],
-                ["green", "Specific descriptions got more taps with the same headline", ""],
-                ["red", "Lofty, abstract promises got the fewest taps", ""],
-              ].map(([c, t, b], i) => (
-                <div key={t} className="card rise" style={{ ...d(i + 3), padding: "30px 36px", borderTop: `8px solid ${c === "blue" ? "#1A73E8" : c === "green" ? "#188038" : "#D93025"}` }}>
-                  <p className="label" style={{ marginBottom: 10 }}>What the data showed</p>
-                  <p className={`c-${c}`} style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.25 }}>{t}</p>
-                  {b && <p className="small">{b}</p>}
+                ["1", "blue", "“Meet Muse” opened every top headline"],
+                ["2", "green", "Specific tasks beat everyday ones"],
+                ["3", "red", "Abstract promises came last"],
+              ].map(([n, c, t], i) => (
+                <div key={n} className="rise" style={{ ...d(i + 3), display: "flex", gap: 20, alignItems: "flex-start" }}>
+                  <p className={`step s-${c}`} style={{ flex: "none" }}>{n}</p>
+                  <p style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.25, color: "#202124", margin: 0 }}>{t}</p>
                 </div>
               ))}
             </div>
