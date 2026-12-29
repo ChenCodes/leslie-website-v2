@@ -80,7 +80,7 @@ export const muse: Deck = {
         <Cover
           eyebrow="Case study · WhatsApp · Muse"
           title={<>Driving <span className="c-blue">Muse</span> engagement on WhatsApp</>}
-          lede="The goal: get WhatsApp users to start using our new personal AI agent, through upsells and privacy notices."
+          lede="Goal: get WhatsApp users to try Muse, our new AI agent."
           chips={[["Content Design Lead", "blue"], ["5 teams", "green"], ["7 business days", "yellow"]]}
           art={<Img src={`${B}/muse-channel-promo.jpg`} alt="WhatsApp channel post introducing Muse, with a Try Muse button" className="phone pop" style={{ position: "absolute", left: 1300, top: 100, width: 399, height: 880, borderRadius: 46, transform: "rotate(3deg)", ...d(2) }} />}
         />
