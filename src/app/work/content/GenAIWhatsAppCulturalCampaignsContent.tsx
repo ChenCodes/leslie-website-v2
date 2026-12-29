@@ -77,7 +77,7 @@ const auditPoints: IconPoint[] = [
   },
 ];
 
-/** Unmoderated UXR study: 41 WhatsApp users in Brazil, India, Indonesia, and Egypt. */
+/** UXR user interviews: 41 WhatsApp users in Brazil, India, Indonesia, and Egypt. */
 
 /** Post-creation UXR: old vs. new inventory, tested with the same cohorts. Counts are people who preferred each style for sharing in WhatsApp. */
 const validationShareIntent = [
@@ -743,8 +743,8 @@ export default function GenAIWhatsAppCulturalCampaignsContent() {
         What users told us
       </h3>
       <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-        WhatsApp UX Research ran an unmoderated study with 41 WhatsApp users in
-        Brazil, India, Indonesia, and Egypt. They reviewed the inventory shown
+        WhatsApp UX Research interviewed 41 WhatsApp users in Brazil, India,
+        Indonesia, and Egypt. They reviewed the inventory shown
         here and told us how it felt.
       </p>
 
