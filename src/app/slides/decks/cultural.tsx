@@ -7,7 +7,7 @@ const B = "/work/whatsapp-genai-cultural-campaigns";
 
 export const cultural: Deck = {
   slug: "cultural-campaigns",
-  title: "Making WhatsApp’s GenAI Expressions truly global",
+  title: "Making Meta AI images globally loved",
   blurb: "4M → 22.9M daily prompting",
   preview: <CulturalCampaignsPreview />,
   slides: [
@@ -20,7 +20,7 @@ export const cultural: Deck = {
       content: (
         <Cover
           eyebrow="Case study · WhatsApp · AI images"
-          title={<>Making GenAI expressions <span className="c-blue">truly global</span></>}
+          title={<>Making Meta AI images <span className="c-blue">globally loved</span></>}
           lede="How we supercharged daily AI image prompting in global markets, with content people wanted to send."
           chips={[["Founder, AI image model team", "blue"], ["Transformed icebreaker images", "green"], ["~6× daily prompting", "yellow"]]}
           art={
