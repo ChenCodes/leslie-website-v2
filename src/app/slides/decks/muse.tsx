@@ -6,9 +6,9 @@ import { MusePreview } from "../../components/ThumbnailPreviews";
 const B = "/work/muse-whatsapp";
 
 const test = [
-  { t: "Meet Muse, the AI you can customize", a: "Customization: name it, design its avatar", b: "Choose your Muse’s name, design its avatar, and personalize how it communicates with you.", v: 59, tier: 1 },
-  { t: "Meet Muse, your new personal AI agent", a: "Specific tasks: canceling subscriptions, catching price drops", b: "Hand off tasks to Muse, from canceling subscriptions to catching price drops.", v: 59, tier: 1 },
-  { t: "Meet Muse, your new personal AI agent", a: "Everyday tasks: reservations, groceries, calendar", b: "Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 51, tier: 2 },
+  { t: "Meet Muse, the AI you can customize", a: "Customization: name it, design its avatar", tag: ["Customization", "#8430CE", "#F3E8FD"], b: "Choose your Muse’s name, design its avatar, and personalize how it communicates with you.", v: 59, tier: 1 },
+  { t: "Meet Muse, your new personal AI agent", a: "Specific tasks: canceling subscriptions, catching price drops", tag: ["Specific tasks", "#1967D2", "#E8F0FE"], b: "Hand off tasks to Muse, from canceling subscriptions to catching price drops.", v: 59, tier: 1 },
+  { t: "Meet Muse, your new personal AI agent", a: "Everyday tasks: reservations, groceries, calendar", tag: ["Everyday tasks", "#B06000", "#FEEFC3"], b: "Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 51, tier: 2 },
   { t: "Your life, handled", a: "", b: "Meet Muse, your new personal AI agent. Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 47, tier: 3 },
   { t: "Your to-dos, handled", a: "", b: "Meet Muse, your new personal AI agent. Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 39, tier: 3 },
   { t: "Let Muse take things off your plate", a: "", b: "Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 29, tier: 3 },
@@ -159,7 +159,7 @@ export const muse: Deck = {
               </div>
               {test.map((r, i) => (
                 <div key={i} style={{ display: "grid", gridTemplateColumns: "980px 1fr 70px", gap: 28, alignItems: "center", marginBottom: i < 5 ? 16 : 0 }}>
-                  <p style={{ fontSize: 26, fontWeight: r.tier < 3 ? 600 : 400, color: r.tier < 3 ? "#202124" : "#5F6368" }}>“{r.t}”<span className="small" style={{ display: "block", fontSize: 21, fontWeight: 400, lineHeight: 1.35, marginTop: 2 }}>{r.b}</span></p>
+                  <p style={{ fontSize: 26, fontWeight: r.tier < 3 ? 600 : 400, color: r.tier < 3 ? "#202124" : "#5F6368" }}>“{r.t}”{r.tag && <span style={{ display: "inline-block", marginLeft: 14, padding: "3px 14px", borderRadius: 999, fontSize: 18, fontWeight: 600, verticalAlign: "middle", color: r.tag[1], background: r.tag[2] }}>{r.tag[0]}</span>}<span className="small" style={{ display: "block", fontSize: 21, fontWeight: 400, lineHeight: 1.35, marginTop: 2 }}>{r.b}</span></p>
                   <div className="bar"><div className="bar-fill sd-grow" style={{ width: `${(r.v / 60) * 100}%`, background: r.tier === 1 ? "#34A853" : r.tier === 2 ? "#81C995" : "#BDC1C6", ...d(i) }} /></div>
                   <p style={{ fontSize: 28, fontWeight: 700, color: r.tier < 3 ? "#188038" : "#5F6368" }}>{r.v}</p>
                 </div>
