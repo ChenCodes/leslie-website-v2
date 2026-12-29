@@ -196,7 +196,7 @@ export const muse: Deck = {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 40, padding: "0 8px", marginTop: 28 }}>
               {[
                 ["1", "blue", "“Meet Muse” opened every top headline"],
-                ["2", "green", "Specific tasks beat everyday ones"],
+                ["2", "green", "Specific descriptions drew more taps"],
                 ["3", "red", "Abstract promises came last"],
               ].map(([n, c, t], i) => (
                 <div key={n} className="rise" style={{ ...d(i + 3), display: "flex", gap: 20, alignItems: "flex-start" }}>
