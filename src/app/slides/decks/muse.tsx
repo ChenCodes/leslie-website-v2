@@ -6,12 +6,12 @@ import { MusePreview } from "../../components/ThumbnailPreviews";
 const B = "/work/muse-whatsapp";
 
 const test = [
-  { t: "Meet Muse, the AI you can customize", a: "Customization: name it, design its avatar", v: 59, tier: 1 },
-  { t: "Meet Muse, your new personal AI agent", a: "Specific tasks: canceling subscriptions, catching price drops", v: 59, tier: 1 },
-  { t: "Meet Muse, your new personal AI agent", a: "Everyday tasks: reservations, groceries", v: 51, tier: 2 },
-  { t: "Your life, handled", a: "Abstract", v: 47, tier: 3 },
-  { t: "Your to-dos, handled", a: "Abstract", v: 39, tier: 3 },
-  { t: "Let Muse take things off your plate", a: "Abstract", v: 29, tier: 3 },
+  { t: "Meet Muse, the AI you can customize", a: "Customization: name it, design its avatar", b: "Choose your Muse’s name, design its avatar, and personalize how it communicates with you.", v: 59, tier: 1 },
+  { t: "Meet Muse, your new personal AI agent", a: "Specific tasks: canceling subscriptions, catching price drops", b: "Hand off tasks to Muse, from canceling subscriptions to catching price drops.", v: 59, tier: 1 },
+  { t: "Meet Muse, your new personal AI agent", a: "Everyday tasks: reservations, groceries, calendar", b: "Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 51, tier: 2 },
+  { t: "Your life, handled", a: "", b: "Meet Muse, your new personal AI agent. Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 47, tier: 3 },
+  { t: "Your to-dos, handled", a: "", b: "Meet Muse, your new personal AI agent. Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 39, tier: 3 },
+  { t: "Let Muse take things off your plate", a: "", b: "Hand off everyday tasks like booking reservations, grocery shopping and managing your calendar.", v: 29, tier: 3 },
 ];
 
 type Span = [top: number, bottom: number];
@@ -158,8 +158,8 @@ export const muse: Deck = {
                 <p className="label">Facebook feed · 734K people</p>
               </div>
               {test.map((r, i) => (
-                <div key={i} style={{ display: "grid", gridTemplateColumns: "640px 1fr 70px", gap: 28, alignItems: "center", marginBottom: i < 5 ? 14 : 0 }}>
-                  <p style={{ fontSize: 26, fontWeight: r.tier < 3 ? 600 : 400, color: r.tier < 3 ? "#202124" : "#5F6368" }}>“{r.t}”<span className="small" style={{ display: "block", fontSize: 23, fontWeight: 400 }}>{r.a.includes(": ") ? <><b className="c-ink">{r.a.split(": ")[0]}:</b> {r.a.split(": ")[1]}</> : r.a}</span></p>
+                <div key={i} style={{ display: "grid", gridTemplateColumns: "980px 1fr 70px", gap: 28, alignItems: "center", marginBottom: i < 5 ? 16 : 0 }}>
+                  <p style={{ fontSize: 26, fontWeight: r.tier < 3 ? 600 : 400, color: r.tier < 3 ? "#202124" : "#5F6368" }}>“{r.t}”<span className="small" style={{ display: "block", fontSize: 21, fontWeight: 400, lineHeight: 1.35, marginTop: 2 }}>{r.b}</span></p>
                   <div className="bar"><div className="bar-fill sd-grow" style={{ width: `${(r.v / 60) * 100}%`, background: r.tier === 1 ? "#34A853" : r.tier === 2 ? "#81C995" : "#BDC1C6", ...d(i) }} /></div>
                   <p style={{ fontSize: 28, fontWeight: 700, color: r.tier < 3 ? "#188038" : "#5F6368" }}>{r.v}</p>
                 </div>

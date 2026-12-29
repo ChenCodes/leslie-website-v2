@@ -241,9 +241,9 @@ const copyTestResults = [
   { id: "vv7", title: "Meet Muse, the AI you can customize", angle: "Customization: name it, design its avatar", ctr: 0.593, clicks: 755, users: 127322, tier: 1 },
   { id: "vv2", title: "Meet Muse, your new personal AI agent", angle: "Specific tasks: canceling subscriptions, catching price drops", ctr: 0.59, clicks: 681, users: 115443, tier: 1 },
   { id: "vv1", title: "Meet Muse, your new personal AI agent", angle: "Everyday tasks: reservations, groceries, calendar", ctr: 0.507, clicks: 610, users: 120354, tier: 2 },
-  { id: "vv5", title: "Your life, handled", angle: "Abstract headline", ctr: 0.471, clicks: 562, users: 119211, tier: 3 },
-  { id: "vv6", title: "Your to-dos, handled", angle: "Abstract headline", ctr: 0.39, clicks: 486, users: 124478, tier: 3 },
-  { id: "vv4", title: "Let Muse take things off your plate", angle: "Abstract headline", ctr: 0.288, clicks: 366, users: 127087, tier: 3 },
+  { id: "vv5", title: "Your life, handled", angle: "Abstract headline · body: “Meet Muse” + everyday tasks", ctr: 0.471, clicks: 562, users: 119211, tier: 3 },
+  { id: "vv6", title: "Your to-dos, handled", angle: "Abstract headline · body: “Meet Muse” + everyday tasks", ctr: 0.39, clicks: 486, users: 124478, tier: 3 },
+  { id: "vv4", title: "Let Muse take things off your plate", angle: "Abstract headline · body: everyday tasks", ctr: 0.288, clicks: 366, users: 127087, tier: 3 },
 ];
 
 const testPrinciples = [
