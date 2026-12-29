@@ -115,8 +115,8 @@ export const muse: Deck = {
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The challenge" mb={28}>All we had was the Muse app’s user education page</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 44 }}>It listed Muse’s main use cases, but it was written to inform, not to sell.</p>
+            <Head eyebrow="The challenge" mb={28}>Our only reference wasn’t built to sell</Head>
+            <p className="body rise" style={{ ...d(1), marginBottom: 44 }}>The Muse app’s user education page listed the main use cases, but it was written to inform.</p>
             <div className="points">
               <Step i={2} n={1} color="blue" title="Explanatory, not persuasive"><p className="small">It explained what Muse does, but didn’t try to hook people. We needed to.</p></Step>
               <Step i={3} n={2} color="red" title="We had far less space"><p className="small">They had a full page. We had a small banner, so every word had to work harder.</p></Step>
