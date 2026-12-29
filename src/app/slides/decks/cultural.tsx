@@ -492,7 +492,7 @@ export const cultural: Deck = {
       id: "impact",
       tone: "statement",
       notes: [
-        "So, everyday images plus holidays. Daily prompting went from 4 million to **22.9 million**. Nearly six times. Non-US daily users rose 70% in our first holiday month.",
+        "First, the India and Indonesia holiday activations drove a **70% increase** in daily active image prompting. Then, with everyday images plus holidays, daily prompting went from 4 million to **22.9 million**. Nearly six times.",
         "We couldn’t isolate each launch, but we saw daily prompting jump every time one went live. What made it a winning strategy was **designing for global appeal**: inspiring people, meeting them where they are, and staying relevant to how they actually use it.",
       ],
       content: (
@@ -500,9 +500,9 @@ export const cultural: Deck = {
           <Dots />
           <p className="eyebrow rise" style={d(0)}>The impact of both prongs · Spring to mid-December 2026</p>
           <h2 className="head rise" style={{ ...d(0), marginBottom: 64 }}>Daily prompting grew nearly 6×</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 64, marginBottom: 64 }}>
-            <Stat light i={1} value="4M→22.9M" label="daily AI image prompting on WhatsApp" />
-            <Stat light i={2} value="+70%" label="non-US daily users in our first holiday month" />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 64, marginBottom: 64 }}>
+            <Stat light i={1} value="+70%" label="daily active image prompting from the India and Indonesia holidays" />
+            <Stat light i={2} value="4M→22.9M" label="daily AI image prompting on WhatsApp overall" />
           </div>
           <p className="lede rise" style={{ ...d(4), paddingTop: 40, borderTop: "2px solid rgba(248,249,250,.3)", width: 1500 }}>
             <b style={{ color: "#F8F9FA" }}>What won:</b> designing for global appeal. Inspire people, meet them where they are, and stay relevant to how they actually chat.
