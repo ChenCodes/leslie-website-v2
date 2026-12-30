@@ -14,8 +14,9 @@ export const cultural: Deck = {
     {
       id: "cover",
       notes: [
-        "This is the story of how we **supercharged AI image prompting in global markets**. I founded the AI image model team, and we made content people actually wanted to send.",
-        "Daily prompting on WhatsApp went from 4 million to **22.9 million**.",
+        "**Goal:** make AI images people around the world want to send.",
+        "**My role:** founded the AI image model team.",
+        "**Result:** daily prompting grew about **6×**, 4M → 22.9M."
       ],
       content: (
         <Cover
@@ -41,8 +42,9 @@ export const cultural: Deck = {
     {
       id: "problem",
       notes: [
-        "In early 2026, the number of AI image prompts we get a day was **down 4% outside the US**. Even India and Indonesia were lagging, and those are places WhatsApp usually wins.",
-        "We had a suspect: **the icebreakers**. That page is where people first see what AI image creation is about, and it showed only US-centric imagery, all in one style.",
+        "**Daily image prompting fell 4% outside the US** in early 2026.",
+        "**Even India and Indonesia lagged,** where WhatsApp usually wins.",
+        "**Our suspect: the icebreakers.** US-centric images, one style, on the first page people see."
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 110, height: "100%", alignItems: "center" }}>
@@ -68,8 +70,10 @@ export const cultural: Deck = {
       id: "research",
       tone: "tint",
       notes: [
-        "UX Research **confirmed our suspicion**. In a study with 41 people in Brazil, India, Indonesia and Egypt, the icebreakers weren’t landing, for exactly those reasons. The images were **irrelevant to their everyday chats**, and the **style felt off**: too dark, too aggressive, too fake.",
-        "What would inspire them? Images they could see themselves **sending to friends and family**: human emotions to react to what someone said, or to celebrate a moment. And cute, playful styles, like anime. Promotion couldn’t fix that. **We had to change the images themselves.**",
+        "**UXR confirmed it.** 41 people, Brazil, India, Indonesia, Egypt.",
+        "**Why they didn’t share:** irrelevant to their chats, and too dark, aggressive, fake.",
+        "**What inspires them:** images they’d send to loved ones, in cute, playful styles.",
+        "**Promotion couldn’t fix this. We had to change the images.**"
       ],
       content: (
         <>
@@ -108,8 +112,9 @@ export const cultural: Deck = {
     {
       id: "holiday-insight",
       notes: [
-        "The second finding came from Central Meta data science. Our **marginal, casual users** didn’t create every day. They created around **major holidays**, to connect with loved ones over the moment.",
-        "Christmas cards, Happy Diwali greetings. So we set out to **build on that behavior**.",
+        "**Second finding, from data science:** casual users created around **major holidays.**",
+        "**Why:** to connect with loved ones. Christmas cards, Diwali greetings.",
+        "**So I built on that behavior.**"
       ],
       content: (
         <>
@@ -131,8 +136,9 @@ export const cultural: Deck = {
     {
       id: "strategy",
       notes: [
-        "So now I had two findings, and I gave each one its own prong. The images didn’t fit people’s chats, so we’d make **everyday images worth sending**. And people needed a reason to create, so we’d **show up for their holidays**.",
-        "Let’s start with the everyday.",
+        "**Two findings, two prongs.**",
+        "**1. Everyday images worth sending.**",
+        "**2. Show up for their holidays.**"
       ],
       content: (
         <>
@@ -162,9 +168,9 @@ export const cultural: Deck = {
       id: "team",
       tone: "tint",
       notes: [
-        "We needed a whole new image inventory, but WhatsApp had **no AI art team, and no headcount to hire one. So I built it.**",
-        "Our in-house illustrators were making icons, brand and marketing art. I pitched them on becoming an AI art team, set them up on internal playgrounds, taught them how to structure a prompt, and set the goals.",
-        "That became **WhatsApp’s first AI art team**. Together, they made about **50 new images** people would want to send.",
+        "**Challenge:** we needed new images, but had **no AI art team and no headcount.**",
+        "**I built one:** pitched our illustrators, set them up on playgrounds, taught prompting, set the goals.",
+        "**Result: WhatsApp’s first AI art team, ~50 new images.**"
       ],
       content: (
         <>
@@ -200,8 +206,9 @@ export const cultural: Deck = {
     {
       id: "working-prompts",
       notes: [
-        "That completed prong 1: our **everyday inventory, refreshed**. A cozy hug, for when a friend needs one. A birthday cake, for the big moments. A slice of pizza, just because.",
-        "They feel like one family because the prompts share **one structure**: a clear subject up close, soft 3D, bright color, gentle light.",
+        "**Prong 1, done: everyday inventory refreshed.**",
+        "**A hug for a friend, a cake for big moments, pizza just because.**",
+        "**One prompt structure** made them feel like a family: close-up subject, soft 3D, bright color."
       ],
       content: (
         <>
@@ -267,8 +274,9 @@ export const cultural: Deck = {
     {
       id: "validated",
       notes: [
-        "So did it work? We showed people the before and the after in Brazil, India and Indonesia, and **the after won** on relevance and on style.",
-        "Among people who already used AI images, 7 out of 21 preferred the old style for sharing on WhatsApp. For the new one, it was **17**. Among non-users, it went from 2 to **14 out of 17**. It’s a small study, but it pointed one way in every market.",
+        "**Did it work? Before vs. after,** in Brazil, India and Indonesia.",
+        "**AI image users:** 7 → **17 of 21** preferred the new style for sharing.",
+        "**Non-users:** 2 → **14 of 17.** Small study, same answer in every market."
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "668px 1fr", gap: 84, height: "100%", alignItems: "center" }}>
@@ -311,8 +319,9 @@ export const cultural: Deck = {
       id: "calendar",
       tone: "tint",
       notes: [
-        "With the everyday working, we turned to holidays. First, where? Data science pointed us to **Brazil, India, Indonesia and Mexico**: most of our activity, but AI image use was declining.",
-        "Then, which holidays? Three teams shaped the list. WhatsApp’s holiday team shared past activations that did well, like stickers. Facebook’s cultural team, who feature holiday greetings in Feed, shared their insights. And our localization and translation partners, who are from these countries, gave us the holidays that matter most to them, from lived experience. That became one calendar of **15 holidays**. And we started with two: India’s and Indonesia’s Independence Days.",
+        "**Where:** Brazil, India, Indonesia, Mexico. Most activity, declining AI use.",
+        "**Which holidays:** three teams shaped one calendar of **15 holidays.**",
+        "**Started with two:** India’s and Indonesia’s Independence Days."
       ],
       content: (
         <>
@@ -387,8 +396,10 @@ export const cultural: Deck = {
     {
       id: "prompts",
       notes: [
-        "Three things made these work. First, **styled by research**: we wrote the prompt language to match the aesthetic UXR said users wanted, and held the holiday images to that style.",
-        "Second, **culturally accurate**: localization and translation gave us symbols and concepts that resonate, like kipas fans and frangipani for Indonesia. Third, **safe to celebrate**: I set up legal, privacy and comms approvals to make sure no holiday had sensitive undertones, to flag risky content, and to check it against what’s happening in the world.",
+        "**Three rules for every holiday image:**",
+        "**Styled by research:** the same bright, fresh look users loved.",
+        "**Culturally accurate:** symbols from localization, like kipas fans in Indonesia.",
+        "**Safe to celebrate:** I set up legal, privacy and comms review."
       ],
       content: (
         <>
@@ -421,8 +432,9 @@ export const cultural: Deck = {
       id: "flag",
       tone: "tint",
       notes: [
-        "Then, mid-launch, I noticed a problem. Globally, when people opened the chat menu, only **5% or fewer** tapped the AI image entry point. Marginal users might never find what we’d made.",
-        "So with the motion design team, we turned that icon into an **animated flag** on each Independence Day. After it launched, click-through to AI images went up **20% in India and 25% in Indonesia**.",
+        "**Mid-launch problem:** only **≤5%** of people in the chat menu tapped AI images.",
+        "**My fix:** an **animated flag** on the entry point for each Independence Day.",
+        "**Click-through: +20% India, +25% Indonesia.**"
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 620px", gap: 90, paddingRight: 70, height: "100%", alignItems: "center" }}>
@@ -449,8 +461,8 @@ export const cultural: Deck = {
     {
       id: "surfaces",
       notes: [
-        "And we didn’t stop at the tray. The holiday content showed up **everywhere people create** AI images: in chat, calling backgrounds and Status.",
-        "This is India’s set. Indonesia got its own. And each one launched **only where it’s celebrated**, so it always felt like it was made for you.",
+        "**Everywhere people create:** chat, calling backgrounds, Status.",
+        "**Only where it’s celebrated,** so it felt made for you."
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "560px 1fr", gap: 90, height: "100%", alignItems: "center" }}>
@@ -480,8 +492,9 @@ export const cultural: Deck = {
       id: "impact",
       tone: "statement",
       notes: [
-        "First, the India and Indonesia holiday activations drove a **70% increase** in daily active image prompting. Then, with everyday images plus holidays, daily prompting went from 4 million to **22.9 million**. Nearly six times.",
-        "We couldn’t isolate each launch, but we saw daily prompting jump every time one went live. What made it a winning strategy was **designing for global appeal**: inspiring people, meeting them where they are, and staying relevant to how they actually use it.",
+        "**Holidays first: +70%** daily active image prompting from India and Indonesia.",
+        "**Overall: 4M → 22.9M daily prompts,** nearly 6×.",
+        "**What won: designing for global appeal.** Inspire people, and meet them where they are."
       ],
       content: (
         <>

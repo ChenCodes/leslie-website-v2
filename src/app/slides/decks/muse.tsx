@@ -73,8 +73,9 @@ export const muse: Deck = {
     {
       id: "cover",
       notes: [
-        "Muse is Meta’s new personal AI agent, and my job was to get **WhatsApp users to start using it**.",
-        "That took two things: upsells that made people **want to try it**, and privacy notices that made them **feel safe** doing it. I led content design across five teams, and we had seven business days.",
+        "**Goal:** get WhatsApp users to try Muse, Meta’s new personal AI agent.",
+        "**My role:** led content design across five teams.",
+        "**The catch:** seven business days."
       ],
       content: (
         <Cover
@@ -89,8 +90,9 @@ export const muse: Deck = {
     {
       id: "ask",
       notes: [
-        "It started with a big ask. Leadership, including Mark Zuckerberg, wanted people to **download Muse and talk to it right from WhatsApp**. That meant new entry points and new promotions.",
-        "Then the launch moved up by a couple of months. Suddenly I had seven business days, and **no research, no testing and no playbook** for how to write about Muse.",
+        "**The ask came from the top:** Mark Zuckerberg wanted people to try Muse right from WhatsApp.",
+        "**Then the launch moved up.** Seven business days.",
+        "**No research, no testing, no playbook.**"
       ],
       content: (
         <>
@@ -108,9 +110,9 @@ export const muse: Deck = {
       id: "space",
       tone: "tint",
       notes: [
-        "All we had from the Muse team was this: their **user education page**. It listed Muse’s main use cases, but it was written to **inform, not to sell**.",
-        "That made sense for them. Their users had already decided to sign up, so the page **didn’t need a hook**. Ours hadn’t decided, so we did.",
-        "And they had **a full page**. We had a small banner and a couple of seconds, so we had to be far more selective with every word.",
+        "**Their page informed. Ours had to sell.**",
+        "**Wrong tone:** it explained Muse. Their users had already signed up, so it didn’t need a hook. Ours hadn’t.",
+        "**Less space:** a full page vs. a small banner. I had to pick only the key use cases."
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
@@ -145,8 +147,9 @@ export const muse: Deck = {
     {
       id: "test",
       notes: [
-        "But I didn’t want to guess at it. I’d heard a **Facebook team** had tested content variants earlier in the year, so I went and found the data. Six headlines, 734,000 people, and only the words changed.",
-        "The top three all opened the same way: **“Meet Muse.”** Specific tasks, like canceling subscriptions, beat everyday ones, like groceries. And the abstract headlines? Dead last.",
+        "**I didn’t guess.** I found a Facebook test from earlier that year.",
+        "**6 headlines, 734K people.** Only the words changed.",
+        "**Customization and specific tasks tied for first.** Abstract headlines came last."
       ],
       content: (
         <>
@@ -173,8 +176,9 @@ export const muse: Deck = {
       id: "insights",
       tone: "tint",
       notes: [
-        "Here’s what the top three told me. **All three opened with “Meet Muse.”** People tapped when they knew exactly what it was.",
-        "With the same headline, **specific tasks beat everyday ones**, 59 to 51. And the abstract promises, like “Your life, handled,” all came last.",
+        "**1. “Meet Muse” opened every top headline.** People tapped when they knew what it was.",
+        "**2. Specific beat everyday,** 59 to 51, with the same headline.",
+        "**3. Abstract promises lost,** even when the body said “Meet Muse.”"
       ],
       content: (
         <>
@@ -212,8 +216,10 @@ export const muse: Deck = {
     {
       id: "principles",
       notes: [
-        "That gave me three principles. **Name the product first**, because “Meet Muse” won. **Name the tasks**, because specific beat general. And **inform, don’t appeal to emotion**, because “take things off your plate” sounds nice, but it doesn’t tell you anything.",
-        "In other words, **say what people will get, not how they’ll feel.**",
+        "**Three principles from the data:**",
+        "**Name the product first.** “Meet Muse” won.",
+        "**Name the tasks.** Specific beat general.",
+        "**Inform, don’t appeal to emotion.** “Take things off your plate” says nothing. **Say what people get, not how they’ll feel.**"
       ],
       content: (
         <>
@@ -241,8 +247,10 @@ export const muse: Deck = {
     {
       id: "framework",
       notes: [
-        "Then I turned those principles into a **reusable template**: four slots we could plug and play on every touchpoint. Header: I wanted a name people would lock onto, and users were drawn to an introduction like “Meet Muse.” Leading line: “Hand off everyday tasks.” Use cases: email, calendar, reservations. CTA: “Try Muse.”",
-        "Each slot maps to a principle. Name the product first. Lead with tasks, so Muse isn’t mistaken for Meta’s other AI. Show what it does, using use cases from past WhatsApp research. And one simple, on-brand CTA. Any team could fill it in and stay consistent.",
+        "**I turned the principles into a plug-and-play template.** Four slots, every surface.",
+        "**Header:** a name people lock onto. They were drawn to “Meet Muse.”",
+        "**Leading line:** lead with tasks, so Muse isn’t mistaken for Meta’s other AI.",
+        "**Use cases + CTA:** top tasks from research, then one clear action. **Any team could fill it in and stay on brand.**"
       ],
       content: (
         <>
@@ -274,8 +282,8 @@ export const muse: Deck = {
       id: "official-chat",
       tone: "tint",
       notes: [
-        "So here it is in the real world. We started with the **official WhatsApp chat**, because people open it on purpose to find out what’s new. They’re already curious.",
-        "And because there’s room for a full message, you can see **all four parts** at work, from “Meet Muse” down to “Try Muse.”",
+        "**Started where people are already curious:** the official WhatsApp chat.",
+        "**Room for a full message,** so all four slots show up."
       ],
       content: (
         <SurfaceCallouts
@@ -298,8 +306,8 @@ export const muse: Deck = {
       id: "channel",
       tone: "tint",
       notes: [
-        "Then we went bigger. WhatsApp’s own channel has **234 million followers**.",
-        "It’s a busy feed, and our post sat right next to other updates. So we kept it familiar: the same four parts, mirroring the official chat. **Wherever you met Muse, you heard the same story.**",
+        "**Then bigger:** WhatsApp’s channel, **234M followers.**",
+        "**Same four slots in a busy feed.** Wherever you met Muse, you heard the same story."
       ],
       content: (
         <SurfaceCallouts
@@ -321,8 +329,8 @@ export const muse: Deck = {
     {
       id: "surfaces",
       notes: [
-        "Then we went smaller. On the Agents page, there’s room for the leading line and the use cases. In a new Meta AI chat, just the header. And the banner is tiny, but it still fits all four.",
-        "So the space kept changing, but the voice never did. **Five surfaces, one framework**, and no new testing each time.",
+        "**Then smaller:** Agents page, new Meta AI chat, a tiny banner.",
+        "**The space changed. The voice didn’t.** Five surfaces, one framework, no new testing."
       ],
       content: (
         <>
@@ -367,8 +375,9 @@ export const muse: Deck = {
       id: "impact",
       tone: "statement",
       notes: [
-        "And it worked. Muse went from zero to **4 million daily prompts** from WhatsApp in a month and a half. We’d expected that around month eight, so that’s about **five times faster** than planned.",
-        "And in India, people called Muse “so useful,” and said the promotions helped them understand right away what it could do. **That’s what clear words can do.**",
+        "**0 → 4M daily prompts from WhatsApp in 1.5 months.**",
+        "**About 5× faster than planned.** We expected that around month eight.",
+        "**India users called it “so useful.”** The promos made it clear right away. **That’s what clear words do.**"
       ],
       content: (
         <>

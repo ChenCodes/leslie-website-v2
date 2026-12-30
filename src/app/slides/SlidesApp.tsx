@@ -32,8 +32,10 @@ const withBold = (text: string) =>
 
 function SpeakerNotes({ notes }: { notes: string[] }) {
   return (
-    <section aria-label="Speaker notes" className="mt-4 space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-5 py-4 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-      {notes.map((line) => <p key={line} className="max-w-[80ch]">{withBold(line)}</p>)}
+    <section aria-label="Speaker notes" className="mt-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-5 py-4 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+      <ul className="list-disc space-y-1.5 pl-5 marker:text-zinc-400">
+        {notes.map((line) => <li key={line} className="max-w-[80ch]">{withBold(line)}</li>)}
+      </ul>
     </section>
   );
 }
