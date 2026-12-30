@@ -108,30 +108,21 @@ export const cultural: Deck = {
     {
       id: "holiday-insight",
       notes: [
-        "Our recurring UXR survey showed a second problem: people found **less and less reason to create** AI images. The share who felt they needed AI features fell from 49% to 45%.",
-        "Then data science on Central Meta products spotted when people do create: **holidays**. Usage spiked as people sent each other Christmas cards and Happy Diwali greetings. So we set out to **build on that behavior**.",
+        "The second finding came from Central Meta data science. Our **marginal, casual users** didn’t create every day. They created around **major holidays**, to connect with loved ones over the moment.",
+        "Christmas cards, Happy Diwali greetings. So we set out to **build on that behavior**.",
       ],
       content: (
         <>
-          <Head eyebrow="The second finding">People also needed a reason to create</Head>
-          <div className="fill">
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
-              <div className="card rise" style={{ ...d(1), borderTop: "12px solid #EA4335" }}>
-                <p className="label" style={{ color: "#C5221F" }}>Our recurring UXR survey</p>
-                <p className="mid c-red" style={{ margin: "36px 0 28px", whiteSpace: "nowrap" }}>49% → 45%</p>
-                <p className="body">felt they needed AI features</p>
-              </div>
-              <div className="card rise" style={{ ...d(2), borderTop: "12px solid #34A853" }}>
-                <p className="label" style={{ color: "#188038" }}>Central Meta data science</p>
-                <p className="point-title" style={{ fontSize: 38, margin: "32px 0 24px" }}>Usage <span className="c-green">spiked around holidays</span></p>
-                <p className="body">Christmas cards, Diwali greetings</p>
-              </div>
+          <Head eyebrow="The second finding">Holidays gave people a reason to create</Head>
+          <div className="fill" style={{ justifyContent: "center" }}>
+            <div className="card rise" style={{ ...d(1), padding: "56px 64px", borderLeft: "12px solid #34A853" }}>
+              <p className="label" style={{ color: "#188038", marginBottom: 20 }}>Central Meta data science</p>
+              <p style={{ fontSize: 56, fontWeight: 600, lineHeight: 1.2, color: "#202124", margin: 0 }}>
+                Casual users created around <span className="c-green">major holidays</span>, to connect with loved ones.
+              </p>
             </div>
-            <div className="card flat rise" style={{ ...d(3), marginTop: 40, display: "flex", justifyContent: "space-between", gap: 40, alignItems: "center", borderColor: "#1967D2" }}>
-              <p className="point-title" style={{ fontSize: 34 }}>So: seasonal holiday content</p>
-              <div className="chips" style={{ flexWrap: "nowrap" }}>
-                {["🎄 Christmas", "🪔 Diwali", "💀 Día de los Muertos"].map((t) => <p key={t} className="chip chip-blue">{t}</p>)}
-              </div>
+            <div className="chips rise" style={{ ...d(2), marginTop: 40, flexWrap: "nowrap" }}>
+              {["🎄 Christmas", "🪔 Diwali", "💀 Día de los Muertos"].map((t) => <p key={t} className="chip chip-green" style={{ fontSize: 26, padding: "10px 24px" }}>{t}</p>)}
             </div>
           </div>
         </>
@@ -177,12 +168,12 @@ export const cultural: Deck = {
       ],
       content: (
         <>
-          <Head eyebrow="Prong 1 · Building the team" mb={32}>I built WhatsApp’s first AI art team, with no headcount</Head>
+          <Head eyebrow="Prong 1 · The challenge" mb={32}>We needed new images, but had no AI art team</Head>
           <div className="fill">
             <div className="rise" style={{ ...d(1), display: "grid", gridTemplateColumns: "1fr 56px 1.2fr 56px 1fr", gap: 20, alignItems: "stretch" }}>
               {[
-                { l: "The gap", c: "#C5221F", t: "No AI art team, no headcount", x: "Our illustrators made icons, brand and marketing art. No one owned AI images." },
-                { l: "How I built it", c: "#1967D2", list: ["Pitched illustrators on AI art", "Set them up on internal playgrounds", "Taught them prompting structures", "Set the goals"] },
+                { l: "What we lacked", c: "#C5221F", t: "No AI art team, no headcount", x: "We needed a whole new inventory. Our illustrators only made icons, brand and marketing art." },
+                { l: "How I solved it", c: "#1967D2", list: ["Pitched illustrators on AI art", "Set them up on internal playgrounds", "Taught them prompting structures", "Set the goals"] },
                 { l: "The result", c: "#188038", big: "~50", t: "new images people would want to send", x: "Made by WhatsApp’s first AI art team" },
               ].flatMap((b, i) => [
                 ...(i ? [<div key={`a${b.l}`} style={{ display: "grid", placeItems: "center" }}><ArrowRight size={52} color="#5F6368" aria-hidden /></div>] : []),
@@ -209,12 +200,12 @@ export const cultural: Deck = {
     {
       id: "working-prompts",
       notes: [
-        "Here’s what they made. A cozy hug, for when a friend needs one. A birthday cake, for the big moments. A slice of pizza, just because.",
+        "That completed prong 1: our **everyday inventory, refreshed**. A cozy hug, for when a friend needs one. A birthday cake, for the big moments. A slice of pizza, just because.",
         "They feel like one family because the prompts share **one structure**: a clear subject up close, soft 3D, bright color, gentle light.",
       ],
       content: (
         <>
-          <Head eyebrow="Prong 1 · The working prompts" mb={28}>What the AI art team created</Head>
+          <Head eyebrow="Prong 1 · Complete" mb={28}>Our everyday inventory, refreshed</Head>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", columnGap: 20, rowGap: 32 }}>
             {[
               {
