@@ -117,8 +117,8 @@ export const muse: Deck = {
           <div>
             <Head eyebrow="The challenge" mb={44}>Their page informed. Ours had to sell.</Head>
             <div className="points">
-              <Step i={2} n={1} color="blue" title="Their page: written to inform"><p className="small">New users had already signed up, so it just explained what Muse does.</p></Step>
-              <Step i={3} n={2} color="green" title="Our banner: written to hook"><p className="small">With seconds and a few words, we had to grab people and say only what mattered.</p></Step>
+              <Step i={2} n={1} color="red" title="The wrong tone to sell"><p className="small">It explained Muse. We needed to hook people.</p></Step>
+              <Step i={3} n={2} color="blue" title="Far less space"><p className="small">We had to pick only the key use cases from it.</p></Step>
             </div>
           </div>
           <figure className="rise" style={d(1)}>
@@ -241,7 +241,7 @@ export const muse: Deck = {
     {
       id: "framework",
       notes: [
-        "Then I turned those principles into a **reusable template**: four slots we could plug and play on every touchpoint. Header: “Meet Muse.” Leading line: “Hand off everyday tasks.” Use cases: email, calendar, reservations. CTA: “Try Muse.”",
+        "Then I turned those principles into a **reusable template**: four slots we could plug and play on every touchpoint. Header: I wanted a name people would lock onto, and users were drawn to an introduction like “Meet Muse.” Leading line: “Hand off everyday tasks.” Use cases: email, calendar, reservations. CTA: “Try Muse.”",
         "Each slot maps to a principle. Name the product first. Lead with tasks, so Muse isn’t mistaken for Meta’s other AI. Show what it does, using use cases from past WhatsApp research. And one simple, on-brand CTA. Any team could fill it in and stay consistent.",
       ],
       content: (
@@ -251,7 +251,7 @@ export const muse: Deck = {
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 40px", marginTop: 40 }}>
               {[
-                [1, "blue", "Header · name the product", "New: Meet Muse, your personal AI agent", "Locked name + descriptor, every time"],
+                [1, "blue", "Header · introduce it by name", "New: Meet Muse, your personal AI agent", "People locked onto an intro like “Meet Muse”"],
                 [2, "green", "Leading line · lead with tasks", "Hand off everyday tasks…", "The hero task that sets Muse apart from Meta’s other AI"],
                 [3, "yellow", "Use cases · show what it does", "Email + calendar · booking reservations", "Top use cases from research, in order. Add more when there’s room."],
                 [4, "red", "CTA · one clear action", "Try Muse", "Simple, active and on brand"],

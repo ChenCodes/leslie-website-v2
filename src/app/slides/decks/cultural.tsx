@@ -172,9 +172,9 @@ export const cultural: Deck = {
           <div className="fill">
             <div className="rise" style={{ ...d(1), display: "grid", gridTemplateColumns: "1fr 56px 1.2fr 56px 1fr", gap: 20, alignItems: "stretch" }}>
               {[
-                { l: "What we lacked", c: "#C5221F", t: "No AI art team, no headcount", x: "We needed a whole new inventory. Our illustrators only made icons, brand and marketing art." },
+                { l: "What we lacked", c: "#C5221F", t: "No AI art team, no headcount", x: "Our illustrators only made icons, brand and marketing art." },
                 { l: "How I solved it", c: "#1967D2", list: ["Pitched illustrators on AI art", "Set them up on internal playgrounds", "Taught them prompting structures", "Set the goals"] },
-                { l: "The result", c: "#188038", big: "~50", t: "new images people would want to send", x: "Made by WhatsApp’s first AI art team" },
+                { l: "The result", c: "#188038", big: "~50", t: "new images people would want to send", x: "" },
               ].flatMap((b, i) => [
                 ...(i ? [<div key={`a${b.l}`} style={{ display: "grid", placeItems: "center" }}><ArrowRight size={52} color="#5F6368" aria-hidden /></div>] : []),
                 <div key={b.l} className="card" style={{ padding: "40px 40px 44px", borderTop: `10px solid ${b.c}`, display: "flex", flexDirection: "column", justifyContent: "flex-start", gap: 14 }}>
@@ -187,7 +187,7 @@ export const cultural: Deck = {
                     <>
                       {b.big && <p style={{ fontSize: 120, fontWeight: 700, lineHeight: 1, color: b.c, margin: 0 }}>{b.big}</p>}
                       <p style={{ fontSize: 40, fontWeight: 600, lineHeight: 1.2, margin: 0 }}>{b.t}</p>
-                      <p style={{ fontSize: 28, lineHeight: 1.4, color: "#5F6368", margin: 0 }}>{b.x}</p>
+                      {b.x && <p style={{ fontSize: 28, lineHeight: 1.4, color: "#5F6368", margin: 0 }}>{b.x}</p>}
                     </>
                   )}
                 </div>,
