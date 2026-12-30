@@ -48,12 +48,9 @@ export const cultural: Deck = {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 110, height: "100%", alignItems: "center" }}>
           <div>
             <Head eyebrow="The problem" mb={48}>AI image creation was slipping<br />in our non‑US markets</Head>
-            <div className="rise" style={{ ...d(1), display: "flex", alignItems: "center", gap: 36, marginBottom: 56 }}>
-              <div>
-                <p className="lede" style={{ color: "#202124", fontWeight: 600 }}>Daily image prompting outside the US went down by</p>
-                <p className="body">Early 2026</p>
-              </div>
-              <p className="big c-red" style={{ whiteSpace: "nowrap" }}>4%</p>
+            <div className="rise" style={{ ...d(1), marginBottom: 56 }}>
+              <p className="lede" style={{ color: "#202124", fontWeight: 600, marginBottom: 4 }}>In early 2026, daily image prompting outside the US fell</p>
+              <p className="big c-red" style={{ whiteSpace: "nowrap", lineHeight: 1 }}>4%</p>
             </div>
             <div className="points">
               <Point i={2} Icon={ArrowDownRight} color="red" title="Lagging where we usually win">India and Indonesia</Point>
@@ -96,7 +93,7 @@ export const cultural: Deck = {
                 <p className="label" style={{ color: "#188038" }}>What would inspire them</p>
                 <div className="points" style={{ gap: 28, margin: "28px 0 32px" }}>
                   <Point Icon={Heart} color="green" title="Images they’d send to loved ones">Emotions to react with, moments to celebrate</Point>
-                  <Point Icon={Palette} color="green" title="Cute, playful styles">Anime won across the board</Point>
+                  <Point Icon={Palette} color="green" title="Cute, playful styles">Lighthearted, cartoon-like styles scored well in every market</Point>
                 </div>
                 <div className="chips">
                   {["Reactions", "Celebrations", "Everyday moments"].map((t) => <p key={t} className="chip chip-green">{t}</p>)}
