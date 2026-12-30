@@ -49,11 +49,11 @@ export const cultural: Deck = {
           <div>
             <Head eyebrow="The problem" mb={48}>AI image creation was slipping<br />in our non‑US markets</Head>
             <div className="rise" style={{ ...d(1), display: "flex", alignItems: "center", gap: 36, marginBottom: 56 }}>
-              <p className="big c-red" style={{ whiteSpace: "nowrap" }}>−4%</p>
               <div>
-                <p className="lede" style={{ color: "#202124", fontWeight: 600 }}>daily active prompting outside the US</p>
+                <p className="lede" style={{ color: "#202124", fontWeight: 600 }}>Daily image prompting outside the US went down by</p>
                 <p className="body">Early 2026</p>
               </div>
+              <p className="big c-red" style={{ whiteSpace: "nowrap" }}>4%</p>
             </div>
             <div className="points">
               <Point i={2} Icon={ArrowDownRight} color="red" title="Lagging where we usually win">India and Indonesia</Point>
@@ -72,7 +72,7 @@ export const cultural: Deck = {
       tone: "tint",
       notes: [
         "UX Research **confirmed our suspicion**. In a study with 41 people in Brazil, India, Indonesia and Egypt, the icebreakers weren’t landing, for exactly those reasons. The images were **irrelevant to their everyday chats**, and the **style felt off**: too dark, too aggressive, too fake.",
-        "What they wanted was warmth. Real emotion, playful styles, and in Indonesia especially, cute and anime. Promotion couldn’t fix that. **We had to change the images themselves.**",
+        "What would inspire them? Images they could see themselves **sending to friends and family**: human emotions to react to what someone said, or to celebrate a moment. And cute, playful styles, like anime. Promotion couldn’t fix that. **We had to change the images themselves.**",
       ],
       content: (
         <>
@@ -93,13 +93,13 @@ export const cultural: Deck = {
                 </div>
               </div>
               <div className="card rise" style={{ ...d(3), borderTop: "12px solid #34A853" }}>
-                <p className="label" style={{ color: "#188038" }}>What they wanted instead</p>
+                <p className="label" style={{ color: "#188038" }}>What would inspire them</p>
                 <div className="points" style={{ gap: 28, margin: "28px 0 32px" }}>
-                  <Point Icon={Heart} color="green" title="Everyday scenes and emotions">Moments from daily life, and feelings they’d send in group and 1:1 chats with friends and family</Point>
-                  <Point Icon={Palette} color="green" title="Cute, playful styles">Styles like anime did better across the board</Point>
+                  <Point Icon={Heart} color="green" title="Images they’d send to loved ones">Emotions to react with, moments to celebrate</Point>
+                  <Point Icon={Palette} color="green" title="Cute, playful styles">Anime won across the board</Point>
                 </div>
                 <div className="chips">
-                  {["Happy people", "Celebrations", "Relatable moments"].map((t) => <p key={t} className="chip chip-green">{t}</p>)}
+                  {["Reactions", "Celebrations", "Everyday moments"].map((t) => <p key={t} className="chip chip-green">{t}</p>)}
                 </div>
               </div>
             </div>
