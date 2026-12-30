@@ -409,7 +409,7 @@ export const cultural: Deck = {
               ))}
             </div>
             <div className="points">
-              <Point i={3} Icon={Palette} color="blue" title="1 · Styled by research">Prompt language matched the styles UXR said users wanted</Point>
+              <Point i={3} Icon={Palette} color="blue" title="1 · Styled by research">Same bright, fresh look users loved in the new inventory</Point>
               <Point i={4} Icon={Languages} color="yellow" title="2 · Culturally accurate">Localization chose resonant symbols and concepts</Point>
               <Point i={5} Icon={ShieldCheck} color="green" title="3 · Safe to celebrate">Legal, privacy and comms checks for sensitive holidays, risky content and world events</Point>
             </div>
