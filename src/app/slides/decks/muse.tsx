@@ -173,47 +173,6 @@ export const muse: Deck = {
       ),
     },
     {
-      id: "insights",
-      tone: "tint",
-      notes: [
-        "**1. “Meet Muse” opened every top headline.** People tapped when they knew what it was.",
-        "**2. Specific beat everyday,** 59 to 51, with the same headline.",
-        "**3. Abstract promises lost,** even when the body said “Meet Muse.”"
-      ],
-      content: (
-        <>
-          <Head eyebrow="The Facebook test" mb={28}>What the numbers taught us</Head>
-          <div className="fill" style={{ gap: 32 }}>
-            <div className="card rise" style={{ ...d(1), padding: "30px 44px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 18 }}>
-                <p className="label">Top 3 · taps per 10,000 people</p>
-                <p className="label">Facebook feed · 734K people</p>
-              </div>
-              {test.slice(0, 3).map((r, i) => (
-                <div key={i} style={{ display: "grid", gridTemplateColumns: "640px 1fr 70px", gap: 28, alignItems: "center", marginBottom: i < 2 ? 16 : 0 }}>
-                  <p style={{ fontSize: 26, fontWeight: 600, color: "#202124" }}>“{r.t}”<span className="small" style={{ display: "block", fontSize: 23, fontWeight: 400 }}><b className="c-ink">{r.a.split(": ")[0]}:</b> {r.a.split(": ")[1]}</span></p>
-                  <div className="bar"><div className="bar-fill sd-grow" style={{ width: `${(r.v / 60) * 100}%`, background: r.tier === 1 ? "#34A853" : "#81C995", ...d(i) }} /></div>
-                  <p style={{ fontSize: 28, fontWeight: 700, color: "#188038" }}>{r.v}</p>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 40, padding: "0 8px", marginTop: 28 }}>
-              {[
-                ["1", "blue", "“Meet Muse” opened every top headline"],
-                ["2", "green", "Specific descriptions drew more taps"],
-                ["3", "red", "Abstract promises came last"],
-              ].map(([n, c, t], i) => (
-                <div key={n} className="rise" style={{ ...d(i + 3), display: "flex", gap: 20, alignItems: "flex-start" }}>
-                  <p className={`step s-${c}`} style={{ flex: "none" }}>{n}</p>
-                  <p style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.25, color: "#202124", margin: 0 }}>{t}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </>
-      ),
-    },
-    {
       id: "principles",
       notes: [
         "**Three principles from the data:**",
