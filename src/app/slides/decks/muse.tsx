@@ -288,17 +288,19 @@ export const muse: Deck = {
     {
       id: "surfaces",
       notes: [
-        "**Then smaller:** Agents page, new Meta AI chat, a tiny banner.",
-        "**The space changed. The voice didn’t.** Five surfaces, one framework, no new testing."
+        "**Then smaller spaces, so I made tradeoffs.**",
+        "**Agents page:** short title space, so only the leading value prop and use cases.",
+        "**Meta AI null state:** room for one conversation starter, so it’s the intro: “Meet Muse.”",
+        "**The space changed. The voice didn’t.** Five surfaces, one framework."
       ],
       content: (
         <>
-          <Head eyebrow="In execution · Surfaces 3, 4 and 5">Messaging scaled from entry points to banners</Head>
+          <Head eyebrow="In execution · Surfaces 3, 4 and 5">Tiny spaces forced content tradeoffs</Head>
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "300px 300px 1fr", gap: 48, alignItems: "end" }}>
               {[
-                ["agents-page.png", "3. Agents page", "Connector entry point: leading line + use cases"],
-                ["meta-ai-null-state.png", "4. Meta AI null state", "New chat suggestion: header"],
+                ["agents-page.png", "3. Agents page", "Short title space: value prop + use cases only"],
+                ["meta-ai-null-state.png", "4. Meta AI null state", "Room for one starter: “Meet Muse”"],
               ].map(([s, t, p], i) => (
                 <figure key={s} className="rise" style={d(i + 1)}>
                   <Img src={`${B}/${s}`} alt={t} className="phone" style={{ width: 300, height: 620 }} />

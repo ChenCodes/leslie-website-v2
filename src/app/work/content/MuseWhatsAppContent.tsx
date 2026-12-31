@@ -804,7 +804,7 @@ export default function MuseWhatsAppContent() {
         />
         <Screen
           src="/work/muse-whatsapp/agents-page.png"
-          alt="WhatsApp Agents page: Chat with your agents directly on WhatsApp, an Add an agent button, and a Miffy agent card with a Reconnect button"
+          alt="WhatsApp Agents page: Chat with your agents directly on WhatsApp, an Add an agent button, and a Muse agent card with a Reconnect button"
           width={1170}
           height={2532}
           caption="The Agents page"
