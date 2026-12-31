@@ -52,7 +52,7 @@ export const cultural: Deck = {
             <Head eyebrow="The problem" mb={48}>AI image creation was slipping<br />in our non‑US markets</Head>
             <div className="rise" style={{ ...d(1), marginBottom: 56 }}>
               <p className="lede" style={{ color: "#202124", fontWeight: 600, marginBottom: 4 }}>In early 2026, daily image prompting outside the US fell</p>
-              <p className="big c-red" style={{ whiteSpace: "nowrap", lineHeight: 1 }}>4%</p>
+              <p className="big c-red" style={{ whiteSpace: "nowrap", lineHeight: 1 }}>−4%</p>
             </div>
             <div className="points">
               <Point i={2} Icon={ArrowDownRight} color="red" title="Lagging where we usually win">India and Indonesia</Point>
