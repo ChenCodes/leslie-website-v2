@@ -315,14 +315,13 @@ export const muse: Deck = {
                   <p className="label" style={{ marginBottom: 18 }}>The framework in action</p>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 28 }}>
                     {[
-                      ["Header", "#4285F4", "“Meet Muse”", "Opens the new chat and the banner"],
-                      ["Leading line", "#34A853", "“Hand off tasks”", "On the entry point and the banner"],
-                      ["Use cases", "#FBBC04", "“Managing emails”", "Comes first wherever tasks are listed"],
-                    ].map(([part, color, copy, where]) => (
+                      ["Header", "#4285F4", "“Meet Muse”"],
+                      ["Leading line", "#34A853", "“Hand off tasks”"],
+                      ["Use cases", "#FBBC04", "“Managing emails”"],
+                    ].map(([part, color, copy]) => (
                       <div key={part} style={{ borderLeft: `6px solid ${color}`, paddingLeft: 18 }}>
                         <p className="small">{part}</p>
                         <p className="point-title" style={{ fontSize: 28 }}>{copy}</p>
-                        <p className="small">{where}</p>
                       </div>
                     ))}
                   </div>
@@ -350,7 +349,6 @@ export const muse: Deck = {
             <div className="rise" style={d(1)}>
               <p className="big c-sun" style={{ fontSize: 150 }}>0 → 4M</p>
               <p style={{ marginTop: 16, fontSize: 44, fontWeight: 600, lineHeight: 1.2, color: "#F8F9FA" }}>daily Muse prompts from WhatsApp</p>
-              <p className="lede" style={{ marginTop: 12 }}>1.5 months after launch, with zero missed deadlines</p>
             </div>
             <div className="rise" style={d(2)}>
               {[["Goal", "2M in 2 months"], ["Expected", "4M around month 8"], ["Actual", "4M in 1.5 months"]].map(([k, v], i) => (
