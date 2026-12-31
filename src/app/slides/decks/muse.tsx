@@ -97,7 +97,7 @@ export const muse: Deck = {
       content: (
         <>
           <Head eyebrow="The ask">Launch Muse on WhatsApp, fast</Head>
-          <div className="fill"><p className="lede rise" style={{ ...d(1), width: 1560, marginBottom: 56 }}>Leadership wanted new entry points and promotions that got WhatsApp users to <b style={{ color: "#202124" }}>download Muse and talk to it from WhatsApp</b>. Then the launch moved up a couple of months.</p>
+          <div className="fill"><p className="lede rise" style={{ ...d(1), width: 1560, marginBottom: 56 }}>Leadership wanted promotions that got WhatsApp users to <b style={{ color: "#202124" }}>try Muse from WhatsApp</b>.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 36 }}>
             <CardPoint i={2} Icon={CalendarClock} color="red" title="7 business days"><p>To build the content strategy for launch.</p></CardPoint>
             <CardPoint i={3} Icon={Database} color="yellow" title="No WhatsApp data"><p>No time for new UX research or content testing.</p></CardPoint>
