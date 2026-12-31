@@ -110,14 +110,15 @@ export const muse: Deck = {
       id: "space",
       tone: "tint",
       notes: [
-        "**Their page informed. Ours had to sell.**",
+        "**The Muse team asked us to reuse their education page’s language.** I said we couldn’t lift it directly, for two reasons.",
         "**Wrong tone:** it explained Muse. Their users had already signed up, so it didn’t need a hook. Ours hadn’t.",
         "**Less space:** a full page vs. a small banner. I had to pick only the key use cases."
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The challenge" mb={44}>Their page informed. Ours had to sell.</Head>
+            <Head eyebrow="The challenge" mb={24}>Their page informed. Ours had to sell.</Head>
+            <p className="body rise" style={{ ...d(1), marginBottom: 40 }}>The Muse team asked us to reuse their education page’s language. I said we couldn’t lift it directly, for two reasons:</p>
             <div className="points">
               <Step i={2} n={1} color="red" title="The wrong tone to sell"><p className="small">It explained Muse. We needed to hook people.</p></Step>
               <Step i={3} n={2} color="blue" title="Far less space"><p className="small">We had to pick only the key use cases from it.</p></Step>
