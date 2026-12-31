@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowDownRight, ArrowRight, CalendarHeart, Check, Heart, Languages, LayoutGrid, MapPin, MessageCircleOff, Palette, PartyPopper, Pizza, ScanSearch, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Check, Heart, Languages, LayoutGrid, MapPin, MessageCircleOff, Palette, PartyPopper, Pizza, ScanSearch, ShieldCheck } from "lucide-react";
 import { Fragment } from "react";
 import { Cover, d, Dots, Head, Img, Point, Stat, type Deck } from "../kit";
 import { CulturalCampaignsPreview } from "../../components/ThumbnailPreviews";
@@ -110,61 +110,6 @@ export const cultural: Deck = {
       ),
     },
     {
-      id: "holiday-insight",
-      notes: [
-        "**Second finding, from data science:** casual users created around **major holidays.**",
-        "**Why:** to connect with loved ones. Christmas cards, Diwali greetings.",
-        "**So I built on that behavior.**"
-      ],
-      content: (
-        <>
-          <Head eyebrow="The second finding">Holidays gave people a reason to create</Head>
-          <div className="fill" style={{ justifyContent: "center" }}>
-            <div className="card rise" style={{ ...d(1), padding: "56px 64px", borderLeft: "12px solid #34A853" }}>
-              <p className="label" style={{ color: "#188038", marginBottom: 20 }}>Central Meta data science</p>
-              <p style={{ fontSize: 56, fontWeight: 600, lineHeight: 1.2, color: "#202124", margin: 0 }}>
-                Casual users created around <span className="c-green">major holidays</span>, to connect with loved ones.
-              </p>
-            </div>
-            <div className="chips rise" style={{ ...d(2), marginTop: 40, flexWrap: "nowrap" }}>
-              {["🎄 Christmas", "🪔 Diwali", "💀 Día de los Muertos"].map((t) => <p key={t} className="chip chip-green" style={{ fontSize: 26, padding: "10px 24px" }}>{t}</p>)}
-            </div>
-          </div>
-        </>
-      ),
-    },
-    {
-      id: "strategy",
-      notes: [
-        "**Two findings, two prongs.**",
-        "**1. Everyday images worth sending.**",
-        "**2. Show up for their holidays.**"
-      ],
-      content: (
-        <>
-          <Head eyebrow="The strategy">Two findings, two prongs</Head>
-          <div className="fill">
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
-              {[
-                { n: 1, c: "#1967D2", Icon: Heart, color: "blue" as const, f: "Our images didn’t fit people’s chats", t: "Create a new everyday inventory", x: "Playful and relevant enough to send, based on what users told us." },
-                { n: 2, c: "#188038", Icon: CalendarHeart, color: "green" as const, f: "Holidays give people a reason to create", t: "Create seasonal holiday content", x: "Reach people at the moments they’re most likely to create." },
-              ].map((g) => (
-                <div key={g.n} className="rise" style={d(g.n)}>
-                  <p className="label">What we learned</p>
-                  <p className="body" style={{ color: "#202124" }}>{g.f}</p>
-                  <ArrowDown size={44} color={g.c} aria-hidden style={{ display: "block", margin: "24px 0" }} />
-                  <div className="card" style={{ borderTop: `12px solid ${g.c}` }}>
-                    <p className="label" style={{ color: g.c, marginBottom: 24 }}>Prong {g.n}</p>
-                    <Point Icon={g.Icon} color={g.color} title={g.t}>{g.x}</Point>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </>
-      ),
-    },
-    {
       id: "team",
       tone: "tint",
       notes: [
@@ -174,7 +119,7 @@ export const cultural: Deck = {
       ],
       content: (
         <>
-          <Head eyebrow="Prong 1 · The challenge" mb={32}>We needed new images, but had no AI art team</Head>
+          <Head eyebrow="Everyday inventory · The challenge" mb={32}>We needed new images, but had no AI art team</Head>
           <div className="fill">
             <div className="rise" style={{ ...d(1), display: "grid", gridTemplateColumns: "1fr 56px 1.2fr 56px 1fr", gap: 20, alignItems: "stretch" }}>
               {[
@@ -206,13 +151,13 @@ export const cultural: Deck = {
     {
       id: "working-prompts",
       notes: [
-        "**Prong 1, done: everyday inventory refreshed.**",
+        "**First step done: everyday inventory refreshed.**",
         "**A hug for a friend, a cake for big moments, pizza just because.**",
         "**One prompt structure** made them feel like a family: close-up subject, soft 3D, bright color."
       ],
       content: (
         <>
-          <Head eyebrow="Prong 1 · Complete" mb={28}>Our everyday inventory, refreshed</Head>
+          <Head eyebrow="Everyday inventory · Refreshed" mb={28}>Our everyday inventory, refreshed</Head>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", columnGap: 20, rowGap: 32 }}>
             {[
               {
@@ -276,7 +221,8 @@ export const cultural: Deck = {
       notes: [
         "**Did it work? Before vs. after,** in Brazil, India and Indonesia.",
         "**AI image users:** 7 → **17 of 21** preferred the new style for sharing.",
-        "**Non-users:** 2 → **14 of 17.** Small study, same answer in every market."
+        "**Non-users:** 2 → **14 of 17.** Small study, same answer in every market.",
+        "**This gave us the confidence to launch the new inventory.** Impact comes at the end."
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "668px 1fr", gap: 84, height: "100%", alignItems: "center" }}>
@@ -291,7 +237,7 @@ export const cultural: Deck = {
             </figure>
           </div>
           <div>
-            <Head eyebrow="Prong 1 · Did the new inventory work?" mb={20}>Users preferred the new images</Head>
+            <Head eyebrow="Everyday inventory · Did it work?" mb={20}>Users preferred the new images</Head>
             <p className="body rise" style={{ ...d(1), marginBottom: 36 }}>In interviews across Brazil, India and Indonesia, participants compared the before and after. The after scored higher on <b className="c-ink">relevance</b> and <b className="c-ink">preferred style</b>.</p>
             <p className="label rise" style={{ ...d(2), marginBottom: 20 }}>People who preferred each style for sharing on WhatsApp</p>
             {[
@@ -307,12 +253,34 @@ export const cultural: Deck = {
                 <div className="bar"><div className="bar-fill sd-grow" style={{ width: `${(r.b / r.t) * 100}%`, background: "#34A853", ...d(i + 1) }} /></div>
               </div>
             ))}
-            <div className="chips rise" style={{ ...d(5), marginBottom: 32 }}>
-              {["Relevant to their chats", "Fresh and bright", "Preferred in every market"].map((t) => <p key={t} className="chip chip-green">{t}</p>)}
-            </div>
+            <p className="rise" style={{ ...d(5), marginBottom: 32, padding: "16px 24px", borderRadius: 14, background: "#E6F4EA", color: "#137333", fontSize: 27, fontWeight: 600 }}>This gave us the confidence to launch the new inventory.</p>
             <p className="quote rise" style={{ ...d(6), fontSize: 25, borderColor: "#34A853" }}>“I’m more likely to share these on WhatsApp because they are closer to the topics that I’m interested in.” <span className="small">· Participant in Brazil</span></p>
           </div>
         </div>
+      ),
+    },
+    {
+      id: "holiday-insight",
+      notes: [
+        "**Next, a second finding from data science:** casual users created around **major holidays.**",
+        "**Why:** to connect with loved ones. Christmas cards, Diwali greetings.",
+        "**So I built on that behavior.**"
+      ],
+      content: (
+        <>
+          <Head eyebrow="Next · Holiday content">Holidays gave people a reason to create</Head>
+          <div className="fill" style={{ justifyContent: "center" }}>
+            <div className="card rise" style={{ ...d(1), padding: "56px 64px", borderLeft: "12px solid #34A853" }}>
+              <p className="label" style={{ color: "#188038", marginBottom: 20 }}>Central Meta data science</p>
+              <p style={{ fontSize: 56, fontWeight: 600, lineHeight: 1.2, color: "#202124", margin: 0 }}>
+                Casual users created around <span className="c-green">major holidays</span>, to connect with loved ones.
+              </p>
+            </div>
+            <div className="chips rise" style={{ ...d(2), marginTop: 40, flexWrap: "nowrap" }}>
+              {["🎄 Christmas", "🪔 Diwali", "💀 Día de los Muertos"].map((t) => <p key={t} className="chip chip-green" style={{ fontSize: 26, padding: "10px 24px" }}>{t}</p>)}
+            </div>
+          </div>
+        </>
       ),
     },
     {
@@ -325,7 +293,7 @@ export const cultural: Deck = {
       ],
       content: (
         <>
-          <Head eyebrow="Prong 2 · Seasonal holiday content" mb={20}>We picked the markets, then the holidays</Head>
+          <Head eyebrow="Holiday content · Where and when" mb={20}>We picked the markets, then the holidays</Head>
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "430px 60px 500px 90px 1fr", alignItems: "stretch", height: 720 }}>
               <div className="rise" style={{ ...d(1), display: "flex", flexDirection: "column" }}>
@@ -403,7 +371,7 @@ export const cultural: Deck = {
       ],
       content: (
         <>
-          <Head eyebrow="Prong 2 · Creating the holiday content">We designed a celebratory look for the Independence Days</Head>
+          <Head eyebrow="Holiday content · Creating it">We designed a celebratory look for the Independence Days</Head>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 700px", gap: 80, flex: 1, minHeight: 0, alignItems: "center" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
               {[
@@ -439,7 +407,7 @@ export const cultural: Deck = {
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 620px", gap: 90, paddingRight: 70, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="Prong 2 · A challenge mid-launch" mb={36}>Marginal users may miss our content</Head>
+            <Head eyebrow="Holiday content · A challenge mid-launch" mb={36}>Marginal users may miss our content</Head>
             <div className="rise" style={{ ...d(1), borderLeft: "8px solid #EA4335", paddingLeft: 28, marginBottom: 32 }}>
               <p className="label" style={{ color: "#C5221F", marginBottom: 8 }}>What I noticed</p>
               <p className="body">Globally, only <b className="c-ink">≤5%</b> of people who opened the chat menu tapped the AI image entry point</p>
@@ -467,7 +435,7 @@ export const cultural: Deck = {
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "560px 1fr", gap: 90, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="Prong 2 · In execution">It showed up everywhere people create</Head>
+            <Head eyebrow="Holiday content · In execution">It showed up everywhere people create</Head>
             <div className="points">
               <Point i={1} Icon={LayoutGrid} color="blue" title="Three AI image surfaces">Chat, calling backgrounds and Status.</Point>
               <Point i={2} Icon={MapPin} color="green" title="Only where it’s celebrated">India’s set launched in India, and Indonesia’s in Indonesia.</Point>
@@ -499,7 +467,7 @@ export const cultural: Deck = {
       content: (
         <>
           <Dots />
-          <p className="eyebrow rise" style={d(0)}>The impact of both prongs · Spring to mid-December 2026</p>
+          <p className="eyebrow rise" style={d(0)}>The impact · Spring to mid-December 2026</p>
           <h2 className="head rise" style={{ ...d(0), marginBottom: 64 }}>Daily prompting grew nearly 6×</h2>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 64, marginBottom: 64 }}>
             <Stat light i={1} value="+70%" label="daily active image prompting from the India and Indonesia holidays" />
