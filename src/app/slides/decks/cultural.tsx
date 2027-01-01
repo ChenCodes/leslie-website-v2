@@ -113,7 +113,7 @@ export const cultural: Deck = {
       tone: "tint",
       notes: [
         "**Challenge:** we needed new images, but had **no AI art team and no headcount.**",
-        "**I built one from our illustrators:** trained them on prompting playgrounds, taught best practices, set requirements and gave feedback.",
+        "**I built one from our illustrators:** set up internal prompting playgrounds, taught prompting structures, set requirements and gave feedback.",
         "**Result: WhatsApp’s first AI art team, ~50 new images.**"
       ],
       content: (
@@ -123,7 +123,7 @@ export const cultural: Deck = {
             <div className="rise" style={{ ...d(1), display: "grid", gridTemplateColumns: "1fr 56px 1.2fr 56px 1fr", gap: 20, alignItems: "stretch" }}>
               {[
                 { l: "What we lacked", c: "#C5221F", t: "No AI art team, no headcount", x: "Our illustrators only made icons, brand and marketing art." },
-                { l: "How I solved it", c: "#1967D2", list: ["Trained them on prompting playgrounds", "Taught prompting best practices", "Set requirements, gave feedback"] },
+                { l: "How I solved it", c: "#1967D2", list: ["Set up internal prompting playgrounds", "Taught prompting structures", "Set requirements, gave feedback"] },
                 { l: "The result", c: "#188038", big: "~50", t: "new images people would want to send", x: "" },
               ].flatMap((b, i) => [
                 ...(i ? [<div key={`a${b.l}`} style={{ display: "grid", placeItems: "center" }}><ArrowRight size={52} color="#5F6368" aria-hidden /></div>] : []),
@@ -237,7 +237,7 @@ export const cultural: Deck = {
           </div>
           <div>
             <Head eyebrow="Everyday inventory · Did it work?" mb={20}>Users preferred the new images</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 36 }}>In interviews across Brazil, India and Indonesia, participants compared the before and after. The after scored higher on <b className="c-ink">relevance</b> and <b className="c-ink">preferred style</b>.</p>
+            <p className="body rise" style={{ ...d(1), marginBottom: 36 }}>The new images won on <b className="c-ink">relevance</b> and <b className="c-ink">style</b>.</p>
             <p className="label rise" style={{ ...d(2), marginBottom: 20 }}>People who preferred each style for sharing on WhatsApp</p>
             {[
               { g: "AI image users", t: 21, a: 7, b: 17 },
