@@ -312,15 +312,16 @@ export const muse: Deck = {
                 <p className="cap"><span style={{ color: "#202124" }}>5. Meta AI chat banner</span> · all four parts</p>
                 <div className="card flat" style={{ marginTop: 32, padding: 28 }}>
                   <p className="label" style={{ marginBottom: 18 }}>The framework in action</p>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 28 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, auto)", justifyContent: "space-between", gap: 20 }}>
                     {[
                       ["Header", "#4285F4", "“Meet Muse”"],
                       ["Leading line", "#34A853", "“Hand off tasks”"],
                       ["Use cases", "#FBBC04", "“Managing emails”"],
+                      ["CTA", "#EA4335", "“Try Muse”"],
                     ].map(([part, color, copy]) => (
-                      <div key={part} style={{ borderLeft: `6px solid ${color}`, paddingLeft: 18 }}>
+                      <div key={part} style={{ borderLeft: `6px solid ${color}`, paddingLeft: 16 }}>
                         <p className="small">{part}</p>
-                        <p className="point-title" style={{ fontSize: 28 }}>{copy}</p>
+                        <p className="point-title" style={{ fontSize: 26, whiteSpace: "nowrap" }}>{copy}</p>
                       </div>
                     ))}
                   </div>
