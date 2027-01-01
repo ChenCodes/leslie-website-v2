@@ -20,10 +20,9 @@ export const cultural: Deck = {
       ],
       content: (
         <Cover
-          eyebrow="Case study · WhatsApp · AI images"
           title={<>Making Meta AI images <span className="c-blue">globally loved</span></>}
-          lede="We made AI images people around the world wanted to send, and daily prompting grew about 6x."
-          chips={[["Founder, AI image model team", "blue"], ["Transformed icebreaker images", "green"], ["~6× daily prompting", "yellow"]]}
+          lede="We supercharged AI image prompting by inspiring people across cultures with new icebreakers."
+          role="Founder, WhatsApp’s first AI art team"
           art={
             <div style={{ position: "absolute", left: 1170, top: 190, width: 620, height: 700 }}>
               {[

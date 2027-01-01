@@ -112,19 +112,21 @@ export function InShort({ children, art }: { children: ReactNode; art: ReactNode
   );
 }
 
-export function Cover({ eyebrow, title, lede, chips, art }: { eyebrow: string; title: ReactNode; lede: string; chips: [string, Color | "ink"][]; art: ReactNode }) {
+export function Cover({ eyebrow, title, lede, chips, art, role = "Content Design" }: { eyebrow?: string; title: ReactNode; lede: string; chips?: [string, Color | "ink"][]; art: ReactNode; role?: string }) {
   return (
     <>
       <div style={{ position: "absolute", left: 128, top: 0, width: 980, height: 1080, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <p className="eyebrow rise" style={d(0)}>{eyebrow}</p>
+        {eyebrow && <p className="eyebrow rise" style={d(0)}>{eyebrow}</p>}
         <h1 className="title rise" style={{ ...d(1), marginBottom: 36 }}>{title}</h1>
-        <p className="lede rise" style={{ ...d(2), width: 880, marginBottom: 40 }}>{lede}</p>
-        <div className="chips rise" style={{ ...d(3), marginBottom: 48 }}>
-          {chips.map(([t, c]) => (
-            <p key={t} className={`chip chip-${c}`}>{t}</p>
-          ))}
-        </div>
-        <p className="body rise" style={{ ...d(4), color: "#202124", fontWeight: 600 }}>Leslie Lee Chen · Content Design</p>
+        <p className="lede rise" style={{ ...d(2), width: 880, marginBottom: chips?.length ? 40 : 56 }}>{lede}</p>
+        {chips?.length ? (
+          <div className="chips rise" style={{ ...d(3), marginBottom: 48 }}>
+            {chips.map(([t, c]) => (
+              <p key={t} className={`chip chip-${c}`}>{t}</p>
+            ))}
+          </div>
+        ) : null}
+        <p className="body rise" style={{ ...d(4), color: "#202124", fontWeight: 600 }}>Leslie Lee Chen · {role}</p>
       </div>
       {art}
       <div className="dot d-yellow pop" style={{ left: 1160, top: 150, width: 40, height: 40, ...d(4) }} />
