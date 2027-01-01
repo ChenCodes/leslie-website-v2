@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowRight, Check, Heart, Languages, LayoutGrid, MapPin, MessageCircleOff, Palette, PartyPopper, Pizza, ScanSearch, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Check, Heart, Languages, LayoutGrid, MapPin, MessageCircleOff, Palette, PartyPopper, Pizza, ShieldCheck } from "lucide-react";
 import { Fragment } from "react";
 import { Cover, d, Dots, Head, Img, Point, Stat, type Deck } from "../kit";
 import { CulturalCampaignsPreview } from "../../components/ThumbnailPreviews";
@@ -48,14 +48,13 @@ export const cultural: Deck = {
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 400px", gap: 110, height: "100%", alignItems: "center" }}>
           <div>
-            <Head eyebrow="The problem" mb={48}>AI image creation was slipping<br />in our non‑US markets</Head>
-            <div className="rise" style={{ ...d(1), marginBottom: 56 }}>
-              <p className="lede" style={{ color: "#202124", fontWeight: 600, marginBottom: 4 }}>In early 2026, daily image prompting outside the US fell</p>
-              <p className="big c-red" style={{ whiteSpace: "nowrap", lineHeight: 1 }}>−4%</p>
+            <Head eyebrow="The problem" mb={64}>AI image creation was slipping<br />in our non‑US markets</Head>
+            <div className="rise" style={{ ...d(1), marginBottom: 72 }}>
+              <p className="lede" style={{ color: "#202124", fontWeight: 600, marginBottom: 8 }}>In early 2026, daily image prompting outside the US fell</p>
+              <p className="big c-red" style={{ whiteSpace: "nowrap", lineHeight: 1, fontSize: 220 }}>−4%</p>
             </div>
-            <div className="points">
+            <div className="points" style={{ paddingTop: 40, borderTop: "2px solid #E3E3E0" }}>
               <Point i={2} Icon={ArrowDownRight} color="red" title="Lagging where we usually win">India and Indonesia</Point>
-              <Point i={3} Icon={ScanSearch} color="yellow" title="Our suspect: the icebreakers">US-centric imagery, one style, on the first page people see</Point>
             </div>
           </div>
           <div>
