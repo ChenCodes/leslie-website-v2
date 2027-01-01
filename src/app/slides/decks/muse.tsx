@@ -291,6 +291,7 @@ export const muse: Deck = {
         "**Then smaller spaces, so I made tradeoffs.**",
         "**Agents page:** the title was locked as the agent name. My only leeway was the description, and it had to convey function fast.",
         "**Meta AI null state:** only 5–6 words to introduce the brand, so it’s “Meet Muse, your new AI agent.”",
+        "**Chat banner:** all four parts, but I had to cut two use cases to fit.",
         "**The space changed. The voice didn’t.** Five surfaces, one framework."
       ],
       content: (
@@ -299,8 +300,8 @@ export const muse: Deck = {
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "300px 300px 1fr", gap: 48, alignItems: "end" }}>
               {[
-                ["agents-page.png", "3. Agents page", "Title locked as agent name."],
-                ["meta-ai-null-state.png", "4. Meta AI null state", "Only 5–6 words to introduce the brand."],
+                ["agents-page.png", "3. Agents page", "Agent name locked for headline."],
+                ["meta-ai-null-state.png", "4. Meta AI null state", "No room to sell. 5–6 words to intro."],
               ].map(([s, t, p], i) => (
                 <figure key={s} className="rise" style={d(i + 1)}>
                   <Img src={`${B}/${s}`} alt={t} className="phone" style={{ width: 300, height: 620 }} />
@@ -309,7 +310,7 @@ export const muse: Deck = {
               ))}
               <div className="rise" style={d(3)}>
                 <Img src={`${B}/meta-ai-chat-banner.png`} alt="Meta AI chat banner: Meet Muse, your new AI agent. Try Muse." className="shot" style={{ width: "100%", height: "auto" }} />
-                <p className="cap"><span style={{ color: "#202124" }}>5. Meta AI chat banner</span> · all four parts</p>
+                <p className="cap"><span style={{ color: "#202124" }}>5. Meta AI chat banner</span> · cut 2 use cases</p>
                 <div className="card flat" style={{ marginTop: 32, padding: 28 }}>
                   <p className="label" style={{ marginBottom: 18 }}>The framework in action</p>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(4, auto)", justifyContent: "space-between", gap: 20 }}>
