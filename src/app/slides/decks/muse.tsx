@@ -110,17 +110,17 @@ export const muse: Deck = {
       tone: "tint",
       notes: [
         "**The Muse team asked us to reuse their education page’s language.** I said we couldn’t lift it directly, for two reasons.",
-        "**Wrong tone:** it explained Muse. Their users had already signed up, so it didn’t need a hook. Ours hadn’t.",
-        "**Less space:** a full page vs. a small banner. I had to pick only the key use cases."
+        "**We had to hook people.** Their users had already signed up. Ours weren’t looking for Muse.",
+        "**In a fraction of the space.** A full page vs. a small banner, so every word had to resonate with WhatsApp users."
       ],
       content: (
         <div style={{ display: "grid", gridTemplateColumns: "640px 350px 1fr", gap: 72, height: "100%", alignItems: "center" }}>
           <div>
             <Head eyebrow="The challenge" mb={24}>Their page informed. Ours had to sell.</Head>
-            <p className="body rise" style={{ ...d(1), marginBottom: 40 }}>The Muse team asked us to reuse their education page’s language. I said we couldn’t lift it directly, for two reasons:</p>
+            <p className="body rise" style={{ ...d(1), marginBottom: 40 }}>The Muse team wanted us to reuse their page. I pushed back:</p>
             <div className="points">
-              <Step i={2} n={1} color="red" title="The wrong tone to sell"><p className="small">It explained Muse. We needed to hook people.</p></Step>
-              <Step i={3} n={2} color="blue" title="Far less space"><p className="small">We had to pick only the key use cases from it.</p></Step>
+              <Step i={2} n={1} color="red" title="We had to hook people"><p className="small">They weren’t looking for Muse.</p></Step>
+              <Step i={3} n={2} color="blue" title="In a fraction of the space"><p className="small">Every word had to resonate with WhatsApp users.</p></Step>
             </div>
           </div>
           <figure className="rise" style={d(1)}>
