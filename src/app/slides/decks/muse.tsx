@@ -207,7 +207,7 @@ export const muse: Deck = {
       id: "framework",
       notes: [
         "**I turned the principles into a plug-and-play template.** Four slots, every surface.",
-        "**Header: name a clear entity.** Users are drawn to messaging that names one.",
+        "**Header: name a clear entity.** Introducing a clear entity and brand drew users in.",
         "**Leading line: hero over secondary.** Tasks tied with customization, but I led with tasks. That’s what sets Muse apart from Meta’s other AI.",
         "**Use cases + CTA:** top tasks from research, then one clear action. **Any team could fill it in and stay on brand.**"
       ],
@@ -218,7 +218,7 @@ export const muse: Deck = {
           <div className="fill">
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 40px", marginTop: 40 }}>
               {[
-                [1, "blue", "Header · name a clear entity", "New: Meet Muse, your personal AI agent", "Users are drawn to messaging that names a clear entity"],
+                [1, "blue", "Header · name a clear entity", "New: Meet Muse, your personal AI agent", "Introducing a clear entity and brand drew users in"],
                 [2, "green", "Leading line · hero over secondary", "Hand off everyday tasks…", "Tasks beat customization, even at a tie. The hero sets Muse apart."],
                 [3, "yellow", "Use cases · show what it does", "Email + calendar · booking reservations", "Top use cases from research, in order. Add more when there’s room."],
                 [4, "red", "CTA · one clear action", "Try Muse", "Simple, active and on brand"],
