@@ -219,8 +219,8 @@ export const muse: Deck = {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px 40px", marginTop: 40 }}>
               {[
                 [1, "blue", "Header · name a clear entity", "New: Meet Muse, your personal AI agent", "Introducing a clear entity and brand drew users in"],
-                [2, "green", "Leading line · hero over secondary", "Hand off everyday tasks…", "Tasks beat customization, even at a tie. The hero sets Muse apart."],
-                [3, "yellow", "Use cases · show what it does", "Email + calendar · booking reservations", "Top use cases from research, in order. Add more when there’s room."],
+                [2, "green", "Leading line · hero over secondary", "Hand off everyday tasks…", "Productivity is the hero capability that sets Muse apart"],
+                [3, "yellow", "Use cases · show what it does", "Email + calendar · booking reservations", "Top use cases from WhatsApp Meta AI research"],
                 [4, "red", "CTA · one clear action", "Try Muse", "Simple, active and on brand"],
               ].map(([n, c, t, copy, why], i) => (
                 <div key={n as number} className="card rise" style={{ ...d(i + 1), display: "flex", gap: 28, padding: "38px 40px 42px" }}>
